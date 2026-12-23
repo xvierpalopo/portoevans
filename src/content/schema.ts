@@ -1,0 +1,104 @@
+import { z } from "zod";
+
+const text = z.string().trim().min(1);
+const asset = z.string().regex(/^\/assets\/[\w./-]+$/, "must live in public/assets");
+const url = z.url({ protocol: /^https$/ });
+
+export const linkSchema = z.object({ label: text, href: url });
+
+export const mediaSchema = z.object({
+  /** Still frame. Always present: it is the poster and the fallback. */
+  poster: asset,
+  /** Muted loop. Leave it out for a still project. */
+  video: asset.optional(),
+  alt: text,
+  /** "capture" is the real product, "generated" is atmosphere made in Google Flow. */
+  origin: z.enum(["capture", "generated"]),
+});
+
+export const figureSchema = z.object({
+  src: asset,
+  alt: text,
+  caption: text,
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+
+export const proofSchema = z.object({
+  value: text,
+  label: text,
+  source: text,
+});
+
+export const comparisonSchema = z.object({
+  title: text,
+  note: text,
+  max: z.number().positive(),
+  bars: z
+    .array(z.object({ label: text, value: z.number().nonnegative(), display: text }))
+    .min(2)
+    .max(5),
+});
+
+export const projectSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  title: text,
+  /** Two or three words under the hero card. */
+  kind: text,
+  tagline: text,
+  role: text,
+  status: text,
+  stack: z.array(text).min(2),
+  links: z.array(linkSchema),
+  media: mediaSchema,
+  context: z.array(text).min(1),
+  system: z.array(z.object({ step: text, detail: text })).min(3).max(6),
+  proof: z.array(proofSchema).min(2).max(6),
+  comparison: comparisonSchema.optional(),
+  figures: z.array(figureSchema),
+  lesson: text,
+  limits: text,
+  team: text.optional(),
+});
+
+const rating = z.number().int().min(1).max(5);
+
+export const courseSchema = z.object({
+  code: text,
+  name: text,
+  localName: text,
+  credits: z.number().int().positive(),
+  difficulty: rating,
+  workload: rating,
+  covers: text,
+  transfers: text,
+  honest: text,
+  evidence: z.object({ text, href: z.string().min(1), label: text }).optional(),
+});
+
+export const honorSchema = z.object({
+  event: text,
+  host: text.optional(),
+  result: text,
+  detail: text,
+  featured: z.boolean().default(false),
+});
+
+export const benchmarkSchema = z.object({
+  title: text,
+  detail: text,
+  comparison: comparisonSchema,
+  href: url,
+  linkLabel: text,
+});
+
+export const entrySchema = z.object({ name: text, detail: text });
+
+export const usesGroupSchema = z.object({ title: text, items: z.array(entrySchema).min(1) });
+
+export const nowItemSchema = z.object({ title: text, detail: text });
+
+export type Project = z.infer<typeof projectSchema>;
+export type Course = z.infer<typeof courseSchema>;
+export type Comparison = z.infer<typeof comparisonSchema>;
+export type Media = z.infer<typeof mediaSchema>;
