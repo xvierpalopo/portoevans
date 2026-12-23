@@ -99,7 +99,7 @@ export const esports = z
         when: { id: "BINUS Malang, kelas 1 SMA", en: "BINUS Malang, 10th grade" },
         result: { id: "Juara 3", en: "3rd place" },
         detail: { id: "Turnamen yang berbeda dari Youth Cup.", en: "A different tournament from the Youth Cup." },
-        photo: { src: "/assets/people/binusian-tournament.webp", width: 1179, height: 698, alt: { id: "Enam pelajar memegang papan juara 3 Binusian Gaming Tournament", en: "Six students holding the third place board of the Binusian Gaming Tournament" }, caption: { id: "Papan juara 3, difoto di sekolah.", en: "The third place board, photographed at school." } },
+        photo: { src: "/assets/people/binusian-tournament.webp", width: 1179, height: 698, alt: { id: "Enam pelajar memegang papan juara 3 Binusian Gaming Tournament", en: "Six students holding the third place board of the Binusian Gaming Tournament" }, caption: { id: "Tim kami dengan papan juara 3.", en: "Our team with the third place board." } },
       },
     ],
   });
