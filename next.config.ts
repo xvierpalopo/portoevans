@@ -6,6 +6,16 @@ const config: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   poweredByHeader: false,
   agentRules: false,
+  experimental: { agentUpgrade: false },
+  async headers() {
+    // File names stay the same when media is swapped, so cache for an hour and refresh in the background.
+    return [
+      {
+        source: "/assets/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
+      },
+    ];
+  },
 };
 
 export default config;

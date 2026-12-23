@@ -50,6 +50,8 @@ export function Hero({ cards, children }: Props) {
         const { mountHero } = await import("./engine");
         await document.fonts.ready;
         if (cancelled || still.matches) return;
+        // Browsers without the live styles hide the canvas, so there is nothing to draw on.
+        if (getComputedStyle(canvas).display === "none") return fail();
         track.dataset.engine = "on";
         engine = mountHero({
           canvas,

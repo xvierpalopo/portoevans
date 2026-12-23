@@ -73,6 +73,12 @@
   text-align: right;
 }
 
+@media (max-width: 1360px) {
+  .hero-caption-kind {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   .hero-title {
     font-size: min(16vw, 11.5svh);

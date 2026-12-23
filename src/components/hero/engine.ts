@@ -63,6 +63,8 @@ type CardState = {
   mesh: Mesh<PlaneGeometry, ShaderMaterial>;
   textures: Texture[];
   video: HTMLVideoElement | null;
+  frames: VideoTexture | null;
+  shownAt: number;
   depth: number;
   landed: boolean;
   hover: number;
@@ -94,7 +96,14 @@ export function mountHero(options: Options): HeroEngine {
   let destroyed = false;
   let last = 0;
   let sinceMedia = 1;
+  let autoplay = true;
   const born = performance.now();
+
+  const shelf = document.createElement("div");
+  shelf.setAttribute("aria-hidden", "true");
+  shelf.style.cssText =
+    "position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0.01;pointer-events:none";
+  stage.append(shelf);
 
   /* ---------- cards ---------- */
 
@@ -131,7 +140,7 @@ export function mountHero(options: Options): HeroEngine {
     mesh.visible = false;
     scene.add(mesh);
 
-    const state: CardState = { card, mesh, textures: [], video: null, depth: 0, landed: false, hover: 0 };
+    const state: CardState = { card, mesh, textures: [], video: null, frames: null, shownAt: -1, depth: 0, landed: false, hover: 0 };
 
     loader.load(card.poster, (texture) => {
       if (destroyed) return texture.dispose();
@@ -148,11 +157,14 @@ export function mountHero(options: Options): HeroEngine {
 
   function createVideo(state: CardState, src: string) {
     const video = document.createElement("video");
+    // Attributes as well as properties: iOS checks the markup before it allows inline autoplay.
+    for (const name of ["muted", "loop", "playsinline", "webkit-playsinline"]) video.setAttribute(name, "");
     video.muted = true;
-    video.loop = true;
     video.playsInline = true;
     video.preload = "auto";
     video.src = src;
+    // Safari only advances frames for videos that are in the document.
+    shelf.append(video);
     video.addEventListener(
       "loadeddata",
       () => {
@@ -162,6 +174,7 @@ export function mountHero(options: Options): HeroEngine {
         texture.minFilter = LinearFilter;
         texture.generateMipmaps = false;
         state.textures.push(texture);
+        state.frames = texture;
         setMap(state, texture, video.videoWidth, video.videoHeight);
       },
       { once: true, signal: abort.signal },
@@ -170,8 +183,16 @@ export function mountHero(options: Options): HeroEngine {
     return video;
   }
 
+  /** Low Power Mode refuses autoplay. Keep the posters and try again after a tap. */
+  function play(video: HTMLVideoElement) {
+    video.play().catch((error: unknown) => {
+      if (error instanceof DOMException && error.name === "NotAllowedError") autoplay = false;
+    });
+  }
+
   /** Only the nearest cards decode video. Everything else holds its last frame. */
   function updateMedia() {
+    if (!autoplay) return;
     const wanted = new Set(
       visible
         ? states
@@ -183,7 +204,7 @@ export function mountHero(options: Options): HeroEngine {
     for (const state of states) {
       if (wanted.has(state)) {
         const video = state.video ?? createVideo(state, state.card.video!);
-        if (video.paused) video.play().catch(() => {});
+        if (video.paused) play(video);
       } else if (state.video && !state.video.paused) {
         state.video.pause();
       }
@@ -283,6 +304,12 @@ export function mountHero(options: Options): HeroEngine {
     uniforms.radius!.value = lerp(0.03, slot.radius, q);
     uniforms.aspect!.value = lerp(ASPECT, slot.w / slot.h, q);
     uniforms.time!.value = last / 1000;
+
+    // Covers browsers that skip requestVideoFrameCallback for tiny videos.
+    if (state.frames && state.video && state.video.currentTime !== state.shownAt) {
+      state.shownAt = state.video.currentTime;
+      state.frames.needsUpdate = true;
+    }
   }
 
   /* ---------- pointer ---------- */
@@ -394,6 +421,7 @@ export function mountHero(options: Options): HeroEngine {
     },
     { signal: abort.signal },
   );
+  window.addEventListener("pointerup", () => (autoplay = true), listen);
   window.addEventListener("scroll", readScroll, listen);
   document.addEventListener("visibilitychange", setRunning, listen);
 
@@ -432,6 +460,7 @@ export function mountHero(options: Options): HeroEngine {
         mesh.geometry.dispose();
         mesh.material.dispose();
       }
+      shelf.remove();
       scene.clear();
       renderer.dispose();
     },

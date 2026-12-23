@@ -4,10 +4,10 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Media } from "@/content/schema";
 
-type Props = { media: Media; sizes: string; priority?: boolean; className?: string };
+type Props = { media: Media; sizes: string; priority?: boolean; className?: string; ratio?: string };
 
 /** Poster first, then a muted loop that only plays while it is on screen. */
-export function Plate({ media, sizes, priority = false, className = "" }: Props) {
+export function Plate({ media, sizes, priority = false, className = "", ratio = "1144 / 720" }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [held, setHeld] = useState(false);
@@ -38,7 +38,7 @@ export function Plate({ media, sizes, priority = false, className = "" }: Props)
   };
 
   return (
-    <div className={`on-backdrop relative aspect-[1144/720] overflow-hidden rounded-frame ${className}`}>
+    <div className={`on-backdrop relative overflow-hidden rounded-frame ${className}`} style={{ aspectRatio: ratio }}>
       <Image src={media.poster} alt={media.alt} fill sizes={sizes} preload={priority} className="object-cover" />
       {media.video ? (
         <>
@@ -49,6 +49,7 @@ export function Plate({ media, sizes, priority = false, className = "" }: Props)
             loop
             playsInline
             preload="none"
+            {...{ "webkit-playsinline": "" }}
             aria-hidden="true"
             onPlaying={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
