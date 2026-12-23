@@ -4,16 +4,18 @@ Personal portfolio of Evans Kano. This file is the design system. It wins over a
 
 ## Concept: “Isi Kepala” (inside my head)
 
-A 3D toy of Evans stands in the middle and the things he makes circle his head. Visitors grab them, spin them, throw them at him and open them. The first screen is for strangers arriving from Instagram, so it has to be understood in five seconds and fun in ten. It is never a CV.
+Evans, as the mascot he drew himself, stands in the middle and the things he makes circle his head. Visitors grab them, spin them, throw them at him and open them. The first screen is for strangers arriving from Instagram, so it has to be understood in five seconds and fun in ten. It is never a CV.
 
 The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do not bring back their layout, colours, ribbon, drum or notch.
 
 ## The character and the photos
 
-- The character is a 3D version of “vanvan”, the mascot Evans drew for Bahasa Dugong. It is a toy, never a likeness made from a photo.
+- The character is “vanvan”, the vector Evans drew for Bahasa Dugong. It is shown exactly as drawn: same shapes, same colours, same emblem. It moves in 2.5D because the original layers (pupils, lids, glasses, brows, hair, arms) sit at different depths. All expressions come from the original rig.
+- Never model people, animals, food or anything organic from code primitives, in Blender or in Three.js. Evans rejected that look: it reads as plastic clip art.
+- Three.js and shaders are for things that are geometric or optical and can look expensive: the PutaranFile glass ring, the Lumi Lite liquid glass pill, the titiket seats.
+- Everything else is a sharp 2.5D artefact: original vectors inside clear acrylic, thin enamel pins, or real footage in a frame.
 - Photos of Evans are shown whole, in a clean frame, at a size their resolution allows. No background removal, no retouching, no AI expressions.
 - Photos of friends are published only when Evans supplied them for the site. Strip all metadata first, GPS above all.
-- Never add a university crest to the character.
 
 ## Colour
 
@@ -36,6 +38,7 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 ## Motion and sound
 
 - One physics model for every object: springs, throws, collisions with the head. Objects always come home.
+- Glass bends the finished picture behind it, headline included. That is why the headline is copied into the scene glyph by glyph while the real `h1` stays in the page.
 - `transform` and `opacity` for the DOM. Entrance easing `cubic-bezier(.22,1,.36,1)`.
 - `prefers-reduced-motion`: objects stand in a tidy grid and nothing moves by itself.
 - Without WebGL the same list of objects works as plain buttons.
@@ -69,6 +72,8 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 - Next.js App Router, React 19, TypeScript strict, Tailwind 4 tokens in `src/app/globals.css`.
 - Content lives in `src/content/*.ts` and is parsed by Zod at build time.
 - The engine owns every Three.js object and exposes `mount → { destroy }`. React does not touch meshes.
-- Models are built by the scripts in `tools/blender/` and shipped as one compressed GLB under 2 MB.
+- `src/components/head/`: `scene.ts` (loop, physics, reactions), `things.ts` (the eight objects), `glass.ts` (studio light and refraction), `art.ts` (vector layers), `stage.tsx` (words and buttons).
+- `tools/cast/build.mjs` splits the mascot vectors into `public/assets/cast/*.json`. It measures and removes, it never redraws.
+- No GLB files.
 - Work happens on `redesign-v2`. `main` is live and changes only after Evans approves.
 - Conventional Commits, without AI co-author or session trailers.

@@ -4,7 +4,7 @@ Keputusan yang dikunci Evans, 23 Desember 2026.
 
 ## Home
 
-1. Layar pertama: karakter 3D, benda mengorbit, kalimat “If you need a specialist, look elsewhere.”
+1. Layar pertama: vanvan (vektor asli, 2.5D), delapan benda mengorbit, kalimat “If you need a specialist, look elsewhere.”
 2. Lima proyek: PutaranFile, Bahasa Dugong, ToolMate, Lumi Lite, titiket.com
 3. Artfest “Through The Clock”
 4. Hasil lomba dan esports, ringkas
@@ -32,14 +32,18 @@ Pengunjung utama: orang umum dari Instagram. Dua bahasa, Indonesia dan Inggris.
 
 ## Perlu dipastikan Evans
 
-- Foto dari Instagram memuat papan “Third Place, Binusian Gaming Tournament”, yang berbeda dari Youth Cup 2024.
+- Juara 3 di foto Instagram (papan “Binusian Gaming Tournament”) menurut Evans terjadi waktu kelas 1 SMA, jadi berbeda dari Youth Cup September 2024. Stivofest di UB waktu kelas 3 SMA. Tahun persisnya belum ditulis di situs.
 - Foto tim dari Instagram itu berasal dari Stivofest. Belum ada foto Kosayu Olympic League.
 
 ## Aset
 
 | Aset | Dibuat dengan | Dipakai di |
 | --- | --- | --- |
-| Karakter dan delapan benda orbit | Blender | Layar pertama |
+| Vanvan dan dugong | SVG asli dari repo Bahasa Dugong, dipecah per layer | Layar pertama |
+| Handy | SVG asli dari repo ToolMate | Layar pertama |
+| Cincin kaca, pil liquid glass, kursi bioskop | Three.js dan shader | Layar pertama |
+| Pin piala dan pin Palopo | Kanvas dan peta normal, tanpa model 3D | Layar pertama |
+| Bingkai Artfest | Potongan teaser asli | Layar pertama |
 | Meja kapurung, pacco, dangkot (16:9 dan 9:16) | Google Flow | Cerita, Palopo |
 | Pesisir Palopo miniatur, senja (16:9 dan 9:16) | Google Flow | Cerita, pembuka |
 | Meja belajar UTBK miniatur (16:9 dan 9:16) | Google Flow | Cerita, UTBK |
