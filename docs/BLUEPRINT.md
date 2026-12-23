@@ -49,3 +49,12 @@ Pengunjung utama: orang umum dari Instagram. Dua bahasa, Indonesia dan Inggris.
 | Meja belajar UTBK miniatur (16:9 dan 9:16) | Google Flow | Cerita, UTBK |
 | Panggung turnamen miniatur (16:9) | Google Flow | Esports |
 | Gelembung kertas (16:9) | Google Flow | CustomFlow |
+
+## Tambahan 23 Desember 2026
+
+- Layar pertama disetujui. Delapan klip Flow selesai: 11 kali buat, 231 kredit dari batas 336. Pesisir, makanan, dan gelembung kertas versi 16:9 diulang sekali karena lampu studio ikut terlihat.
+- Foto kapurung di demo PutaranFile diambil dari klip Flow. Latarnya dihapus dengan mesin PutaranFile yang asli.
+- Skor kursi di demo titiket.com dihitung dengan `RegularStudio` dan `PovEngine` dari repositori `ddp1-g-kel14`, penonton 170 cm.
+- Rak SnapBar dirender dari `ShelfView.swift` yang asli dengan tiga screenshot contoh. Folder screenshot Evans tidak dibaca.
+- Perbandingan jurusan memakai Buku Panduan Kurikulum Prodiska 2026 dan Buku Panduan Kurikulum 2024 S1 Ilmu Komputer. Angka 43 dan 4 sks dihitung di `src/content/degree.ts` dari mata kuliah wajib yang ditandai `ai`.
+- Schematics NLC 2024: finalis, tetap ditampilkan karena Evans sendiri yang menyebutkannya dan mengirim fotonya.

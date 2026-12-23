@@ -31,7 +31,10 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 ## Layout and phones
 
 - Phones are designed first, at 375 to 430px. Same scene, its own composition.
-- Nothing floats over content. The top bar scrolls away with the page.
+- Nothing floats over content. The top bar scrolls away with the page, and phones open the same links in a full sheet.
+- The page scrolls from anywhere on the first screen. Only a finger exactly on an object holds it still.
+- Under the first screen come flat full-width bands, one colour per project, with white bands for reading.
+- Every project opens inside this site first. Links to other sites are the second button.
 - Media keeps its own proportions and is never cropped to fit a box.
 - Targets are 44px or taller. Horizontal drags use `touch-action: pan-y` so the page still scrolls.
 
@@ -46,7 +49,7 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 
 ## Languages
 
-- Indonesian at `/`, English at `/en`. Switching never reloads the page. Every visible string exists in both, written for each language rather than translated word by word.
+- Indonesian at `/`, English at `/en`. Addresses live in `src/lib/routes.ts`. Switching never reloads the page. Every visible string exists in both, written for each language rather than translated word by word.
 - Run the `manusiakan` pass on anything visible.
 
 ## Copy and privacy
@@ -63,15 +66,16 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 
 - Screenshots, recordings and photos by Evans are evidence. Generated clips are atmosphere and say so in a caption. Never present one as the other.
 - Raw material stays out of git: `referensimotionsites/`, `references/`, `public/assets/inbox/`, `public/assets/staging/`.
-- Demo recordings use dummy folders and sample data only.
+- Demo recordings use dummy folders and sample data only. A replica or a simulation says so in the note under it.
 - Every `<video>` has `muted`, `playsInline`, a poster and `preload="metadata"`.
 - YouTube goes through `src/lib/youtube.ts`: one fresh no-cookie iframe per tap.
 
 ## Code
 
 - Next.js App Router, React 19, TypeScript strict, Tailwind 4 tokens in `src/app/globals.css`.
-- Content lives in `src/content/*.ts` and is parsed by Zod at build time.
+- Content lives in `src/content/*.ts` and is parsed by Zod at build time. Client components take it as props and only `import type` from there.
 - The engine owns every Three.js object and exposes `mount → { destroy }`. React does not touch meshes.
+- `src/components/pages/` holds one component per page, used by both languages. `src/components/demos/` holds what people can play with.
 - `src/components/head/`: `scene.ts` (loop, physics, reactions), `things.ts` (the eight objects), `glass.ts` (studio light and refraction), `art.ts` (vector layers), `stage.tsx` (words and buttons).
 - `tools/cast/build.mjs` splits the mascot vectors into `public/assets/cast/*.json`. It measures and removes, it never redraws.
 - No GLB files.
