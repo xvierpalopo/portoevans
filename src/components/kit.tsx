@@ -1,76 +1,60 @@
 "use client";
 
-import Link from "next/link";
 import { useState, type CSSProperties } from "react";
-import type { Language, Tool } from "@/content/schema";
-import { LanguageList } from "./language-list";
+import type { Tool } from "@/content/schema";
 import { ToolIcon } from "./tool-icon";
 
 const filters = [
-  { id: "all", label: "All" },
-  { id: "motion", label: "Motion and 3D" },
+  { id: "all", label: "Everything" },
+  { id: "motion", label: "Film and 3D" },
   { id: "engineering", label: "Engineering" },
-  { id: "languages", label: "Languages" },
 ] as const;
 
 type Filter = (typeof filters)[number]["id"];
 
-/** Filtering racks focus: nothing moves, the rest just goes soft. */
-export function Kit({ tools, languages }: { tools: Tool[]; languages: Language[] }) {
+/** Wide screens read the note in the panel. Phones open it inside the tile that was tapped. */
+export function Kit({ tools }: { tools: Tool[] }) {
   const [filter, setFilter] = useState<Filter>("all");
-  const [activeId, setActiveId] = useState<Tool["id"] | null>(null);
-  const active = tools.find((tool) => tool.id === activeId);
+  const [activeId, setActiveId] = useState(tools[0]!.id);
+  const shown = filter === "all" ? tools : tools.filter((tool) => tool.group === filter);
+  const active = shown.find((tool) => tool.id === activeId) ?? shown[0]!;
 
   return (
     <div>
-      <div>
-        <div className="kit-finder finder" style={{ "--tint": active?.tint } as CSSProperties} aria-hidden="true">
-          <div key={activeId ?? "none"} className="kit-readout">
-            {active ? <ToolIcon id={active.id} className="kit-readout-icon" /> : null}
-            <p className="display kit-readout-name">{active?.name ?? "Pick a mark"}</p>
+      <div role="group" aria-label="Filter tools" className="chips mb-5">
+        {filters.map(({ id, label }) => (
+          <button key={id} type="button" className="chip" aria-pressed={filter === id} onClick={() => setFilter(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="kit">
+        <div className="kit-readout on-ink" aria-live="polite">
+          <ToolIcon id={active.id} className="text-butter" />
+          <div>
+            <p className="t-1">{active.name}</p>
+            <p className="t-lead quiet mt-3 min-h-[3lh]">{active.note}</p>
           </div>
-          <p className="kit-readout-note">{active?.note ?? "It’ll tell you what it was for."}</p>
         </div>
-
-        <div role="group" aria-label="Focus on" className="mt-8 flex flex-wrap gap-2">
-          {filters.map(({ id, label }) => (
-            <button key={id} type="button" className="kit-filter" aria-pressed={filter === id} onClick={() => setFilter(id)}>
-              {label}
-            </button>
-          ))}
-        </div>
-
-        <ul className="kit-grid" aria-label="Apps and tools">
-          {tools.map((tool) => (
-            <li key={tool.id} data-soft={(filter !== "all" && filter !== tool.group) || undefined}>
+        <ul className="kit-grid" aria-label="Tools">
+          {shown.map((tool) => (
+            <li key={tool.id} data-active={tool.id === active.id || undefined}>
               <button
                 type="button"
-                className="kit-mark"
+                className="kit-tile"
                 style={{ "--tint": tool.tint } as CSSProperties}
-                aria-pressed={tool.id === activeId}
+                aria-pressed={tool.id === active.id}
                 onPointerEnter={(event) => event.pointerType === "mouse" && setActiveId(tool.id)}
                 onFocus={() => setActiveId(tool.id)}
                 onClick={() => setActiveId(tool.id)}
               >
-                <ToolIcon id={tool.id} className="kit-icon" />
+                <ToolIcon id={tool.id} />
                 <span>{tool.name}</span>
-                <span className="sr-only">. {tool.note}</span>
+                <span className="kit-note">{tool.note}</span>
               </button>
             </li>
           ))}
-          <li>
-            <Link href="/uses" className="kit-mark text-butter">
-              <svg viewBox="0 0 24 24" className="kit-icon" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
-                <path d="M5 19 19 5M8 5h11v11" />
-              </svg>
-              <span>Why these</span>
-            </Link>
-          </li>
         </ul>
-      </div>
-
-      <div className="kit-languages" data-soft={(filter !== "all" && filter !== "languages") || undefined}>
-        <LanguageList languages={languages} />
       </div>
     </div>
   );

@@ -83,8 +83,6 @@ export function mountHero(options: Options): HeroEngine {
   const abort = new AbortController();
   const listen = { signal: abort.signal, passive: true } as const;
 
-  const compact = window.matchMedia("(max-width: 760px)").matches;
-  const maxPlaying = compact ? 2 : 8;
 
   let path: RibbonPath;
   let tanX = 1;
@@ -161,7 +159,8 @@ export function mountHero(options: Options): HeroEngine {
     for (const name of ["muted", "loop", "playsinline", "webkit-playsinline"]) video.setAttribute(name, "");
     video.muted = true;
     video.playsInline = true;
-    video.preload = "auto";
+    video.preload = "metadata";
+    video.poster = state.card.poster;
     video.src = src;
     // Safari only advances frames for videos that are in the document.
     shelf.append(video);
@@ -190,17 +189,10 @@ export function mountHero(options: Options): HeroEngine {
     });
   }
 
-  /** Only the nearest cards decode video. Everything else holds its last frame. */
+  /** Only cards near the camera decode video. Everything else holds its last frame. */
   function updateMedia() {
     if (!autoplay) return;
-    const wanted = new Set(
-      visible
-        ? states
-            .filter((s) => s.mesh.visible && s.card.video && s.depth < 17)
-            .sort((a, b) => a.depth - b.depth)
-            .slice(0, maxPlaying)
-        : [],
-    );
+    const wanted = new Set(visible ? states.filter((s) => s.mesh.visible && s.card.video && s.depth < 17) : []);
     for (const state of states) {
       if (wanted.has(state)) {
         const video = state.video ?? createVideo(state, state.card.video!);
@@ -223,7 +215,7 @@ export function mountHero(options: Options): HeroEngine {
     camera.aspect = aspect;
     camera.fov = (Math.atan(tanY) * 360) / Math.PI;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, compact ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(box.width, box.height, false);
     path = createRibbonPath(tanX, tanY);
 
@@ -379,6 +371,8 @@ export function mountHero(options: Options): HeroEngine {
     look.x = lerp(look.x, pointer.inside ? pointer.x : 0, steer);
     look.y = lerp(look.y, pointer.inside ? pointer.y : 0, steer);
     const loose = 1 - clamp01(progress / LANDED_AT) ** 3;
+    // Sit a little low at the start, so the strip clears the introduction under it.
+    camera.position.y = -0.62 * (1 - smooth(clamp01(progress / 0.3)));
     camera.rotation.set(look.y * 0.022 * loose, -look.x * 0.03 * loose, 0);
 
     const entrance = 1 - settle(clamp01((now - born) / 1900));

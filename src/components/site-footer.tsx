@@ -3,57 +3,46 @@ import { site } from "@/content/site";
 
 export function SiteFooter() {
   return (
-    <footer id="contact" className="on-backdrop">
-      <div className="wrap grid gap-x-6 gap-y-14 py-[var(--section)] md:grid-cols-12">
-        <div className="md:col-span-12">
-          <h2 data-reveal="wide" className="display text-[clamp(2.6rem,7.4vw,7.5rem)]">
-            Need something built, or filmed?
+    <footer id="contact" className="on-blue">
+      <div className="wrap grid gap-y-14 py-[var(--section)]">
+        <div className="grid gap-x-6 gap-y-7 md:grid-cols-12 md:items-end">
+          <h2 data-reveal="rise" className="t-hero md:col-span-9">
+            Have something to build or film?
           </h2>
-          <p className="mt-6 max-w-[42ch] text-lg">
-            Write to me about a project, a competition team or a shoot. If it’s for a deadline tonight, say so in the
-            first line.
-          </p>
-          <ul className="mt-9 flex flex-wrap gap-3">
-            {site.email ? (
+          <div className="md:col-span-7">
+            <p className="t-lead">I’m open to product work, competition teams and video projects.</p>
+            <ul className="mt-8 grid grid-cols-2 gap-2 sm:flex *:grid">
               <li>
                 <a href={`mailto:${site.email}`} className="btn btn-butter">
                   Email me
                 </a>
               </li>
-            ) : null}
-            {[...site.links, { label: "Instagram", href: site.instagram[0]!.href }].map((link, i) => (
-              <li key={link.href}>
-                <a href={link.href} className={`btn ${i === 0 && !site.email ? "btn-butter" : "btn-line"}`}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+              {site.links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className="btn btn-line">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <nav aria-label="Footer" className="md:col-span-12">
-          <ul className="flex flex-wrap gap-x-9 gap-y-1 border-t border-paper/35 pt-6 text-lg">
-            {site.nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="nav-link inline-block py-1.5">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="grid gap-4 text-[0.9375rem] md:col-span-12">
-          <p>
-            The Instagram button goes to {site.instagram[0]?.label}. The smaller circle is at{" "}
-            <a href={site.instagram[1]?.href} className="link">
-              {site.instagram[1]?.label}
-            </a>
-            .
-          </p>
-          <p className="max-w-[90ch] opacity-80">
-            {site.fullName}. Product screens and recordings are the real thing. A few studio clips were generated with
-            Google Flow, and photos that aren’t mine are credited where they appear.
+        <div className="rule grid gap-x-6 gap-y-6 border-t pt-6 md:grid-cols-12">
+          <nav aria-label="Footer" className="md:col-span-5">
+            <ul className="flex flex-wrap gap-x-7">
+              {site.nav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="nav-link">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <p className="t-small quiet max-w-[62ch] md:col-span-7 md:pt-2.5">
+            {site.fullName}. Product screens and recordings are real. Clips generated with Google Flow and stock photos are
+            labelled where they appear.
           </p>
         </div>
       </div>

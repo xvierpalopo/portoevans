@@ -1,29 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, STIX_Two_Text } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import { RevealObserver } from "@/components/reveal-observer";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
-const stix = STIX_Two_Text({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-stix" });
+const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${site.name}, AI student and filmmaker`, template: `%s · ${site.name}` },
+  title: { default: `${site.name}, AI software and film`, template: `%s · ${site.name}` },
   description: site.description,
   authors: [{ name: site.fullName }],
   openGraph: { type: "website", siteName: site.name, title: site.name, description: site.description },
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#16324a", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#f3f4ef", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${stix.variable}`}>
+    <html lang="en" className={schibsted.variable}>
       <body>
         <a
           href="#content"
@@ -31,6 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
+        <SiteHeader />
         {children}
         <SiteFooter />
         <RevealObserver />

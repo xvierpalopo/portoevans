@@ -1,19 +1,15 @@
 import type { ReactNode } from "react";
-import { SiteHeader } from "./site-header";
 
-type Props = { title: string; lead?: string; children?: ReactNode; className?: string };
+type Props = { title: string; lead?: string; children?: ReactNode };
 
-export function PageIntro({ title, lead, children, className = "" }: Props) {
+export function PageIntro({ title, lead, children }: Props) {
   return (
-    <div className={`on-backdrop ${className}`}>
-      <SiteHeader />
-      <div className="wrap pt-[clamp(48px,8vw,120px)] pb-[clamp(56px,8vw,112px)]">
-        <h1 data-reveal="wide" className="display text-[clamp(3rem,9vw,9rem)]">
-          {title}
-        </h1>
-        {lead ? <p className="prose-serif mt-7">{lead}</p> : null}
-        {children}
-      </div>
+    <div className="wrap grid gap-x-6 gap-y-6 pt-[calc(var(--header)+clamp(48px,8vw,128px))] pb-[clamp(40px,5vw,80px)] md:grid-cols-12 md:items-end">
+      <h1 data-reveal="rise" className="t-hero md:col-span-7">
+        {title}
+      </h1>
+      {lead ? <p className="t-lead max-w-[42ch] md:col-span-5">{lead}</p> : null}
+      {children}
     </div>
   );
 }

@@ -3,7 +3,11 @@ import path from "node:path";
 
 const config: NextConfig = {
   turbopack: { root: path.resolve(".") },
-  images: { formats: ["image/avif", "image/webp"] },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // Stills for the match reel. The videos themselves are embedded, never copied.
+    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**", search: "" }],
+  },
   poweredByHeader: false,
   agentRules: false,
   experimental: { agentUpgrade: false },

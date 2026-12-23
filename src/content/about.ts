@@ -1,28 +1,27 @@
 import { z } from "zod";
 import { entrySchema } from "./schema";
 
-/** Drawn from Evans’ own introductions: Instagram (August 2026), the Zenith directory at Fasilkom, LinkedIn and the CV. */
+/** The title is the bio in the Fasilkom student directory (Zenith). The rest comes from the repositories, LinkedIn and the CV. */
 export const about = z
   .object({
     title: z.string(),
     paragraphs: z.array(z.string()).min(1),
-    facts: z.array(entrySchema.extend({ link: z.object({ label: z.string(), href: z.string().startsWith("/") }).optional() })),
+    facts: z.array(entrySchema.extend({ link: z.object({ label: z.string(), href: z.string().regex(/^[/#]/) }).optional() })),
   })
   .parse({
-    title: "Jack of all trades, mastery pending",
+    title: "“If you need a specialist, look elsewhere.”",
     paragraphs: [
-      "My bio on Zenith, the Fasilkom student directory, says “If you need a specialist, look elsewhere.” It’s a warning and a sales pitch. After enough starts from zero, a new tool stops being scary, and the first ugly version shows up faster.",
-      "The same bio says “I want AI UI to be cool because I’m here.” Big words for someone with a homework file named n = int(input(…)).py. The degree is new, though, so somebody has to make it look good.",
+      "That’s my bio in the faculty’s student directory, and it describes the work well. For PutaranFile I wrote the Swift app, packed the segmentation models into it and animated the launch film. For Bahasa Dugong I trained the network and rigged the characters that sing.",
+      "I’m in the first cohort of the Artificial Intelligence degree at Universitas Indonesia. My interest is small models that run on the device you already own, inside interfaces people enjoy using.",
     ],
     facts: [
       { name: "From", detail: "Malang, East Java" },
-      { name: "Studying", detail: "Computer Science, Artificial Intelligence, Universitas Indonesia, 2026 to 2030" },
-      { name: "Before that", detail: "SMAK Kolese Santo Yusup, 2023 to 2026. Applied science: informatics, biology, chemistry, entrepreneurship" },
+      { name: "Studying", detail: "Artificial Intelligence, Faculty of Computer Science, Universitas Indonesia, 2026 to 2030" },
+      { name: "Before", detail: "SMAK Kolese Santo Yusup, Malang, 2023 to 2026" },
       {
         name: "Competing",
-        detail: "Mobile Legends gold laner, sometimes the analyst. Lost a final to Spartan in 2023, won one with them in 2025.",
-        link: { label: "The arc, with timestamps", href: "/honors#esports" },
+        detail: "Mobile Legends, gold lane and analysis. Runner-up in 2023, champion in 2025.",
+        link: { label: "Watch both finals", href: "#finals" },
       },
-      { name: "On the side", detail: "Maths puzzles on Instagram. The caption on the cryptarithm one is “pusing”, which means dizzy." },
     ],
   });

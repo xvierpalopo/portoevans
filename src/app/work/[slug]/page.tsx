@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Bars } from "@/components/bars";
 import { Plate } from "@/components/plate";
-import { SiteHeader } from "@/components/site-header";
 import { projectBySlug, projects } from "@/content/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -35,99 +34,59 @@ export default async function WorkPage({ params }: Props) {
 
   return (
     <main id="content">
-      <div className="on-backdrop">
-        <SiteHeader />
-        <div className="wrap grid gap-x-6 gap-y-10 pt-[clamp(40px,6vw,96px)] pb-[clamp(150px,24vw,380px)] md:grid-cols-12">
-          <div className="md:col-span-12">
-            <h1 data-reveal="wide" className="display text-[clamp(2.7rem,8vw,8.25rem)] break-words">
-              {project.title}
-            </h1>
-            <p className="mt-6 max-w-[34ch] text-[clamp(1.3rem,2vw,1.75rem)] leading-snug">{project.tagline}</p>
-          </div>
-          <dl className="grid gap-x-6 gap-y-5 border-t border-paper/35 pt-6 sm:grid-cols-3 md:col-span-9">
-            <Fact term="Role" text={project.role} />
-            <Fact term="Status" text={project.status} />
-            <Fact term="Built with" text={project.stack.join(", ")} />
-          </dl>
-        </div>
-      </div>
-
-      <div className="wrap -mt-[clamp(110px,20vw,320px)]">
-        <div data-reveal="frame">
-          <Plate media={project.media} sizes="(max-width: 1560px) 92vw, 1430px" priority />
-        </div>
-        {project.media.origin === "generated" ? (
-          <p className="mt-3 text-[0.9375rem] opacity-80">Studio clip generated with Google Flow.</p>
-        ) : null}
-      </div>
-
-      <section className="wrap grid gap-x-6 gap-y-10 py-[var(--section)] md:grid-cols-12">
-        <div className="prose-serif grid gap-5 md:col-span-7">
-          {project.context.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
+      <div className="wrap grid gap-x-6 gap-y-8 pt-[calc(var(--header)+clamp(40px,7vw,112px))] pb-[clamp(32px,4.5vw,72px)] md:grid-cols-12 md:items-end">
+        <h1 data-reveal="rise" className="t-hero md:col-span-12">
+          {project.title}
+        </h1>
+        <p className="t-lead max-w-[34ch] md:col-span-5">{project.tagline}</p>
         {project.links.length > 0 ? (
-          <ul className="flex flex-wrap content-start gap-3 md:col-span-4 md:col-start-9 md:justify-end">
+          <ul className="flex flex-wrap gap-2 md:col-span-7 md:justify-end">
             {project.links.map((link, i) => (
               <li key={link.href}>
-                <a href={link.href} className={`btn ${i === 0 ? "" : "btn-line hover:text-paper"}`}>
+                <a href={link.href} className={`btn ${i === 0 ? "" : "btn-line"}`}>
                   {link.label}
                 </a>
               </li>
             ))}
           </ul>
         ) : null}
+      </div>
+
+      <figure>
+        <Plate media={project.media} sizes="100vw" priority className="cover" />
+        {project.media.origin === "generated" ? (
+          <figcaption className="wrap t-small quiet mt-3">Studio clip generated with Google Flow</figcaption>
+        ) : null}
+      </figure>
+
+      <section className="wrap grid gap-x-6 gap-y-10 py-[var(--section)] md:grid-cols-12">
+        <div className="grid gap-5 md:col-span-7">
+          {project.context.map((paragraph) => (
+            <p key={paragraph} className="t-lead max-w-[56ch]">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+        <dl className="grid content-start gap-5 md:col-span-4 md:col-start-9">
+          <Fact term="Role" text={project.role} />
+          <Fact term="Status" text={project.status} />
+          <Fact term="Built with" text={project.stack.join(", ")} />
+        </dl>
       </section>
 
-      <section className="wrap pb-[var(--section)]">
-        <h2 data-reveal="wide" className="display text-[clamp(2rem,4.4vw,4.25rem)]">
-          How it works
-        </h2>
-        <ol className="mt-9 border-t border-deep/25">
-          {project.system.map((step) => (
-            <li key={step.step} className="grid gap-x-6 gap-y-2 border-b border-deep/25 py-6 md:grid-cols-12 md:items-baseline">
-              <h3 className="text-2xl font-semibold [font-stretch:112%] md:col-span-4 md:text-3xl">{step.step}</h3>
-              <p className="max-w-[58ch] md:col-span-7 md:col-start-6">{step.detail}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {project.figures.length > 0 ? (
-        <section className="wrap grid gap-14 pb-[var(--section)]" aria-label="Screens">
-          {phones.length > 0 ? (
-            <ul className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-              {phones.map((figure) => (
-                <li key={figure.src}>
-                  <Figure {...figure} sizes="(max-width: 1024px) 46vw, 23vw" />
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          {screens.map((figure, i) => (
-            <div key={figure.src} className={i % 2 === 0 ? "md:w-3/4" : "md:ml-auto md:w-3/5"}>
-              <Figure {...figure} sizes="(max-width: 768px) 92vw, 70vw" />
-            </div>
-          ))}
-        </section>
-      ) : null}
-
-      <section className="bg-butter">
+      <section className="on-butter">
         <div className="wrap py-[clamp(64px,8vw,128px)]">
-          <h2 data-reveal="wide" className="display text-[clamp(2rem,4.4vw,4.25rem)]">
+          <h2 data-reveal="rise" className="t-1">
             Measured
           </h2>
-          <dl className="mt-10 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-[clamp(32px,4vw,64px)] grid grid-cols-2 gap-x-5 gap-y-9 lg:grid-cols-4">
             {project.proof.map((item) => (
-              <div key={item.label} className="flex flex-col-reverse justify-end gap-2 border-t border-deep/40 pt-4">
+              <div key={item.label} className="flex flex-col-reverse justify-end gap-2 border-t-2 border-ink pt-4">
                 <dt className="leading-snug">
                   {item.label}
-                  <span className="mt-1.5 block text-[0.875rem] opacity-75">{item.source}</span>
+                  <span className="t-small quiet mt-1.5 block">{item.source}</span>
                 </dt>
-                <dd className="text-[clamp(2.1rem,3.4vw,3.25rem)] leading-none font-semibold tabular-nums [font-stretch:118%]">
-                  {item.value}
-                </dd>
+                <dd className="t-1">{item.value}</dd>
               </div>
             ))}
           </dl>
@@ -139,36 +98,68 @@ export default async function WorkPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="wrap grid gap-x-6 gap-y-14 py-[var(--section)] md:grid-cols-12">
-        <div className="md:col-span-7">
-          <h2 className="text-xl font-semibold">What stuck with me</h2>
-          <p className="mt-4 max-w-[36ch] font-serif text-[clamp(1.5rem,2.5vw,2.25rem)] leading-[1.3] text-pretty">
-            {project.lesson}
-          </p>
-        </div>
-        <div className="grid content-start gap-9 md:col-span-4 md:col-start-9">
-          <div>
-            <h2 className="text-xl font-semibold">Still rough</h2>
-            <p className="mt-3 max-w-[48ch]">{project.limits}</p>
-          </div>
-          {project.team ? (
-            <div>
-              <h2 className="text-xl font-semibold">Team</h2>
-              <p className="mt-3 max-w-[48ch]">{project.team}</p>
-            </div>
+      <section className="wrap py-[var(--section)]">
+        <h2 data-reveal="rise" className="t-1">
+          How it works
+        </h2>
+        <ol className="rule mt-[clamp(28px,3.5vw,56px)] border-t">
+          {project.system.map((step) => (
+            <li key={step.step} className="rule grid gap-x-6 gap-y-2 border-b py-6 md:grid-cols-12 md:items-baseline">
+              <h3 className="t-2 md:col-span-4">{step.step}</h3>
+              <p className="prose md:col-span-7 md:col-start-6">{step.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {project.figures.length > 0 ? (
+        <section className="wrap grid gap-14 pb-[var(--section)]" aria-label="Screens">
+          {phones.length > 0 ? (
+            <ul className="phones">
+              {phones.map((figure) => (
+                <li key={figure.src}>
+                  <Figure {...figure} sizes="(max-width: 760px) 62vw, 23vw" />
+                </li>
+              ))}
+            </ul>
           ) : null}
+          {screens.map((figure, i) => (
+            <div key={figure.src} className={i % 2 === 0 ? "md:w-5/6" : "md:ml-auto md:w-2/3"}>
+              <Figure {...figure} sizes="(max-width: 768px) 92vw, 78vw" />
+            </div>
+          ))}
+        </section>
+      ) : null}
+
+      <section className="on-ink">
+        <div className="wrap grid gap-x-6 gap-y-12 py-[var(--section)] md:grid-cols-12">
+          <div className="md:col-span-7">
+            <h2 className="t-3">What I learned</h2>
+            <p className="t-2 mt-4 max-w-[30ch] text-pretty">{project.lesson}</p>
+          </div>
+          <div className="grid content-start gap-8 md:col-span-4 md:col-start-9">
+            <div>
+              <h2 className="t-3">Known limits</h2>
+              <p className="quiet mt-3 max-w-[48ch]">{project.limits}</p>
+            </div>
+            {project.team ? (
+              <div>
+                <h2 className="t-3">Team</h2>
+                <p className="quiet mt-3 max-w-[48ch]">{project.team}</p>
+              </div>
+            ) : null}
+          </div>
         </div>
       </section>
 
-      <Link href={`/work/${next.slug}`} className="next-work group">
-        <span className="wrap flex flex-wrap items-center justify-between gap-6 border-t border-deep/25 py-8">
-          <span>
-            <span className="block">Next project</span>
-            <span className="display mt-1 block text-[clamp(1.9rem,4.4vw,4.25rem)]">{next.title}</span>
-          </span>
-          <span className="relative block aspect-[1144/720] w-40 overflow-hidden rounded-frame md:w-56">
-            <Image src={next.media.poster} alt="" fill sizes="224px" className="object-cover" />
-          </span>
+      <Link href={`/work/${next.slug}`} className="next-work on-butter">
+        <span className="next-work-media">
+          <Image src={next.media.poster} alt="" fill sizes="(max-width: 899px) 100vw, 50vw" className="object-cover" />
+        </span>
+        <span className="next-work-text">
+          <span className="font-semibold">Next project</span>
+          <span className="t-1 mt-2">{next.title}</span>
+          <span className="t-lead mt-3 max-w-[32ch]">{next.tagline}</span>
         </span>
       </Link>
     </main>
@@ -177,9 +168,9 @@ export default async function WorkPage({ params }: Props) {
 
 function Fact({ term, text }: { term: string; text: string }) {
   return (
-    <div>
+    <div className="rule border-t pt-3">
       <dt className="font-semibold">{term}</dt>
-      <dd className="mt-1 leading-snug opacity-90">{text}</dd>
+      <dd className="quiet mt-0.5">{text}</dd>
     </div>
   );
 }
@@ -188,10 +179,10 @@ function Figure(props: { src: string; alt: string; caption: string; width: numbe
   const { caption, alt, ...image } = props;
   return (
     <figure>
-      <div data-reveal="frame" className="overflow-hidden rounded-frame bg-deep/10">
+      <div data-reveal="frame" className="overflow-hidden rounded-frame bg-ink/10">
         <Image {...image} alt={alt} className="h-auto w-full" />
       </div>
-      <figcaption className="mt-3 max-w-[52ch] text-[0.9375rem] leading-snug">{caption}</figcaption>
+      <figcaption className="t-small quiet mt-3 max-w-[52ch]">{caption}</figcaption>
     </figure>
   );
 }

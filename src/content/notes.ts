@@ -17,7 +17,7 @@ export const courses = z.array(courseSchema).parse([
     transfers:
       "Reading the error before touching the code, and knowing what a dictionary costs. Our seat map asked the database 234 separate questions until one query filled a Python set.",
     honest:
-      "The syntax is gentle and the deadlines aren’t. My folder still has a file named n = int(input(…)).py, because that’s what happens when you save first and think later.",
+      "The syntax is gentle and the deadlines aren’t. Most of the effort goes into labs and take-home work, then the group project.",
     evidence: { text: "The final project became a 3D ticketing site.", href: "/work/titiket", label: "See titiket.com" },
   },
   {
@@ -28,11 +28,11 @@ export const courses = z.array(courseSchema).parse([
     difficulty: 4,
     workload: 4,
     covers:
-      "The textbook is called Vector Spaces First and it means it. Span, basis, kernel and image come before anyone lets you row-reduce, then eigenvalues and SVD.",
+      "The textbook is Vector Spaces First, and the course follows its order: span, basis, kernel and image before row reduction, then eigenvalues and SVD.",
     transfers:
       "Nearly all of it. In our Kaggle task a linear fit on 48 raw sensors scored an RMSE of 499.9. The target turned out to sit exactly in the column space of cubic features, and the error fell to the limit of floating point.",
     honest:
-      "It opens with weeks of proving things about spaces you can’t picture. Then somebody says “embedding” and you realise you’ve been studying it since August.",
+      "It opens with weeks of proofs about spaces you can’t picture. Then embeddings come up, and it turns out you’ve been studying them since August.",
     evidence: {
       text: "Two Kaggle tasks: rover sensor regression and image retrieval.",
       href: "https://github.com/xvierpalopo/kagglestrukturlinear-ARKA-dan-Image-Retrieval",
@@ -46,11 +46,11 @@ export const courses = z.array(courseSchema).parse([
     credits: 4,
     difficulty: 4,
     workload: 3,
-    covers: "Propositional and predicate logic, proof methods, induction, counting and graphs, straight out of Rosen.",
+    covers: "Propositional and predicate logic, proof methods, induction, counting and graphs, following Rosen.",
     transfers:
       "Rules you can defend. ToolMate’s safety gate is a list of predicates checked in order, and its booking flow is a graph with 14 states and a short list of legal moves.",
     honest:
-      "There’s a quiz before class and a quiz after class. Together they’re 40% of the grade, so nothing can wait for the exams. Everyone calls it LSD. Yes, we know.",
+      "There’s a quiz before class and another after. Together they’re 40% of the grade, so the work can’t wait for exam week.",
     evidence: { text: "The same thinking runs the hazard rules.", href: "/work/toolmate", label: "See ToolMate" },
   },
   {
@@ -65,7 +65,7 @@ export const courses = z.array(courseSchema).parse([
     transfers:
       "The chain rule, every time a network trains. The curriculum chose infinitesimals because exact derivative algebra matches automatic differentiation, which is the machinery under PyTorch.",
     honest:
-      "High school calculus helps less than you’d hope. Most videos online teach it with limits first, so searching for help is its own exercise.",
+      "High school calculus helps less than you’d expect. Most videos online teach limits first, so finding material that matches takes extra time.",
   },
 ]);
 
@@ -80,22 +80,22 @@ export const path = z.array(z.object({ when: z.string(), title: z.string(), deta
   {
     when: "Junior high",
     title: "Maths competitions",
-    detail: "Math Action in 2021 and 2022, a third place, and a pile of badges that never got thrown out.",
+    detail: "Math Action in 2021 and 2022, and a third place along the way.",
   },
   {
     when: "High school, Malang",
     title: "PHP, MySQL and a camera",
-    detail: "Web basics at SMAK Kolese Santo Yusup, between running multimedia for school events and cutting the Artfest 2025 teaser.",
+    detail: "Web basics at SMAK Kolese Santo Yusup, alongside multimedia for school events and the Artfest 2025 teaser.",
   },
   {
     when: "2025 to 2026",
-    title: "A year of cram school",
-    detail: "Classes at Inten for the university entrance exam. The Instagram summary was “1 2 3 4 selesai”, or one to four, done.",
+    title: "Entrance exam year",
+    detail: "Classes at Inten, then the university entrance exam.",
   },
   {
     when: "August 2026",
-    title: "First class of a new degree",
-    detail: "The Artificial Intelligence programme at Fasilkom UI took its first students. With no seniors to borrow notes from, these had to be written.",
+    title: "First cohort of a new degree",
+    detail: "The Artificial Intelligence programme at Fasilkom UI took its first students. With no earlier notes to borrow, I started writing these.",
   },
   {
     when: "December 2026",

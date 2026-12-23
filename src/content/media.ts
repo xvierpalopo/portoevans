@@ -12,8 +12,8 @@ export const slots = z
     skyline: mediaSchema,
     trophies: mediaSchema,
     teaser: mediaSchema,
+    /** Stays off the site until the stock file is replaced with Evans’ own footage. */
     reel: mediaSchema,
-    lens: mediaSchema,
     vectors: mediaSchema,
     desk: mediaSchema,
     camera: mediaSchema,
@@ -50,12 +50,6 @@ export const slots = z
       video: "/assets/placeholders/camera-reel.mp4",
       alt: "A city at blue hour while the lights come on and trams pass",
       origin: "stock",
-    },
-    lens: {
-      poster: "/assets/media/lens.jpg",
-      video: "/assets/media/lens.mp4",
-      alt: "A vintage cinema lens turning in front of a blue studio backdrop while a yellow flare crosses the glass",
-      origin: "generated",
     },
     vectors: {
       poster: "/assets/media/notes.jpg",

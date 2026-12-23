@@ -77,7 +77,7 @@ export const projects: Project[] = z.array(projectSchema).length(8).parse([
       origin: "capture",
     },
     context: [
-      "In Indonesia you usually find a repair technician through a neighbour, agree on a price at the door and hope. Our team of four built ToolMate for STACK 2026 at GDGoC ITB: a marketplace for AC, plumbing and electrical repairs that checks for danger first.",
+      "In Indonesia you usually find a repair technician through a neighbour and settle the price at the door. Our team of four built ToolMate for STACK 2026 at GDGoC ITB: a marketplace for AC, plumbing and electrical repairs that checks for danger first.",
       "My side of it: the Next.js app, the API routes, the Supabase schema and the guardrail tests.",
     ],
     system: [
@@ -144,7 +144,7 @@ export const projects: Project[] = z.array(projectSchema).length(8).parse([
       { src: "/assets/work/putaranfile-control.webp", width: 1600, height: 1098, alt: "Control Center window with ring settings and a live preview", caption: "Control Center, where you choose and order the slices." },
     ],
     lesson:
-      "Python, FFmpeg and the photo model ship inside the app and are checked by hash. A tool that starts with “first install Homebrew” has already lost most people.",
+      "Python, FFmpeg and the photo model ship inside the app and are checked by hash. Most people won’t install Homebrew to compress a photo.",
     limits: "Builds are unsigned, so both systems warn on first launch. Windows is one version behind and hasn’t been tested with a real GPU.",
   },
   {
@@ -185,7 +185,7 @@ export const projects: Project[] = z.array(projectSchema).length(8).parse([
       { src: "/assets/work/lumi-lite-panel.webp", width: 1600, height: 900, alt: "Expanded Lumi Lite panel with schedule, weather and a tab bar", caption: "The expanded panel with sample data. The small pill on the right is Lumi docked to the edge." },
     ],
     lesson:
-      "An app that stays open all day has to earn it. The eyes glance once, then sit still, and that turned out to be all the personality it needed.",
+      "An app that stays open all day has to stay quiet. The eyes glance once, then sit still, and that’s enough personality.",
     limits: "Windows passes its tests in CI but hasn’t run on a real Windows desktop yet. UGM and ITB sync still needs checking with real student accounts.",
   },
   {
@@ -205,7 +205,7 @@ export const projects: Project[] = z.array(projectSchema).length(8).parse([
     },
     context: [
       "The name means “colour copycat”. Matching a film’s grade by hand in After Effects is mostly guessing at curves.",
-      "The panel does the first pass. Choose a reference, park the playhead on a frame that represents the scene, and it builds five adjustment layers above your clip. Drag Match Strength until it stops looking borrowed.",
+      "The panel does the first pass. Choose a reference, park the playhead on a frame that represents the scene, and it builds five adjustment layers above your clip. The Match Strength slider sets how far it goes.",
     ],
     system: [
       { step: "Read", detail: "The panel guesses whether the reference is a film still, a palette card or plain swatches, then extracts its colours." },
@@ -263,13 +263,13 @@ export const projects: Project[] = z.array(projectSchema).length(8).parse([
     ],
     lesson:
       "scikit-learn and its friends weighed about 180 MB and broke the 250 MB deploy limit. Rewriting the recommender with the standard library fixed the deploy, and it meant writing cosine similarity out by hand.",
-    limits: "Payments are simulated and the concert listings are samples. It’s coursework, so please don’t show up at the gate.",
+    limits: "This is coursework: payments are simulated and the concert listings are samples.",
     team: "Group project for Dasar-Dasar Pemrograman 1, class G, group 14.",
   },
   {
     slug: "customflow-snapbar",
     title: "CustomFlow and SnapBar",
-    kind: "Small automations",
+    kind: "Automation",
     tagline: "One answers customers. The other tidies my screenshots.",
     role: "Design and engineering",
     status: "Prototype and personal tool",
@@ -283,7 +283,7 @@ export const projects: Project[] = z.array(projectSchema).length(8).parse([
     },
     context: [
       "CustomFlow is a WhatsApp agent for sellers of custom goods. It answers questions, negotiates within limits, previews the design, sends the invoice and waits for a human to approve the deposit.",
-      "SnapBar is a macOS menu bar app that keeps the screenshots folder from turning into an archaeological site. New screenshots go straight to the clipboard and a small shelf, and old ones move to the Trash after five days.",
+      "SnapBar is a macOS menu bar app that keeps the screenshots folder tidy. New screenshots go straight to the clipboard and a small shelf, and old ones move to the Trash after five days.",
     ],
     system: [
       { step: "One brain", detail: "The simulator and the WhatsApp webhook call the same message handler, so what I test is what customers get." },
@@ -298,14 +298,14 @@ export const projects: Project[] = z.array(projectSchema).length(8).parse([
     ],
     figures: [],
     lesson:
-      "The bargaining limit is a line of code. Customers can sweet-talk the model as much as they like.",
+      "The bargaining limit is a line of code, so no message can talk the model below it.",
     limits: "CustomFlow has only run against its simulator so far. The live WhatsApp and payment accounts are the next test.",
   },
   {
     slug: "agent-skills",
     title: "Agent skills",
     kind: "Open source",
-    tagline: "House rules for coding agents, written down once.",
+    tagline: "One set of working rules, shared by every coding agent I run.",
     role: "Author",
     status: "Six public repositories",
     stack: ["Claude Code", "Antigravity", "Markdown", "MCP", "XERJ"],
@@ -324,8 +324,8 @@ export const projects: Project[] = z.array(projectSchema).length(8).parse([
       origin: "generated",
     },
     context: [
-      "Several coding agents run in parallel here, and explaining the house rules to each one gets old fast. A skill is a folder of instructions an agent reads only when the task needs it.",
-      "The names are Indonesian verbs, more or less. manusiakan makes text sound human, visualkan handles 3D and media, ingatindong gives agents a memory, and pengendalisemuanya drives desktop software from the command line. akhirdepan and tumpukanfull cover frontend and full-stack work.",
+      "I run several coding agents in parallel, and each one needs the same working rules. A skill is a folder of instructions an agent reads only when the task needs it.",
+      "The names are Indonesian. manusiakan makes text sound human, visualkan handles 3D and media, ingatindong gives agents a memory, and pengendalisemuanya drives desktop software from the command line. akhirdepan and tumpukanfull cover frontend and full-stack work.",
     ],
     system: [
       { step: "Route", detail: "Each skill states what it owns and which one takes over at the border." },
@@ -340,7 +340,7 @@ export const projects: Project[] = z.array(projectSchema).length(8).parse([
     ],
     figures: [],
     lesson:
-      "Short rules with a reason get followed. Long ones get skimmed, by agents and by me.",
+      "Short rules that come with a reason get followed. Long ones get skimmed.",
     limits: "They’re tuned to my own setup. manusiakan builds on blader/humanizer and pengendalisemuanya wraps CLI-Anything, both credited in their repositories.",
   },
 ]);

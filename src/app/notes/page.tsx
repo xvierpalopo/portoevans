@@ -16,45 +16,44 @@ export default function NotesPage() {
     <main id="content">
       <PageIntro
         title="Field notes"
-        lead="Universitas Indonesia’s AI degree took its first students in 2026, and I’m one of them. There’s no survival guide from last year, so here’s mine: what each course covers, what it costs you, and what comes back when you build something."
+        lead="Course reviews from the first cohort of the AI degree at Universitas Indonesia: what each one covers, what it demands and what carries over."
       />
 
-      <section className="wrap grid gap-x-6 gap-y-8 py-[var(--section)] md:grid-cols-12 md:items-end">
-        <MediaFigure media={slots.vectors} sizes="(max-width: 768px) 92vw, 56vw" className="md:col-span-7" />
-        <div className="md:col-span-4 md:col-start-9">
-          <p className="text-xl font-semibold">{semester.label}</p>
-          <p className="mt-3 max-w-[40ch]">
-            {semester.credits} credits, {semester.majorCredits} of them in the four courses below. The curriculum
-            guide counts one credit as 45 hours of work, so the plan is 900 hours before anyone opens a competition page.
+      <section className="wrap grid gap-x-6 gap-y-8 pb-[var(--section)] md:grid-cols-12 md:items-end">
+        <MediaFigure media={slots.vectors} sizes="(max-width: 768px) 92vw, 62vw" className="md:col-span-8" />
+        <div className="md:col-span-4">
+          <h2 className="t-3">{semester.label}</h2>
+          <p className="quiet mt-3 max-w-[40ch]">
+            {semester.credits} credits, {semester.majorCredits} of them in the four courses below. The curriculum guide counts
+            one credit as 45 hours of work, which makes 900 hours for the semester. The ratings are my own.
           </p>
-          <p className="mt-3 max-w-[40ch]">The ratings are mine, after one semester. Ask me again in 2030.</p>
         </div>
       </section>
 
       <section className="wrap pb-[var(--section)]" aria-label="Courses">
         {courses.map((course) => (
-          <article key={course.code} className="grid gap-x-6 gap-y-8 border-t border-deep/25 py-[clamp(40px,5vw,72px)] md:grid-cols-12">
-            <header className="md:col-span-5">
-              <h2 data-reveal="wide" className="display text-[clamp(2rem,3.5vw,3.4rem)]">
+          <article key={course.code} className="rule grid gap-x-6 gap-y-7 border-t py-[clamp(36px,4.5vw,72px)] md:grid-cols-12">
+            <header className="md:col-span-5 md:self-start lg:sticky lg:top-24">
+              <h2 data-reveal="rise" className="t-1">
                 {course.name}
               </h2>
-              <p className="mt-3">
+              <p className="quiet mt-3">
                 {course.localName}, {course.credits} credits
               </p>
-              <div className="mt-6 grid gap-2">
+              <div className="mt-5 grid gap-1">
                 <Meter label="Difficulty" value={course.difficulty} />
                 <Meter label="Workload" value={course.workload} />
               </div>
             </header>
             <div className="grid gap-7 md:col-span-6 md:col-start-7">
-              <p className="prose-serif">{course.covers}</p>
+              <p className="t-lead">{course.covers}</p>
               <div>
-                <h3 className="text-lg font-semibold">What actually transfers</h3>
-                <p className="prose-serif mt-2">{course.transfers}</p>
+                <h3 className="t-3">What carries over</h3>
+                <p className="prose mt-2">{course.transfers}</p>
               </div>
               <div>
-                <h3 className="text-lg font-semibold">Honestly</h3>
-                <p className="prose-serif mt-2">{course.honest}</p>
+                <h3 className="t-3">What to expect</h3>
+                <p className="prose mt-2">{course.honest}</p>
               </div>
               {course.evidence ? (
                 <p>
@@ -69,17 +68,17 @@ export default function NotesPage() {
         ))}
       </section>
 
-      <section className="bg-butter">
-        <div className="wrap py-[var(--section)]">
-          <h2 data-reveal="wide" className="display text-[clamp(2.2rem,5.4vw,5.4rem)]">
-            From lanyards to PyTorch
+      <section className="on-butter">
+        <div className="wrap py-[clamp(64px,8vw,128px)]">
+          <h2 data-reveal="rise" className="t-1">
+            How I got here
           </h2>
-          <ol className="mt-12 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+          <ol className="path mt-[clamp(32px,4vw,64px)]">
             {path.map((stop) => (
-              <li key={stop.when} className="border-t-2 border-deep pt-4">
-                <p>{stop.when}</p>
-                <h3 className="mt-2 text-2xl leading-tight font-semibold [font-stretch:112%]">{stop.title}</h3>
-                <p className="mt-3 max-w-[44ch]">{stop.detail}</p>
+              <li key={stop.when} className="border-t-2 border-ink pt-4">
+                <p className="t-small">{stop.when}</p>
+                <h3 className="t-2 mt-2">{stop.title}</h3>
+                <p className="quiet mt-3 max-w-[44ch]">{stop.detail}</p>
               </li>
             ))}
           </ol>

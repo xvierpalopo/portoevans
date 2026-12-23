@@ -43,7 +43,7 @@ export const comparisonSchema = z.object({
 export const projectSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   title: text,
-  /** Two or three words under the hero card. */
+  /** Two or three words that say what it is. */
   kind: text,
   tagline: text,
   role: text,
@@ -115,17 +115,20 @@ export const usesGroupSchema = z.object({
   items: z.array(entrySchema.extend({ icon: toolId.optional() })).min(1),
 });
 
-export const esportsStopSchema = z.object({
-  when: text,
+export const matchSchema = z.object({
+  /** Shown on the switch between the two finals. */
+  year: text,
   result: text,
-  /** Archivo’s width axis runs from 62 to 125. */
-  width: z.number().min(62).max(125),
-  event: text,
+  /** The in-game name on that year’s broadcast. */
+  nickname: text,
+  team: text,
+  opponent: text,
   score: text,
-  text: text.optional(),
-  /** YouTube id and length in seconds. */
-  video: z.object({ id: z.string().regex(/^[\w-]{11}$/), length: z.number().int().positive() }).optional(),
-  moments: z.array(z.object({ at: z.number().int().nonnegative(), label: text, note: text })).default([]),
+  summary: text,
+  /** YouTube id. */
+  video: z.string().regex(/^[\w-]{11}$/),
+  /** Seconds into the stream. */
+  moments: z.array(z.object({ at: z.number().int().nonnegative(), label: text, note: text })).min(1),
 });
 
 export const nowItemSchema = z.object({ title: text, detail: text });
@@ -135,5 +138,5 @@ export type Course = z.infer<typeof courseSchema>;
 export type Comparison = z.infer<typeof comparisonSchema>;
 export type Tool = z.infer<typeof toolSchema>;
 export type Language = z.infer<typeof languageSchema>;
-export type EsportsStop = z.infer<typeof esportsStopSchema>;
+export type Match = z.infer<typeof matchSchema>;
 export type Media = z.infer<typeof mediaSchema>;

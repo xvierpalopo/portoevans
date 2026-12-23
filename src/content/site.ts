@@ -6,24 +6,20 @@ export const site = z
     name: z.string(),
     fullName: z.string(),
     description: z.string(),
-    email: z.email().optional(),
-    /** First link becomes the main button when there is no email. */
+    email: z.email(),
     links: z.array(linkSchema).min(1),
-    instagram: z.array(linkSchema).min(1),
     nav: z.array(z.object({ label: z.string(), href: z.string().startsWith("/") })),
   })
   .parse({
     name: "Evans Kano",
     fullName: "Evans Anthony Xavier Wilbert Kano",
     description:
-      "Evans Kano studies Artificial Intelligence at Universitas Indonesia, in the programme’s first class. Software that runs on your own device, and video.",
+      "Evans Kano builds AI software that runs on your own device, and shoots and edits video. First-cohort Artificial Intelligence student at Universitas Indonesia.",
     email: "evansnobbers@gmail.com",
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/evans-kano-8a5140327/" },
       { label: "GitHub", href: "https://github.com/xvierpalopo" },
-    ],
-    instagram: [
-      { label: "@evanskano", href: "https://www.instagram.com/evanskano/" },
+      { label: "Instagram", href: "https://www.instagram.com/evanskano/" },
     ],
     nav: [
       { label: "Work", href: "/#work" },

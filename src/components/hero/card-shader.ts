@@ -55,7 +55,7 @@ void main() {
   vec3 normal = normalize(cross(dFdx(vView), dFdy(vView)));
   float light = 0.62 + 0.46 * abs(dot(normal, normalize(vec3(-0.35, 0.3, 0.88))));
   float haze = smoothstep(8.5, 19.0, -vView.z);
-  vec3 lit = mix(color * light, vec3(0.106, 0.235, 0.341), haze * 0.45);
+  vec3 lit = mix(color * light, vec3(0.953, 0.957, 0.937), haze * 0.55);
 
   gl_FragColor = vec4(mix(lit, color, flat_), alpha);
 }`;
