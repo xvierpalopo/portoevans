@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-backdrop: #16324a;
+  --color-deep: #0e2233;
+  --color-lift: #3c6785;
+  --color-butter: #f2e394;
+  --color-paper: #f3f4ef;
+
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-stix), "Times New Roman", serif;
+
+  --radius-*: initial;
+  --radius-frame: 6px;
+
+  --ease-lens: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --margin: clamp(20px, 4vw, 64px);
+  --section: clamp(80px, 11vw, 168px);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-deep);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus, var(--color-lift));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-butter);
+  color: var(--color-deep);
+}
+
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    max-width: 1560px;
+    padding-inline: var(--margin);
+  }
+
+  .on-backdrop {
+    --focus: var(--color-butter);
+    background: var(--color-backdrop) url("/assets/media/backdrop.webp") center / cover;
+    color: var(--color-paper);
+  }
+
+  .display {
+    font-stretch: 125%;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 0.96;
+    margin-inline-start: -0.045em;
+    text-wrap: balance;
+  }
+
+  .prose-serif {
+    font-family: var(--font-serif);
+    font-size: clamp(1.1875rem, 0.4vw + 1.1rem, 1.375rem);
+    line-height: 1.5;
+    max-width: 60ch;
+    text-wrap: pretty;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: var(--radius-frame);
+    background: var(--btn-bg, var(--color-deep));
+    color: var(--btn-ink, var(--color-paper));
+    font-weight: 600;
+    transition: transform 0.12s var(--ease-lens), background-color 0.18s, color 0.18s;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      background: var(--btn-hover, var(--color-lift));
+    }
+  }
+
+  .btn-butter {
+    --btn-bg: var(--color-butter);
+    --btn-ink: var(--color-deep);
+    --btn-hover: var(--color-paper);
+  }
+  .btn-line {
+    --btn-bg: transparent;
+    --btn-ink: currentColor;
+    border: 1px solid currentColor;
+  }
+
+  .nav-link {
+    text-decoration: underline transparent 2px;
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color 0.18s;
+  }
+  @media (hover: hover) {
+    .nav-link:hover {
+      text-decoration-color: var(--focus, var(--color-lift));
+    }
+  }
+
+  /* Index rows: the still opens up beside the title on hover. */
+  .row {
+    display: grid;
+    grid-template-columns: 5fr 5fr 160px;
+    align-items: center;
+    gap: 24px;
+    min-height: 116px;
+    padding-block: 12px;
+  }
+  .row-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 1144 / 720;
+    border-radius: var(--radius-frame);
+    overflow: hidden;
+  }
+  .row .display {
+    transition: transform 0.45s var(--ease-lens);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .row:hover .display {
+      transform: translateX(14px);
+    }
+  }
+  @media (max-width: 760px) {
+    .row {
+      grid-template-columns: 1fr 96px;
+      gap: 6px 18px;
+      padding-block: 18px;
+    }
+    .row-thumb {
+      grid-area: 1 / 2 / span 2;
+    }
+  }
+
+  .site-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: 84px var(--margin) 32px;
+    border: 0;
+  }
+  .site-menu:popover-open {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-thickness 0.15s;
+  }
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration-thickness: 3px;
+    }
+  }
+}
+
+/* Desqueeze: headings arrive as an anamorphic frame and stretch to full width. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-reveal="wide"] {
+    transform: scaleX(0.5);
+    transform-origin: 0 50%;
+    opacity: 0;
+    transition: transform 0.95s var(--ease-lens), opacity 0.35s linear;
+  }
+  [data-reveal="frame"] {
+    clip-path: inset(0 25% 0 25% round 6px);
+    opacity: 0.001;
+    transition: clip-path 1s var(--ease-lens), opacity 0.3s linear;
+  }
+  [data-reveal="bar"] {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.1s var(--ease-lens);
+  }
+  [data-reveal][data-in] {
+    transform: none;
+    clip-path: inset(0 0 0 0 round 6px);
+    opacity: 1;
+  }
+  [data-reveal="wide"][data-in],
+  [data-reveal="bar"][data-in] {
+    clip-path: none;
+  }
+}

@@ -1,0 +1,192 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Hero } from "@/components/hero/hero";
+import { Meter } from "@/components/meter";
+import { Plate } from "@/components/plate";
+import { SiteHeader } from "@/components/site-header";
+import { honors } from "@/content/honors";
+import { courses } from "@/content/notes";
+import { projectBySlug, projects } from "@/content/projects";
+import type { Media } from "@/content/schema";
+
+const cards = projects.map((p) => ({
+  slug: p.slug,
+  title: p.title,
+  kind: p.kind,
+  poster: p.media.poster,
+  video: p.media.video,
+  alt: p.media.alt,
+}));
+
+const features = ["bahasa-dugong", "toolmate", "putaranfile"].map((slug) => projectBySlug.get(slug)!);
+const index = projects.filter((p) => !features.includes(p));
+
+const lens: Media = {
+  poster: "/assets/media/lens.jpg",
+  video: "/assets/media/lens.mp4",
+  alt: "A vintage cinema lens turning in front of a blue studio backdrop while a yellow flare crosses the glass",
+  origin: "generated",
+};
+
+const film = [
+  { name: "Remotion", detail: "The PutaranFile promo is 42 seconds of React, rendered at 60 fps.", href: "/work/putaranfile" },
+  { name: "After Effects", detail: "I wrote peniruwarna, a panel that borrows the colours of a film still.", href: "/work/peniruwarna" },
+  { name: "OH Fasilkom UI", detail: "Documentation and cinematography staff.", href: "/honors" },
+];
+
+export default function Home() {
+  return (
+    <main id="content">
+      <Hero cards={cards}>
+        <SiteHeader />
+        <div className="wrap hero-open">
+          <h1 className="display hero-title" aria-label="I train models and pull focus">
+            <span className="hero-line" aria-hidden="true">
+              <span>I train</span> <span>models</span>
+            </span>
+            <span className="hero-line" aria-hidden="true">
+              <span>and pull</span> <span>focus</span>
+            </span>
+          </h1>
+          <div className="hero-intro">
+            <p className="text-lg leading-snug md:text-xl">
+              I’m Evans Kano, a first-year AI student at Universitas Indonesia. I build software that runs on your own
+              device, and I shoot and edit video.
+            </p>
+            <p className="hero-scroll mt-4 text-butter">Scroll to roll</p>
+          </div>
+        </div>
+      </Hero>
+
+      <section id="work" className="wrap scroll-mt-0 py-[var(--section)]">
+        <h2 data-reveal="wide" className="display text-[clamp(2.6rem,6.4vw,6.5rem)]">
+          Three I’d show first
+        </h2>
+
+        <div className="mt-[clamp(40px,6vw,96px)] grid gap-y-[clamp(72px,9vw,140px)]">
+          {features.map((project, i) => (
+            <article key={project.slug} className="grid items-end gap-x-6 gap-y-7 md:grid-cols-12">
+              <div
+                data-reveal="frame"
+                className={i === 1 ? "md:order-2 md:col-span-7 md:col-start-6" : i === 0 ? "md:col-span-8" : "md:col-span-7"}
+              >
+                <Plate media={project.media} sizes="(max-width: 768px) 92vw, 64vw" />
+              </div>
+              <div className={i === 1 ? "md:order-1 md:col-span-4" : i === 0 ? "md:col-span-4" : "md:col-span-4 md:col-start-9"}>
+                <h3 className="display text-[clamp(1.9rem,3vw,2.9rem)]">
+                  <Link href={`/work/${project.slug}`} className="nav-link">
+                    {project.title}
+                  </Link>
+                </h3>
+                <p className="mt-3 max-w-[34ch] text-lg leading-snug">{project.tagline}</p>
+                <dl className="mt-6 grid grid-cols-2 gap-5 border-t border-deep/25 pt-5">
+                  {project.proof.slice(0, 2).map((item) => (
+                    <div key={item.label} className="flex flex-col-reverse justify-end gap-1">
+                      <dt className="text-[0.9375rem] leading-snug opacity-85">{item.label}</dt>
+                      <dd className="text-3xl font-semibold tabular-nums [font-stretch:112%]">{item.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <h3 className="mt-[clamp(80px,10vw,150px)] text-xl font-semibold">Five more</h3>
+        <ul className="mt-5 border-t border-deep/25">
+          {index.map((project) => (
+            <li key={project.slug} className="border-b border-deep/25">
+              <Link href={`/work/${project.slug}`} className="row group">
+                <span className="display text-[clamp(1.5rem,2.6vw,2.4rem)]">{project.title}</span>
+                <span className="max-w-[46ch] leading-snug">{project.tagline}</span>
+                <span className="row-thumb">
+                  <Image src={project.media.poster} alt="" fill sizes="160px" className="object-cover" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="on-backdrop">
+        <div className="wrap grid gap-x-6 gap-y-10 py-[var(--section)] md:grid-cols-12">
+          <h2 data-reveal="wide" className="display text-[clamp(2.6rem,6.4vw,6.5rem)] md:col-span-12">
+            Behind the camera
+          </h2>
+          <div data-reveal="frame" className="md:col-span-7">
+            <Plate media={lens} sizes="(max-width: 768px) 92vw, 56vw" />
+          </div>
+          <div className="md:col-span-4 md:col-start-9 md:self-end">
+            <p className="prose-serif">
+              An anamorphic lens squeezes the picture, and someone stretches it back afterwards. I like both halves of
+              that job. I shoot on a Sony A7C II, grade in DaVinci Resolve, and write my own tools when the edit needs one.
+            </p>
+            <ul className="mt-8 grid gap-5 border-t border-paper/35 pt-6">
+              {film.map((item) => (
+                <li key={item.name}>
+                  <Link href={item.href} className="nav-link font-semibold">
+                    {item.name}
+                  </Link>
+                  <p className="leading-snug opacity-90">{item.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-butter text-deep">
+        <div className="wrap py-[clamp(64px,8vw,120px)]">
+          <h2 data-reveal="wide" className="display text-[clamp(2.2rem,4.6vw,4.6rem)]">
+            On the scoreboard
+          </h2>
+          <ul className="mt-9 border-t border-deep/40">
+            {honors
+              .filter((h) => h.featured)
+              .map((honor) => (
+                <li key={honor.event} className="grid gap-x-6 gap-y-1 border-b border-deep/40 py-5 md:grid-cols-12 md:items-baseline">
+                  <span className="text-2xl font-semibold [font-stretch:112%] md:col-span-5 md:text-3xl">{honor.result}</span>
+                  <span className="font-semibold md:col-span-4">
+                    {honor.event}
+                    {honor.host ? <span className="font-normal">, {honor.host}</span> : null}
+                  </span>
+                  <span className="md:col-span-3">{honor.detail}</span>
+                </li>
+              ))}
+          </ul>
+          <Link href="/honors" className="btn mt-9">
+            See the proof
+          </Link>
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap grid gap-x-6 gap-y-12 py-[var(--section)] md:grid-cols-12">
+          <div className="md:col-span-5">
+            <h2 data-reveal="wide" className="display text-[clamp(2.6rem,5.2vw,5.4rem)]">
+              Notes from the first class
+            </h2>
+            <p className="prose-serif mt-6 max-w-[38ch]">
+              The AI degree at Fasilkom UI is new, so nobody could tell us which courses matter later. I’m writing it down
+              for whoever comes next.
+            </p>
+            <Link href="/notes" className="btn mt-8">
+              Read the notes
+            </Link>
+          </div>
+          <ul className="md:col-span-6 md:col-start-7">
+            {courses.map((course) => (
+              <li key={course.code} className="border-t border-deep/25 py-6 last:border-b">
+                <h3 className="text-2xl font-semibold [font-stretch:112%]">{course.name}</h3>
+                <div className="mt-4 grid gap-2 lg:grid-cols-2">
+                  <Meter label="Difficulty" value={course.difficulty} />
+                  <Meter label="Workload" value={course.workload} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
+  );
+}
