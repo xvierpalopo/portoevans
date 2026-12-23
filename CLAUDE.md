@@ -56,7 +56,7 @@ Designed at 375 to 430px, not shrunk from desktop.
 
 - Real screenshots, recordings and Evans’ own photos are evidence. Generated clips and stock are atmosphere and carry a credit. Never present either as something Evans shot, and never put them in “Behind the camera”.
 - Every `<video>` has `muted`, `playsInline`, `webkit-playsinline`, `preload="metadata"` and a poster. Use `Loop` or `Plate`. Personal clips are trimmed, silent and free of metadata.
-- YouTube goes through `src/lib/youtube.ts`: plain no-cookie embeds, created on a tap, one fresh iframe per moment. Do not bring back the IFrame Player API or reuse a player between videos, which is what left the 2025 final black.
+- YouTube goes through `src/lib/youtube.ts`: plain no-cookie embeds, created on a tap, one fresh iframe per moment. The still stays on top until the embed reports that it is playing. Do not reuse a player between videos, which is what left the 2025 final black.
 - The Artfest loop is Evans’ own edit, stored as MP4 in `public/assets/film/`. An iframe can’t be trusted to autoplay on iOS.
 - `public/assets/inbox/` is private and ignored by git. Anything published from it is trimmed first. Exam cards, QR codes, health data and other people’s faces stay there.
 - Photos and clips outside projects are listed in `src/content/media.ts`. Swapping: `docs/MEDIA_SWAP_GUIDE.md`.

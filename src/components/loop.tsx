@@ -45,10 +45,11 @@ export function Loop({ src, small, poster, play = null, onPlayingChange }: Props
     start();
     // Low Power Mode refuses autoplay until the page has been touched.
     window.addEventListener("pointerup", start, { once: true });
-    // A clip that says it is playing but stands still gets loaded again.
+    // A clip that has its data and still stands still gets loaded again. One that is only waiting
+    // for a slow connection must not be, because that would throw the download away.
     let last = -1;
     const watch = window.setInterval(() => {
-      if (!el.paused && el.currentTime === last) {
+      if (!el.paused && el.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA && el.currentTime === last) {
         el.load();
         start();
       }

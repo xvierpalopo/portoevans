@@ -698,7 +698,7 @@ html[data-lights="down"] .notch-eyes {
 }
 .screen iframe[data-loaded] {
   opacity: 1;
-  transition: opacity 0.4s 0.5s;
+  transition: opacity 0.4s;
 }
 .screen-wait {
   position: absolute;

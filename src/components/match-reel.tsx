@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { Match } from "@/content/schema";
-import { embedUrl, stillUrl, watchUrl } from "@/lib/youtube";
+import { embedUrl, stillUrl, watchUrl, whenPlaying } from "@/lib/youtube";
 import { PlayIcon } from "./play-icon";
 
 const clock = (s: number) => {
@@ -21,7 +21,7 @@ export function MatchReel({ matches }: { matches: Match[] }) {
   const [index, setIndex] = useState(matches.length - 1);
   /** Counts up on every press, so choosing the same moment twice starts it again. */
   const [take, setTake] = useState<{ at: number; id: number } | null>(null);
-  /** The take whose player has loaded. Until then the broadcast’s still stays on screen. */
+  /** The take that is playing. Until then the broadcast’s still stays on screen. */
   const [loaded, setLoaded] = useState(0);
 
   const match = matches[index]!;
@@ -72,7 +72,7 @@ export function MatchReel({ matches }: { matches: Match[] }) {
             <iframe
               key={take.id}
               data-loaded={loaded === take.id || undefined}
-              onLoad={() => setLoaded(take.id)}
+              onLoad={(event) => whenPlaying(event.currentTarget, () => setLoaded(take.id))}
               src={embedUrl(match.video, take.at)}
               title={`${match.year} grand final, from ${clock(take.at)}`}
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"

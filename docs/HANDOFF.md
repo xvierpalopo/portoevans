@@ -18,7 +18,7 @@ Status per 23 Desember 2026: iterasi “coba dulu, baca belakangan”. Konsep �
 ## Video
 
 - **Artfest**: MP4 lokal di `public/assets/film/`, dua potongan teaser (detik 38 sampai 50 dan 57 sampai 65). Versi penuh dengan suara dibuka di YouTube.
-- **Final POR** (`match-reel.tsx`): tiap momen membuat iframe baru. Gambar siaran menutupi layar sampai player selesai dimuat.
+- **Final POR** (`match-reel.tsx`): tiap momen membuat iframe baru. Gambar siaran menutupi layar sampai YouTube melapor videonya berjalan (`whenPlaying` di `src/lib/youtube.ts`).
 
 ## Hal yang mudah salah
 
