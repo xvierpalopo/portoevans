@@ -1,0 +1,303 @@
+.stage {
+  --strip: 0px;
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: clip;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scene {
+  position: absolute;
+  inset: 0 0 var(--strip);
+}
+.scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  outline: none;
+  opacity: 0;
+}
+.stage[data-ready] .scene canvas {
+  opacity: 1;
+}
+
+/* Text and controls sit on top, but only the controls catch the pointer. */
+.bar,
+.quote,
+.intro,
+.tags,
+.foot {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.stage button,
+.stage a {
+  pointer-events: auto;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding-inline: var(--margin);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.bar div {
+  display: flex;
+  gap: 6px;
+  margin-right: -12px;
+}
+.bar button {
+  min-height: 44px;
+  padding-inline: 12px;
+  font-weight: 500;
+}
+.bar button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.quote {
+  margin: 0 auto;
+  padding-inline: var(--margin);
+  text-align: center;
+  font-size: min(8.6vw, 16.5svh);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.043em;
+}
+.quote[data-lang="en"] {
+  font-size: min(7vw, 15svh);
+}
+.quote span {
+  display: block;
+}
+/* The scene draws the same letters at the same spot, where glass can bend them. */
+.stage[data-ready] .quote {
+  color: transparent;
+}
+
+.intro {
+  position: absolute;
+  left: var(--margin);
+  bottom: 30px;
+  max-width: 31ch;
+  font-size: clamp(1.0625rem, 1.15vw, 1.375rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.foot {
+  position: absolute;
+  right: var(--margin);
+  bottom: 30px;
+  display: grid;
+  justify-items: end;
+  gap: 14px;
+  max-width: 25ch;
+  text-align: right;
+  font-size: clamp(1rem, 1.1vw, 1.3125rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.quote,
+.intro,
+.foot {
+  transition: opacity 0.35s, visibility 0.35s;
+}
+.stage[data-open] :is(.quote, .intro, .foot) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ---------- labels ---------- */
+.tags {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tags button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 5px 12px 6px;
+  border-radius: 99px;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s;
+}
+.tags button::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.tags button[data-on] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.stage[data-open] .tags {
+  visibility: hidden;
+}
+
+.stage:not([data-ready], [data-plain]) .tags {
+  visibility: hidden;
+}
+
+/* No WebGL: the list itself is the page. */
+.stage[data-plain] .tags {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px var(--margin);
+}
+.stage[data-plain] .tags button {
+  position: relative;
+  min-height: 46px;
+  padding-inline: 20px;
+  opacity: 1;
+  pointer-events: auto;
+}
+.stage[data-plain] .foot {
+  display: none;
+}
+
+/* ---------- an open object ---------- */
+.panel {
+  position: absolute;
+  z-index: 2;
+  left: 55%;
+  right: var(--margin);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 32px;
+  max-width: 560px;
+}
+.panel-text {
+  display: grid;
+  gap: 18px;
+  max-width: 40ch;
+  font-size: clamp(1.0625rem, 1.2vw, 1.4375rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.panel-text > * {
+  animation: rise 0.6s var(--ease-out) backwards;
+}
+.panel-text > :nth-child(2) {
+  animation-delay: 0.05s;
+}
+.panel-text > :nth-child(3) {
+  animation-delay: 0.1s;
+}
+.panel h2 {
+  font-size: clamp(2.5rem, 5.4vw, 5.25rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  outline: none;
+}
+.panel .lead {
+  font-size: clamp(1.25rem, 1.75vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+}
+.panel-do {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.panel-nav {
+  display: flex;
+  gap: 8px;
+  margin-left: 12px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 9 / 10) {
+  .stage {
+    --strip: 84px;
+  }
+  .bar {
+    height: 56px;
+  }
+  .quote {
+    padding-top: 6px;
+    text-align: left;
+    font-size: min(13.4vw, 9svh);
+  }
+  .quote[data-lang="en"] {
+    font-size: min(12.8vw, 7svh);
+  }
+  .quote span {
+    text-wrap: balance;
+  }
+  .intro {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    max-width: 44ch;
+    margin-top: 12px;
+    padding-inline: var(--margin);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .foot {
+    inset: auto 0 0;
+    height: var(--strip);
+    max-width: none;
+    padding: 0 var(--margin) env(safe-area-inset-bottom);
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    justify-items: start;
+    gap: 16px;
+    text-align: left;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .panel {
+    inset: auto 0 0;
+    transform: none;
+    max-width: none;
+    padding: 0 var(--margin) calc(20px + env(safe-area-inset-bottom));
+    gap: 22px;
+  }
+  .panel-text {
+    gap: 10px;
+    font-size: 1rem;
+    line-height: 1.42;
+  }
+  .panel-nav {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-text > * {
+    animation: none;
+  }
+}
