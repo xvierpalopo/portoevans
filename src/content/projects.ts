@@ -78,7 +78,7 @@ export const projects: Project[] = z.array(projectSchema).length(8).parse([
     },
     context: [
       "In Indonesia you usually find a repair technician through a neighbour, agree on a price at the door and hope. Our team of four built ToolMate for STACK 2026 at GDGoC ITB: a marketplace for AC, plumbing and electrical repairs that checks for danger first.",
-      "I wrote the Next.js app, the API routes, the Supabase schema and the guardrail tests.",
+      "My side of it: the Next.js app, the API routes, the Supabase schema and the guardrail tests.",
     ],
     system: [
       { step: "Scan", detail: "A photo, symptom chips and a typed or spoken description go to the server." },
@@ -124,7 +124,7 @@ export const projects: Project[] = z.array(projectSchema).length(8).parse([
     },
     context: [
       "Free background removers on the web have mostly disappeared, and the ones left hand back a shrunken image. The one built into macOS is rough and doesn’t do video.",
-      "So I made my own. Hold Option, drag a file, and a glass ring opens at the cursor. Drop on a slice to cut out the background, compress, or convert between 270+ formats. Everything runs offline.",
+      "PutaranFile does all of it offline. Hold Option, drag a file, and a glass ring opens at the cursor. Drop on a slice to cut out the background, compress, or convert between 270+ formats.",
     ],
     system: [
       { step: "Catch", detail: "The app notices a drag with the hold key pressed and opens the ring where the cursor is." },
@@ -305,7 +305,7 @@ export const projects: Project[] = z.array(projectSchema).length(8).parse([
     slug: "agent-skills",
     title: "Agent skills",
     kind: "Open source",
-    tagline: "Written rules for coding agents, so I stop repeating myself.",
+    tagline: "House rules for coding agents, written down once.",
     role: "Author",
     status: "Six public repositories",
     stack: ["Claude Code", "Antigravity", "Markdown", "MCP", "XERJ"],
@@ -324,7 +324,7 @@ export const projects: Project[] = z.array(projectSchema).length(8).parse([
       origin: "generated",
     },
     context: [
-      "I run several coding agents in parallel, and I don’t want to explain the same rules to each of them. A skill is a folder of instructions an agent reads only when the task needs it.",
+      "Several coding agents run in parallel here, and explaining the house rules to each one gets old fast. A skill is a folder of instructions an agent reads only when the task needs it.",
       "The names are Indonesian verbs, more or less. manusiakan makes text sound human, visualkan handles 3D and media, ingatindong gives agents a memory, and pengendalisemuanya drives desktop software from the command line. akhirdepan and tumpukanfull cover frontend and full-stack work.",
     ],
     system: [

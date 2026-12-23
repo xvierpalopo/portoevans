@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 
 export function SiteFooter() {
   return (
-    <footer className="on-backdrop">
+    <footer id="contact" className="on-backdrop">
       <div className="wrap grid gap-x-6 gap-y-14 py-[var(--section)] md:grid-cols-12">
         <div className="md:col-span-12">
           <h2 data-reveal="wide" className="display text-[clamp(2.6rem,7.4vw,7.5rem)]">
@@ -21,7 +21,7 @@ export function SiteFooter() {
                 </a>
               </li>
             ) : null}
-            {site.links.map((link, i) => (
+            {[...site.links, { label: "Instagram", href: site.instagram[0]!.href }].map((link, i) => (
               <li key={link.href}>
                 <a href={link.href} className={`btn ${i === 0 && !site.email ? "btn-butter" : "btn-line"}`}>
                   {link.label}
@@ -45,15 +45,11 @@ export function SiteFooter() {
 
         <div className="grid gap-4 text-[0.9375rem] md:col-span-12">
           <p>
-            On Instagram I’m{" "}
-            <a href={site.instagram[0]?.href} className="link">
-              {site.instagram[0]?.label}
-            </a>
-            , or{" "}
+            The Instagram button goes to {site.instagram[0]?.label}. The smaller circle is at{" "}
             <a href={site.instagram[1]?.href} className="link">
               {site.instagram[1]?.label}
-            </a>{" "}
-            for the smaller circle.
+            </a>
+            .
           </p>
           <p className="max-w-[90ch] opacity-80">
             {site.fullName}. Product screens and recordings are the real thing. A few studio clips were generated with

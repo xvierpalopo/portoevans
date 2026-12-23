@@ -80,26 +80,26 @@ export const path = z.array(z.object({ when: z.string(), title: z.string(), deta
   {
     when: "Junior high",
     title: "Maths competitions",
-    detail: "Math Action in 2021 and 2022, a third place, and a pile of badges I still have.",
+    detail: "Math Action in 2021 and 2022, a third place, and a pile of badges that never got thrown out.",
   },
   {
     when: "High school, Malang",
     title: "PHP, MySQL and a camera",
-    detail: "Web basics at SMAK Kolese Santo Yusup, while leading multimedia and documentation for Artfest Kosayu and orientation week.",
+    detail: "Web basics at SMAK Kolese Santo Yusup, between running multimedia for school events and cutting the Artfest 2025 teaser.",
   },
   {
     when: "2025 to 2026",
     title: "A year of cram school",
-    detail: "A year of classes at Inten for the university entrance exam. I summed it up on Instagram as “1 2 3 4 selesai”. Done.",
+    detail: "Classes at Inten for the university entrance exam. The Instagram summary was “1 2 3 4 selesai”, or one to four, done.",
   },
   {
     when: "August 2026",
     title: "First class of a new degree",
-    detail: "The Artificial Intelligence programme at Fasilkom UI took its first students. No seniors to borrow notes from, so I write my own.",
+    detail: "The Artificial Intelligence programme at Fasilkom UI took its first students. With no seniors to borrow notes from, these had to be written.",
   },
   {
     when: "December 2026",
     title: "A model in the browser",
-    detail: "I trained and shipped a 327,799-parameter network that reads 16 languages on a phone, with no server behind it.",
+    detail: "327,799 parameters that read 16 languages on a phone, with no server behind them.",
   },
 ]);
