@@ -10,10 +10,10 @@ The page opens with a 3D ribbon of moving project clips. As you scroll, the ribb
 
 | Route | What’s there |
 | --- | --- |
-| `/` | The ribbon, three featured projects, five more, camera work, results |
+| `/` | The ribbon, a short introduction, eight projects, photos and film, results |
 | `/work/[slug]` | A case study per project: context, how it works, measurements, what’s still rough |
 | `/notes` | Reviews of my first-semester courses and what transfers to real code |
-| `/honors` | Competition results, benchmarks, certificates |
+| `/honors` | Competition results, where it started, benchmarks, certificates |
 | `/uses` | Hardware, camera, agents and tools |
 | `/now` | What I’m building and entering next |
 
@@ -44,12 +44,12 @@ Set `NEXT_PUBLIC_SITE_URL` to the public address so the sitemap and social image
 
 ## Editing content
 
-Everything you read on the site is in `src/content/`. Zod checks each file, so a missing field stops the build. Clips go in `public/assets/media/` as `name.mp4` with a `name.jpg` poster.
+Everything you read on the site is in `src/content/`. Zod checks each file, so a missing field stops the build. Project clips go in `public/assets/media/` as `name.mp4` with a `name.jpg` poster. Every other photo and clip is listed in [docs/MEDIA_SWAP_GUIDE.md](docs/MEDIA_SWAP_GUIDE.md), and you can replace one by overwriting its file.
 
 Design rules are in [CLAUDE.md](CLAUDE.md). Research and asset notes are in [docs/](docs/).
 
 ## Credits
 
-The ribbon idea started from Vante, a free template on motionsites.ai. The code here is written from scratch. Six studio clips were generated with Google Flow, and the site says so where they appear. Product screens and recordings come from the projects themselves.
+The ribbon idea started from Vante, a free template on motionsites.ai. The code here is written from scratch. Six studio clips were generated with Google Flow. Three photos and one clip are free stock from Unsplash and Pexels. The site labels both. The Shanghai photos, the trophies and every product screen are mine.
 
 ToolMate was built with Jessica Mayta, Grivinie Gwynneth and Farabi Azzam. Type is Archivo and STIX Two Text, both under the SIL Open Font License.

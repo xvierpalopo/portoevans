@@ -4,7 +4,7 @@ Personal portfolio of Evans Kano. This file is the design system. It wins over a
 
 ## Concept: “Desqueeze”
 
-An anamorphic lens squeezes the picture onto film, and the picture is stretched back in post. Evans works on both sides of that sentence: he shoots, and he builds the software. So the site opens as a screening room (a ribbon of moving work in 3D that lands as a contact sheet) and then becomes a dossier you can read.
+An anamorphic lens squeezes the picture onto film, and the picture is stretched back in post. Evans works on both sides of that sentence, behind the camera and in the software. So the site opens as a screening room (a ribbon of moving work in 3D that lands as a contact sheet) and then becomes a dossier you can read.
 
 One signature: headings enter horizontally squeezed (`scaleX(.5)`) and desqueeze to full width. Nothing else on the page competes with it.
 
@@ -49,7 +49,9 @@ Archivo and STIX replace the skill default (Helvetica, Montserrat, Poppins) beca
 
 ## Media
 
-- Real screenshots and recordings are evidence. Generated plates are atmosphere. Never caption a generated plate as footage Evans shot.
+- Real screenshots, recordings and Evans’ own photos are evidence. Generated plates and stock are atmosphere. Never present either as something Evans shot.
+- Photos and clips outside projects are listed in `src/content/media.ts`. Own photos live in `public/assets/photos/`, stock in `public/assets/placeholders/`.
+- `src/lib/media-credit.ts` prints the credit. A stock credit disappears when the file is overwritten. Swapping instructions: `docs/MEDIA_SWAP_GUIDE.md`.
 - `public/assets/media/<name>.mp4` with `<name>.jpg` as poster. Under 3 MB, H.264, no audio.
 - Every slot has a procedural shader fallback, so a missing file never shows an empty box.
 
@@ -58,7 +60,8 @@ Archivo and STIX replace the skill default (Helvetica, Montserrat, Poppins) beca
 - English, plain, first person, a little dry. Short sentences. Run the `manusiakan` pass on anything visible.
 - Every number has a source in a repository, a syllabus or a scoreboard. If there is no source, there is no number.
 - Credit teammates by name for work they did.
-- Never publish: private emails, student numbers, open security findings, teammates’ personal data.
+- Never publish: private emails, student numbers, open security findings, teammates’ personal data. The contact email is the one on the public GitHub profile.
+- Personal lines come from what Evans has written in public (Instagram, LinkedIn). Don’t invent anecdotes.
 
 ## Code
 
