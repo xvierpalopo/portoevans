@@ -1,16 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { YELLOW, copy, objects, type Lang } from "@/content/objects";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Bar } from "@/components/bar";
+import { Arrow } from "@/components/media";
+import { Go, Out, useSite } from "@/components/site";
+import type { HeroCopy, HeroObject } from "@/content/objects";
 import type { Mode, Scene } from "./scene";
 import { createSfx, type Sfx } from "./sfx";
 import "./stage.css";
 
-const ids = objects.map((o) => o.id);
+type Props = { objects: HeroObject[]; copy: HeroCopy; ground: string; next: string };
 
 /** The first screen. React holds the words and the buttons; scene.ts holds everything that moves. */
-export function Stage({ lang: first }: { lang: Lang }) {
-  const [lang, setLang] = useState(first);
+export function Stage({ objects, copy, ground, next }: Props) {
+  const { lang } = useSite();
   const [ready, setReady] = useState(false);
   const [plain, setPlain] = useState(false);
   const [mode, setMode] = useState<Mode>("orbit");
@@ -19,7 +22,6 @@ export function Stage({ lang: first }: { lang: Lang }) {
   const [hits, setHits] = useState(0);
   const [sound, setSound] = useState(false);
 
-  const main = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const headline = useRef<HTMLHeadingElement>(null);
   const intro = useRef<HTMLParagraphElement>(null);
@@ -39,7 +41,7 @@ export function Stage({ lang: first }: { lang: Lang }) {
           canvas: canvas.current!,
           headline: headline.current!,
           intro: intro.current!,
-          ids,
+          ids: objects.map((o) => o.id),
           tags: tags.current as HTMLButtonElement[],
           sfx: sounds,
           still,
@@ -64,16 +66,15 @@ export function Stage({ lang: first }: { lang: Lang }) {
       scene.current?.destroy();
       scene.current = null;
       sounds.destroy();
+      document.documentElement.style.removeProperty("--ground");
     };
-  }, []);
+  }, [objects]);
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.title = copy.title[lang];
     scene.current?.setHeadline();
   }, [lang, ready]);
 
-  const color = objects[held ?? open ?? -1]?.color ?? YELLOW;
+  const color = objects[held ?? open ?? -1]?.color ?? ground;
   useEffect(() => {
     if (scene.current) scene.current.setGround(color);
     else document.documentElement.style.setProperty("--ground", color);
@@ -82,8 +83,9 @@ export function Stage({ lang: first }: { lang: Lang }) {
   useEffect(() => scene.current?.setMode(mode), [mode, ready]);
 
   const was = useRef<number | null>(null);
+  const way = useRef(1);
   useEffect(() => {
-    scene.current?.open(open);
+    scene.current?.open(open, way.current);
     if (open !== null) {
       sfx.current?.open();
       title.current?.focus({ preventScroll: true });
@@ -94,7 +96,14 @@ export function Stage({ lang: first }: { lang: Lang }) {
     was.current = open;
   }, [open]);
 
-  const step = (by: number) => setOpen((i) => (i === null ? i : (i + by + objects.length) % objects.length));
+  const count = objects.length;
+  const step = useCallback(
+    (by: number) => {
+      way.current = by;
+      setOpen((i) => (i === null ? i : (i + by + count) % count));
+    },
+    [count],
+  );
   useEffect(() => {
     if (open === null) return;
     const key = (e: KeyboardEvent) => {
@@ -104,41 +113,32 @@ export function Stage({ lang: first }: { lang: Lang }) {
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [open]);
-
-  const swap = () => {
-    const next: Lang = lang === "id" ? "en" : "id";
-    window.history.replaceState(null, "", next === "id" ? "/" : "/en");
-    setLang(next);
-  };
+  }, [open, step]);
 
   const thing = open === null ? null : objects[open]!;
-  const count = hits === 0 ? copy.hint[lang] : copy.hits[lang][hits === 1 ? 0 : 1].replace("{n}", String(hits));
+  const status = hits === 0 ? copy.hint[lang] : copy.hits[lang][hits === 1 ? 0 : 1].replace("{n}", String(hits));
 
   return (
-    <main ref={main} className="stage" data-ready={ready || undefined} data-plain={plain || undefined} data-mode={mode} data-open={thing ? "" : undefined}>
+    <>
+    <section className="stage" data-ready={ready || undefined} data-plain={plain || undefined} data-mode={mode} data-open={thing ? "" : undefined}>
       <div className="scene">
         <canvas ref={canvas} aria-hidden="true" />
       </div>
 
-      <header className="bar">
-        <p>Evans Kano</p>
-        <div>
-          <button
-            type="button"
-            aria-pressed={sound}
-            onClick={() => {
-              sfx.current?.set(!sound);
-              setSound(!sound);
-            }}
-          >
-            {copy.sound[sound ? "on" : "off"][lang]}
-          </button>
-          <button type="button" lang={lang === "id" ? "en" : "id"} onClick={swap}>
-            {lang === "id" ? "English" : "Indonesia"}
-          </button>
-        </div>
-      </header>
+      <Bar>
+        <button
+          type="button"
+          className="bar-sound"
+          aria-pressed={sound}
+          aria-label={copy.sound[sound ? "on" : "off"][lang]}
+          onClick={() => {
+            sfx.current?.set(!sound);
+            setSound(!sound);
+          }}
+        >
+          <Speaker on={sound} />
+        </button>
+      </Bar>
 
       <h1 ref={headline} className="quote" data-lang={lang}>
         {copy.quote[lang].map((line) => (
@@ -168,7 +168,7 @@ export function Stage({ lang: first }: { lang: Lang }) {
       </ul>
 
       <div className="foot">
-        <p aria-live="polite">{count}</p>
+        <p aria-live="polite">{status}</p>
         <button type="button" className="btn btn-line" onClick={() => setMode(mode === "orbit" ? "tidy" : "orbit")}>
           {copy[mode === "orbit" ? "tidy" : "orbit"][lang]}
         </button>
@@ -184,31 +184,40 @@ export function Stage({ lang: first }: { lang: Lang }) {
             <p>{thing.detail[lang]}</p>
           </div>
           <div className="panel-do">
+            <Go className="btn" to={thing.page.to} slug={thing.page.slug}>
+              {thing.page.label[lang]}
+            </Go>
             {thing.link ? (
-              <a className="btn" href={thing.link.href} target="_blank" rel="noreferrer">
+              <Out className="btn btn-line" href={thing.link.href}>
                 {thing.link.label[lang]}
-              </a>
+              </Out>
             ) : null}
+          </div>
+          <div className="panel-nav">
+            <button type="button" className="btn btn-line btn-round" aria-label={copy.previous[lang]} onClick={() => step(-1)}>
+              <Arrow to="left" />
+            </button>
+            <button type="button" className="btn btn-line btn-round" aria-label={copy.next[lang]} onClick={() => step(1)}>
+              <Arrow />
+            </button>
             <button type="button" className="btn btn-line" onClick={() => setOpen(null)}>
               {copy.close[lang]}
             </button>
-            <span className="panel-nav">
-              <button type="button" className="btn btn-line btn-round" aria-label={copy.previous[lang]} onClick={() => step(-1)}>
-                <Arrow left />
-              </button>
-              <button type="button" className="btn btn-line btn-round" aria-label={copy.next[lang]} onClick={() => step(1)}>
-                <Arrow />
-              </button>
-            </span>
           </div>
         </section>
       ) : null}
-    </main>
+    </section>
+    <a className="below" href={next}>
+      {copy.below[lang]}
+      <Arrow to="down" />
+    </a>
+    </>
   );
 }
 
-const Arrow = ({ left = false }) => (
-  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d={left ? "M13 8H3m4-4L3 8l4 4" : "M3 8h10M9 4l4 4-4 4"} />
+const Speaker = ({ on }: { on: boolean }) => (
+  <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 7.8v4.4h2.8L10 15.6V4.4L5.8 7.8Z" fill="currentColor" />
+    <path d={on ? "M13 7.4a3.7 3.7 0 0 1 0 5.2M15.3 5a7 7 0 0 1 0 10" : "m13.4 8 4 4m0-4-4 4"} />
   </svg>
 );

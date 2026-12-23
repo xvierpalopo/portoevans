@@ -15,6 +15,8 @@ const WALL = -3;
 const NECK = [256, 176] as const;
 
 const { clamp, lerp } = THREE.MathUtils;
+/** An object that is swapped out is off the screen after this many seconds. */
+const LEAVE = 0.14;
 const wrap = (a: number) => a - TAU * Math.round(a / TAU);
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
@@ -70,6 +72,8 @@ type Body = {
   born: number;
   poke: number;
   hits: number;
+  /** When it was swapped out for its neighbour. */
+  gone: number;
 };
 
 const drawables = (root: THREE.Object3D) => {
@@ -278,6 +282,7 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
       born: 0.5 + i * 0.08,
       poke: -9,
       hits: 0,
+      gone: -9,
     };
   });
 
@@ -321,8 +326,10 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
   }
 
   // ---- state ----
-  let mode: Mode = still ? "tidy" : "orbit";
+  let mode: Mode = "orbit";
   let focus: number | null = null;
+  let openedAt = -9;
+  let passing = 1;
   let held: number | null = null;
   let hover: number | null = null;
   let throws = 0;
@@ -350,6 +357,8 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
       even[k] = even[k - 1]! + Math.hypot(Math.cos(a) * place.rx, Math.sin(a) * half, 0.35 * Math.sin(a) * place.rz);
     }
   }
+  /** Phones need the whole screen for the tidy grid, so the headline steps aside. */
+  const headlineShown = () => (focus !== null || (mode === "tidy" && !view.wide) ? 0 : 1);
   function angle(i: number) {
     const f = (((i / bodies.length + phase / TAU) % 1) + 1) % 1;
     const goal = f * even[256]!;
@@ -363,6 +372,15 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     return ((lo + (goal - even[lo]!) / (even[hi]! - even[lo]!)) / 256) * TAU;
   }
 
+  /** The tidy grid. Every row keeps room for its label, whatever the height of the phone. */
+  function shelf() {
+    const px = (n: number) => n / view.px;
+    const rows = view.wide ? 2 : 4;
+    const top = view.wide ? place.text - px(14) : view.h / 2 - px(72);
+    const row = (top + view.h / 2 - px(view.wide ? 150 : 6)) / rows;
+    return { top, row, tall: row - px(view.wide ? 58 : 52) };
+  }
+
   /** Where a body wants to be right now. Returns its size. */
   function home(i: number, out: THREE.Vector3) {
     const { wide, w, h } = view;
@@ -374,7 +392,7 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
         // On phones it hangs right under the top bar, clear of the text below.
         if (wide) out.set(-w * 0.245 * k, h * 0.105 * k, z);
         else out.set(-w * 0.05 * k, (h / 2 - 66 / view.px - span / 2) * k, z);
-        return (span * k) / (bodies[i]!.radius * 2);
+        return (span * k) / (bodies[i]!.radius * 2 * (bodies[i]!.thing.reach ?? 1));
       }
       const a = angle(i);
       out.set(Math.sin(a) * w * 1.1, Math.cos(a) * h * 0.95, -2);
@@ -383,12 +401,11 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     if (mode === "tidy") {
       const cols = wide ? 4 : 2;
       const cw = wide ? Math.min(w * 0.215, 2.2) : w * 0.45;
-      // Rows share whatever height is left under the text.
-      const rh = (place.text + h / 2 - (wide ? 0.95 : 0.1)) / (bodies.length / cols);
+      const grid = shelf();
       const k = (CAMERA - 0.6) / CAMERA;
-      out.set((i % cols - (cols - 1) / 2) * cw, (place.text - (Math.floor(i / cols) + 0.46) * rh) * k, 0.6);
+      out.set((i % cols - (cols - 1) / 2) * cw * k, (grid.top - Math.floor(i / cols) * grid.row - grid.tall / 2) * k, 0.6);
       const [bw, bh] = bodies[i]!.thing.shadow;
-      return Math.min((rh * (wide ? 0.7 : 0.64)) / bh, (cw * 0.74) / bw);
+      return Math.min(grid.tall / bh, (cw * (wide ? 0.72 : 0.78)) / bw) * k;
     }
     const a = angle(i);
     const c = Math.cos(a);
@@ -416,7 +433,7 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
       const k = CAMERA / (CAMERA - b.pos.z);
       const sx = view.W / 2 + b.pos.x * k * view.px;
       const sy = view.H / 2 - b.pos.y * k * view.px;
-      const r = Math.max(b.size.x * b.radius * 1.05 * k * view.px, 26);
+      const r = Math.max(b.size.x * b.radius * (e.pointerType === "mouse" ? 1.05 : 0.95) * k * view.px, 24);
       if (Math.hypot(x - sx, y - sy) > r) return;
       const hidden = b.pos.z < 0 && Math.hypot((b.pos.x - headAt.x) / 66, (b.pos.y - headAt.y) / 78) < place.u;
       if (!hidden && b.pos.z > depth) {
@@ -502,6 +519,7 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     }
     if (d.index === null) {
       if (tapped && d.face) boop();
+      else if (d.face && d.moved) sfx.drop();
       return;
     }
     const b = bodies[d.index]!;
@@ -536,9 +554,12 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     if (!drag) hover = null;
     pointer.inside = false;
   };
-  /** Dragging an object must not scroll the page. Dragging empty space sideways only spins. */
+  /**
+   * Only a finger on an object keeps the page still. Everywhere else `touch-action: pan-y` lets a vertical swipe
+   * scroll, and on his face a sideways pull still stretches him.
+   */
   const hold = (e: TouchEvent) => {
-    if (drag?.index != null || focus !== null) e.preventDefault();
+    if (drag?.index != null) e.preventDefault();
   };
   canvas.addEventListener("pointerdown", down);
   canvas.addEventListener("pointermove", move);
@@ -603,6 +624,11 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
   function stepBody(b: Body, i: number, dt: number) {
     if (now < b.born) {
       b.pos.set(headAt.x, headAt.y + 0.2, -0.4);
+      return;
+    }
+    if (now - b.gone < LEAVE) {
+      b.pos.x -= passing * view.w * 2.6 * dt;
+      b.size.x *= Math.exp(-dt * 16);
       return;
     }
     const size = home(i, target);
@@ -684,8 +710,11 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
       me.size.to = 1;
     }
     const away = now < dodge.until;
-    me.nudgeX.to = away ? dodge.side * 34 * u : 0;
-    me.nudgeY.to = away ? -62 * u : 0;
+    const pulled = drag?.face && drag.moved ? drag : null;
+    const give = (d: number) => Math.tanh(d / (90 * u)) * 46 * u;
+    me.nudgeX.to = pulled ? give((pulled.lx - pulled.sx) / view.px) : away ? dodge.side * 34 * u : 0;
+    me.nudgeY.to = pulled ? give((pulled.sy - pulled.ly) / view.px) : away ? -62 * u : 0;
+    me.roll.to = pulled ? -me.nudgeX.to / (260 * u) : 0;
 
     // What he is looking at.
     let who: THREE.Vector3 | null = null;
@@ -724,7 +753,7 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     const blink = nextBlink - now < 0.13;
     me.lid.to = hurt || away || blink ? 1 : 0;
     const near = held !== null && Math.hypot(bodies[held]!.pos.x - headAt.x, bodies[held]!.pos.y - headAt.y) < 150 * u;
-    const alarmed = near || flying !== undefined;
+    const alarmed = near || flying !== undefined || pulled !== null;
     me.brow.to = sore ? 5 : alarmed ? 7 : focus !== null ? 3 : 0;
     const hello = now > 1.1 && now < 2.7 && !still;
     const poked = focus === null ? 9 : now - bodies[focus]!.poke;
@@ -796,6 +825,8 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     bodies.forEach((b, i) => {
       const { root } = b.thing;
       const size = Math.max(0.0001, b.size.x);
+      // While one object is open, nothing else may be on screen: the words next to it are about this one.
+      b.blob.visible = root.visible = focus === null || i === focus || now - b.gone < LEAVE || now - openedAt < 0.5;
       root.position.copy(b.pos);
       root.rotation.set(b.rot.x, b.rot.y, b.rot.z);
       root.scale.setScalar(size);
@@ -825,7 +856,10 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
       const tag = tags[i]!;
       const k = CAMERA / (CAMERA - b.pos.z);
       const x = view.W / 2 + b.pos.x * k * view.px;
-      const y = view.H / 2 - (b.pos.y - b.size.x * (b.thing.shadow[1] / 2 + 0.05)) * k * view.px;
+      const grid = shelf();
+      const settled = mode === "tidy" && i !== held;
+      // In the grid all labels of a row share one line.
+      const y = settled ? view.H / 2 - (grid.top - Math.floor(i / (view.wide ? 4 : 2)) * grid.row - grid.tall) * view.px + 8 : view.H / 2 - (b.pos.y - b.size.x * (b.thing.shadow[1] / 2 + 0.05)) * k * view.px;
       tag.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translateX(-50%)`;
       const show = focus === null && now > 2.4 && b.state !== "thrown" && (mode === "tidy" || i === held || i === hover || (hover === null && held === null && i === front) || document.activeElement === tag);
       tag.toggleAttribute("data-on", show);
@@ -862,7 +896,7 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     while (left >= STEP) {
       left -= STEP;
       now += STEP;
-      if (mode === "orbit" && focus === null && held === null && !drag) phase += STEP * 0.14;
+      if (!still && mode === "orbit" && focus === null && held === null && !drag) phase += STEP * 0.14;
       if (!drag) {
         phase += phaseV * STEP;
         turn.y += turn.vy * STEP;
@@ -926,24 +960,40 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     },
     setMode(next: Mode) {
       mode = next;
+      wallShow.to = headlineShown();
       if (!still) bodies.forEach((b, i) => (b.vel.y += 1.5 + (i % 3)));
     },
     /** Call after the headline text changes. */
     setHeadline: layout,
-    open(index: number | null) {
+    /** `way` is the direction someone is paging in, 1 for next and -1 for previous. */
+    open(index: number | null, way = 1) {
       if (index === focus) return;
+      const before = focus;
       Object.assign(turn, { x: 0, y: 0, vy: 0 });
       if (index !== null) {
         const b = bodies[index]!;
         b.rot.set(wrap(b.rot.x), wrap(b.rot.y), wrap(b.rot.z));
         if (!still && !b.thing.flat) b.spin.y += 9;
         b.poke = still ? -9 : now + 0.45;
+        b.gone = -9;
+        if (before === null) openedAt = now;
+        else {
+          openedAt = -9;
+          passing = way;
+          bodies[before]!.gone = still ? -9 : now;
+          focus = index;
+          const size = home(index, b.pos);
+          b.pos.x += still ? 0 : way * view.w * 0.34;
+          b.vel.set(0, 0, 0);
+          b.size.x = size * (still ? 1 : 0.8);
+          b.size.v = 0;
+        }
       } else if (focus !== null) {
         phase = -(focus / bodies.length) * TAU;
       }
       hover = null;
       focus = index;
-      wallShow.to = index === null ? 1 : 0;
+      wallShow.to = headlineShown();
     },
     /** Bring an object to the front, for keyboard focus. */
     face(index: number) {

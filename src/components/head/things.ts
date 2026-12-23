@@ -27,6 +27,8 @@ export type Thing = {
   /** Sharpness changes with the layout. */
   draw?: (pixelsPerUnit: number) => Promise<unknown>;
   shadow: [width: number, height: number];
+  /** How much larger it gets when it opens up. */
+  reach?: number;
   /** Looks this object switches to later; compiled up front so the switch never stutters. */
   warm?: THREE.Mesh[];
   destroy?: () => void;
@@ -86,6 +88,7 @@ function putaranfile(kit: Kit): Thing {
   return {
     root,
     shadow: [1.3, 1.3],
+    reach: 1.34,
     act({ t, awake, burst }) {
       slices.forEach(({ g, x, y }, i) => {
         const push = (awake ? Math.max(0, Math.sin(t * 3 - (i * TAU) / 5)) * 0.05 : 0) + burst * 0.26;
