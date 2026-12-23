@@ -4,7 +4,7 @@ My portfolio: eight projects from my first semester studying Artificial Intellig
 
 ![The opening screen: “I build AI software and make films” above a curved ribbon of projects](src/app/opengraph-image.jpg)
 
-On a larger screen the page opens with a 3D ribbon of moving project clips. As you scroll, the ribbon sweeps past the camera and each clip peels off into a grid of links. On a phone the same projects are a deck you swipe, and the 3D code is never downloaded.
+On a larger screen the page opens with a 3D ribbon of moving project clips. As you scroll, the ribbon sweeps past the camera and each clip peels off into a grid of links. On a phone the same projects sit on a drum you spin with your thumb, drawn in plain WebGL, and the 3D library is never downloaded. Three of the projects have a small working demo on the home page.
 
 ## Pages
 

@@ -6,6 +6,16 @@ Klip kamera (`camera-reel.mp4`) sengaja tidak tampil selama masih stock. Begitu 
 
 Keterangan kecil seperti “Photo from Unsplash” hilang otomatis begitu filenya kamu timpa. Kamu tidak perlu mengubah kode.
 
+## Folder inbox
+
+`public/assets/inbox/` tidak ikut ke git dan tidak tampil di situs.
+
+| Folder | Isi |
+| --- | --- |
+| `1-dipakai` | JJ Mobile Legends, empat klip UTBK dan foto PROSUS INTEN. Potongannya ada di `public/assets/story/` |
+| `2-rusak-sebagian` | Gladi Artfest, error SQL, dan matematika. Sebagian frame rusak saat disalin |
+| `3-jangan-dipublikasikan` | Kartu peserta SNBP, data tidur, dan poster dengan QR kartu UTBK |
+
 ## Prioritas: masih stock, tolong diganti
 
 | ✓ | Halaman / Menu | Slot Visual | Path File Saat Ini | Format & Rasio Ideal | Cara Ganti | Rekomendasi Foto/Klip Asli yang Cocok |
@@ -20,9 +30,11 @@ Keterangan kecil seperti “Photo from Unsplash” hilang otomatis begitu fileny
 
 | ✓ | Halaman / Menu | Slot Visual | Path File Saat Ini | Format & Rasio Ideal | Cara Ganti | Rekomendasi Foto/Klip Asli yang Cocok |
 | --- | --- | --- | --- | --- | --- | --- |
-| ☐ | Home, About | Foto kamu | `public/assets/photos/portrait.webp` | 4:5 (1200×1500), `.webp` < 200 KB | Timpa file | Yang sekarang foto profil LinkedIn-mu. Potret dari A7C II dengan latar biru polos bakal cocok sekali |
-| ☐ | Home, Behind the camera | Teaser Artfest 2025 | `public/assets/photos/artfest-teaser.webp` | 2.39:1, lebar 2000 px, `.webp` < 200 KB | Timpa file | Export frame langsung dari project editmu, lebih tajam daripada tangkapan YouTube |
-| ☐ | Home, Behind the camera | The Bund, Shanghai | `public/assets/photos/shanghai-bund.webp` | 4:3, lebar 1600 px | Timpa file | File asli tanpa kompresi Instagram |
+| ☐ | Home, About, dan demo PutaranFile | Foto kamu | `public/assets/demo/portrait.jpg` (asli), `portrait-cut.webp` (tanpa latar), `portrait.webp` | 4:5, 1200×1500 | Timpa ketiganya dengan ukuran yang sama, lalu sesuaikan `width` dan `height` di `src/components/try/ring.tsx` kalau berubah | Potret HD. Latar bisa dihapus dengan PutaranFile sendiri |
+| ☐ | Home, Behind the camera | Teaser Artfest 2025 | `public/assets/film/artfest.mp4`, `artfest-sm.mp4`, `artfest.webp` | 16:9, 1280×720 dan 854×480, tanpa audio | Timpa file | Export langsung dari project editmu |
+| ☐ | Home, finals | Juara bareng Spartan (belum ada) | `public/assets/photos/spartan.webp` | 3:2, lebar 1600 px, `.webp` < 250 KB | Tambah file, langsung tampil | Foto dari Instagram Kosayu |
+| ☐ | Home, Behind the camera | Gladi Artfest | `public/assets/story/rehearsal.mp4` + `.webp` | 9:16, 720×1280, tanpa audio | Timpa file | Klip utuhnya. Salinan sekarang terpotong |
+| ☐ | Tidak dipakai di halaman sekarang | The Bund, Shanghai | `public/assets/photos/shanghai-bund.webp` | 4:3, lebar 1600 px | Timpa file | File asli tanpa kompresi Instagram |
 | ☐ | Home, Behind the camera | Lujiazui, Shanghai | `public/assets/photos/shanghai-skyline.webp` | 16:9, lebar 1600 px | Timpa file | File asli tanpa kompresi Instagram |
 | ☐ | Honors, It started with maths | Piala dan medali | `public/assets/photos/trophies.webp` | 1:1 (1400×1400) | Timpa file | File asli, atau foto baru berisi piala IRGL dan Stivofest |
 | ☐ | Lumi Lite (kartu hero dan case study) | Gambar panel | `public/assets/media/lumi-lite.jpg` | 16:10 (1280×804) | Timpa file | Rekaman layar 6 detik saat notch terbuka. Untuk video, tambahkan juga baris `video` di `src/content/projects.ts` |
@@ -61,7 +73,6 @@ cwebp -q 80 reel.png -o public/assets/placeholders/camera-reel.webp
 
 - Pengunjung lama bisa melihat file lama sampai sekitar satu jam, karena browser menyimpannya sebentar.
 - Kalau isi fotonya beda jauh, sesuaikan teks `alt` di `src/content/media.ts` supaya pembaca layar menyebut hal yang benar.
-- Keterangan “The Bund, Shanghai, 2024” dan “Lujiazui…” ada di `src/app/page.tsx`.
 
 ## Kontak
 

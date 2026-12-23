@@ -23,3 +23,13 @@
 ## Yang dibuang
 
 Judul melar, hasil esports yang digepengkan, bahasa yang “masih tergencet”, rel adegan di tepi kanan, meteran oval, huruf serif kedua, dan klip stock di “Behind the camera”.
+
+## 23 Desember 2026, iterasi “coba dulu”
+
+- **Drum di HP.** Zoetrope adalah alat film tertua yang diputar tangan, dan pita di desktop sudah berupa strip gambar. Versi HP melingkarkan strip itu. Blur geraknya mengikuti kecepatan putar, seperti shutter yang terbuka.
+- **Notch.** Navigasi memakai bentuk Lumi Lite, karya Evans sendiri, dengan dua mata yang melirik arah scroll.
+- **Demo yang bekerja.** Kompres, PNG, WebP dan PDF benar-benar diproses di browser dan ukurannya dihitung dari hasilnya. Hapus latar disiapkan lebih dulu, dan halaman mengatakannya.
+- **Pencocokan warna.** Rata-rata dan sebaran warna di Oklab, dihitung dari gambar acuan. Nilai awal 70% sama dengan panel aslinya.
+- **Strip JJ.** Tinggi batang dan titik ketukan diukur dari audio asli. Klipnya tampil tanpa suara karena lagunya milik orang lain.
+- **Kurva zoom di `/notes`.** Kemiringan dihitung dengan bilangan dual, teknik yang sama dengan forward-mode autodiff.
+- **Tidak dipakai:** saklar S-Log3 untuk seluruh situs. Tampilan log-nya akan pura-pura, karena fotonya tidak direkam dalam log.
