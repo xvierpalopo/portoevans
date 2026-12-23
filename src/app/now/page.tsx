@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { MediaFigure } from "@/components/media-figure";
 import { PageIntro } from "@/components/page-intro";
+import { slots } from "@/content/media";
 import { building, entering, later, updated } from "@/content/now";
 
 export const metadata: Metadata = {
@@ -29,8 +31,8 @@ export default function NowPage() {
       </section>
 
       <section className="bg-butter">
-        <div className="wrap grid gap-x-6 gap-y-14 py-[clamp(64px,8vw,128px)] md:grid-cols-12">
-          <div className="md:col-span-6">
+        <div className="wrap py-[clamp(64px,8vw,128px)]">
+          <div>
             <h2 className="text-xl font-semibold">Entering next</h2>
             <ul className="mt-5 border-t border-deep/40">
               {entering.map((item) => (
@@ -41,15 +43,21 @@ export default function NowPage() {
               ))}
             </ul>
           </div>
-          <div className="md:col-span-5 md:col-start-8">
-            <h2 className="text-xl font-semibold">Further out</h2>
-            {later.map((item) => (
-              <div key={item.title} className="mt-5 border-t border-deep/40 pt-4">
-                <h3 className="text-2xl font-semibold [font-stretch:112%]">{item.title}</h3>
-                <p className="mt-2 max-w-[44ch]">{item.detail}</p>
-              </div>
-            ))}
-          </div>
+        </div>
+      </section>
+
+      <section className="wrap grid gap-x-6 gap-y-10 py-[var(--section)] md:grid-cols-12 md:items-end">
+        <MediaFigure media={slots.writing} sizes="(max-width: 768px) 92vw, 56vw" className="md:col-span-7" />
+        <div className="md:col-span-4 md:col-start-9">
+          <h2 data-reveal="wide" className="display text-[clamp(1.9rem,3.2vw,3rem)]">
+            Further out
+          </h2>
+          {later.map((item) => (
+            <div key={item.title} className="mt-6 border-t border-deep/25 pt-4">
+              <h3 className="text-xl font-semibold">{item.title}</h3>
+              <p className="mt-1.5 max-w-[44ch]">{item.detail}</p>
+            </div>
+          ))}
         </div>
       </section>
     </main>

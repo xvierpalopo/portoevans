@@ -67,7 +67,7 @@ export const projects: Project[] = z.array(projectSchema).length(8).parse([
     status: "Top 10 finalist, STACK 2026",
     stack: ["Next.js", "TypeScript", "Supabase", "PostGIS", "Gemini API", "Midtrans sandbox", "Leaflet"],
     links: [
-      { label: "Open the demo", href: "https://toolmate-stack2026.vercel.app" },
+      { label: "Open the demo", href: "https://toolmate-stack2026.vercel.app/demo" },
       { label: "Source", href: `${GH}/toolmate-stack2026` },
     ],
     media: {

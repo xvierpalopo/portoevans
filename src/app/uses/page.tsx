@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { MediaFigure } from "@/components/media-figure";
 import { PageIntro } from "@/components/page-intro";
+import { slots } from "@/content/media";
+import { projectBySlug } from "@/content/projects";
 import { uses } from "@/content/uses";
 
 export const metadata: Metadata = {
@@ -7,17 +10,28 @@ export const metadata: Metadata = {
   description: "The machines, camera, agents and tools behind the work.",
 };
 
+const pictures = {
+  desk: slots.desk,
+  camera: slots.camera,
+  skills: projectBySlug.get("agent-skills")!.media,
+};
+
 export default function UsesPage() {
   return (
     <main id="content">
-      <PageIntro title="Uses" lead="What’s on the desk and in the bag." />
+      <PageIntro title="Uses" lead="What’s on the desk, what’s in the bag, and which agent is allowed to touch what." />
       <div className="wrap grid gap-[clamp(56px,7vw,112px)] py-[var(--section)]">
         {uses.map((group) => (
           <section key={group.title} className="grid gap-x-6 gap-y-6 md:grid-cols-12">
-            <h2 data-reveal="wide" className="display text-[clamp(1.9rem,3.2vw,3rem)] md:col-span-4">
-              {group.title}
-            </h2>
-            <dl className="border-t border-deep/25 md:col-span-7 md:col-start-6">
+            <div className="md:col-span-4">
+              <h2 data-reveal="wide" className="display text-[clamp(1.9rem,3.2vw,3rem)]">
+                {group.title}
+              </h2>
+              {group.slot ? (
+                <MediaFigure media={pictures[group.slot]} sizes="(max-width: 768px) 92vw, 30vw" className="mt-7" />
+              ) : null}
+            </div>
+            <dl className="border-t border-deep/25 md:col-span-7 md:col-start-6 md:self-start">
               {group.items.map((item) => (
                 <div key={item.name} className="grid gap-x-6 gap-y-1 border-b border-deep/25 py-4 sm:grid-cols-[2fr_3fr]">
                   <dt className="font-semibold">{item.name}</dt>

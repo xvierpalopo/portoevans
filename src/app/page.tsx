@@ -2,12 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/hero/hero";
 import { Meter } from "@/components/meter";
+import { MediaFigure } from "@/components/media-figure";
 import { Plate } from "@/components/plate";
 import { SiteHeader } from "@/components/site-header";
+import { about } from "@/content/about";
 import { honors } from "@/content/honors";
+import { slots } from "@/content/media";
 import { courses } from "@/content/notes";
 import { projectBySlug, projects } from "@/content/projects";
-import type { Media } from "@/content/schema";
 
 const cards = projects.map((p) => ({
   slug: p.slug,
@@ -21,17 +23,10 @@ const cards = projects.map((p) => ({
 const features = ["bahasa-dugong", "toolmate", "putaranfile"].map((slug) => projectBySlug.get(slug)!);
 const index = projects.filter((p) => !features.includes(p));
 
-const lens: Media = {
-  poster: "/assets/media/lens.jpg",
-  video: "/assets/media/lens.mp4",
-  alt: "A vintage cinema lens turning in front of a blue studio backdrop while a yellow flare crosses the glass",
-  origin: "generated",
-};
-
 const film = [
   { name: "Remotion", detail: "The PutaranFile promo is 42 seconds of React, rendered at 60 fps.", href: "/work/putaranfile" },
   { name: "After Effects", detail: "I wrote peniruwarna, a panel that borrows the colours of a film still.", href: "/work/peniruwarna" },
-  { name: "OH Fasilkom UI", detail: "Documentation and cinematography staff.", href: "/honors" },
+  { name: "Event documentation", detail: "OH Fasilkom UI now, Artfest Kosayu and orientation week before that.", href: "/honors" },
 ];
 
 export default function Home() {
@@ -57,6 +52,33 @@ export default function Home() {
           </div>
         </div>
       </Hero>
+
+      <section id="about" className="wrap grid gap-x-6 gap-y-10 pt-[var(--section)] md:grid-cols-12">
+        <MediaFigure
+          media={slots.portrait}
+          ratio="4 / 5"
+          sizes="(max-width: 768px) 70vw, 30vw"
+          className="w-[70%] sm:w-1/2 md:col-span-4 md:w-auto"
+        />
+        <div className="md:col-span-7 md:col-start-6">
+          <h2 data-reveal="wide" className="display text-[clamp(2.4rem,5vw,5rem)]">
+            {about.title}
+          </h2>
+          <div className="prose-serif mt-7 grid gap-4">
+            {about.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <dl className="mt-9 border-t border-deep/25">
+            {about.facts.map((fact) => (
+              <div key={fact.name} className="grid gap-x-6 gap-y-0.5 border-b border-deep/25 py-3.5 sm:grid-cols-[1fr_3fr]">
+                <dt className="font-semibold">{fact.name}</dt>
+                <dd>{fact.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       <section id="work" className="wrap scroll-mt-0 py-[var(--section)]">
         <h2 data-reveal="wide" className="display text-[clamp(2.6rem,6.4vw,6.5rem)]">
@@ -113,9 +135,7 @@ export default function Home() {
           <h2 data-reveal="wide" className="display text-[clamp(2.6rem,6.4vw,6.5rem)] md:col-span-12">
             Behind the camera
           </h2>
-          <div data-reveal="frame" className="md:col-span-7">
-            <Plate media={lens} sizes="(max-width: 768px) 92vw, 56vw" />
-          </div>
+          <MediaFigure media={slots.lens} sizes="(max-width: 768px) 92vw, 56vw" className="md:col-span-7" />
           <div className="md:col-span-4 md:col-start-9 md:self-end">
             <p className="prose-serif">
               An anamorphic lens squeezes the picture, and someone stretches it back afterwards. I like both halves of
@@ -124,13 +144,18 @@ export default function Home() {
             <ul className="mt-8 grid gap-5 border-t border-paper/35 pt-6">
               {film.map((item) => (
                 <li key={item.name}>
-                  <Link href={item.href} className="nav-link font-semibold">
+                  <Link href={item.href} className="nav-link inline-block py-1 font-semibold">
                     {item.name}
                   </Link>
                   <p className="leading-snug opacity-90">{item.detail}</p>
                 </li>
               ))}
             </ul>
+          </div>
+          <div className="strip md:col-span-12">
+            <MediaFigure media={slots.bund} ratio="1272 / 952" sizes="(max-width: 768px) 92vw, 30vw" caption="The Bund, Shanghai, 2024" />
+            <MediaFigure media={slots.skyline} ratio="1446 / 808" sizes="(max-width: 768px) 92vw, 40vw" caption="Lujiazui from across the river, 2024" />
+            <MediaFigure media={slots.reel} sizes="(max-width: 768px) 92vw, 34vw" />
           </div>
         </div>
       </section>
@@ -167,8 +192,8 @@ export default function Home() {
               Notes from the first class
             </h2>
             <p className="prose-serif mt-6 max-w-[38ch]">
-              The AI degree at Fasilkom UI is new, so nobody could tell us which courses matter later. I’m writing it down
-              for whoever comes next.
+              The AI degree at Fasilkom UI is new, so there’s no senior to ask which course will hurt. I’m writing it down
+              for the next class.
             </p>
             <Link href="/notes" className="btn mt-8">
               Read the notes

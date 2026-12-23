@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Bars } from "@/components/bars";
+import { MediaFigure } from "@/components/media-figure";
 import { PageIntro } from "@/components/page-intro";
-import { benchmarks, certifications, honors, leadership } from "@/content/honors";
+import { benchmarks, certifications, honors, leadership, origin } from "@/content/honors";
+import { slots } from "@/content/media";
 
 export const metadata: Metadata = {
   title: "Honors and proof",
@@ -32,6 +34,16 @@ export default function HonorsPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="wrap grid gap-x-6 gap-y-9 pt-[var(--section)] md:grid-cols-12 md:items-end">
+        <MediaFigure media={slots.trophies} ratio="1 / 1" sizes="(max-width: 768px) 92vw, 40vw" className="md:col-span-5" />
+        <div className="md:col-span-6 md:col-start-7">
+          <h2 data-reveal="wide" className="display text-[clamp(2rem,4.4vw,4.25rem)]">
+            {origin.title}
+          </h2>
+          <p className="prose-serif mt-6">{origin.text}</p>
         </div>
       </section>
 

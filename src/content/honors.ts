@@ -3,10 +3,12 @@ import { benchmarkSchema, entrySchema, honorSchema } from "./schema";
 
 export const honors = z.array(honorSchema).parse([
   { event: "STACK 2026", host: "GDGoC ITB", result: "Top 10 finalist", detail: "ToolMate, with Team Bibit Sawit", featured: true },
-  { event: "IRGL", host: "Universitas Kristen Petra", result: "2nd place", detail: "Logic and game competition", featured: true },
+  { event: "IRGL", host: "Universitas Kristen Petra", result: "2nd place", detail: "Informatics Rally Games and Logic", featured: true },
   { event: "Chemurgy Innovation Summit", host: "ITB", result: "Semifinalist", detail: "Poster competition", featured: true },
-  { event: "Pekan RISTEK", host: "Fasilkom UI", result: "Competitor", detail: "Data competition", featured: false },
-  { event: "ForgeHacks Online 2026", result: "Competitor", detail: "Hackathon", featured: false },
+  { event: "Stivofest x Techno Cup", host: "Universitas Brawijaya", result: "Champion", detail: "Mobile Legends, yes, it counts" },
+  { event: "Binusian", result: "3rd place", detail: "Esports" },
+  { event: "Pekan RISTEK 2026", host: "Fasilkom UI", result: "Competitor", detail: "Data and AI, with Jessica Mayta and Farabi Azzam" },
+  { event: "ForgeHacks Online 2026", result: "Competitor", detail: "Hackathon" },
 ]);
 
 export const benchmarks = z.array(benchmarkSchema).parse([
@@ -52,7 +54,11 @@ export const certifications = z.array(entrySchema).parse([
 
 export const leadership = z.array(entrySchema).parse([
   { name: "OH Fasilkom UI", detail: "Documentation and cinematography staff" },
-  { name: "Student council, SMAK Kolese Santo Yusup", detail: "Arts and culture section" },
-  { name: "Esports, Universitas Brawijaya", detail: "1st place" },
-  { name: "Esports, Binusian", detail: "3rd place" },
+  { name: "Artfest Kosayu and orientation week", detail: "Multimedia and documentation lead" },
+  { name: "Student council, SMAK Kolese Santo Yusup", detail: "Arts and culture division" },
 ]);
+
+export const origin = {
+  title: "It started with maths",
+  text: "Before hackathons there were maths competitions: Math Action, a third place, a lot of lanyards. I photographed the pile in June 2023, before high school, and lit it like a crime scene.",
+};

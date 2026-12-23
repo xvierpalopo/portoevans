@@ -120,6 +120,30 @@ body {
     }
   }
 
+  /* A film strip: frames of different shapes, one height. */
+  .strip {
+    display: flex;
+    gap: 24px;
+  }
+  .strip > :nth-child(1) {
+    flex: 1.336 1 0;
+  }
+  .strip > :nth-child(2) {
+    flex: 1.79 1 0;
+  }
+  .strip > :nth-child(3) {
+    flex: 1.589 1 0;
+  }
+  @media (max-width: 760px) {
+    .strip {
+      flex-direction: column;
+      gap: 28px;
+    }
+    .strip > * {
+      flex: none !important;
+    }
+  }
+
   /* Index rows: the still opens up beside the title on hover. */
   .row {
     display: grid;
