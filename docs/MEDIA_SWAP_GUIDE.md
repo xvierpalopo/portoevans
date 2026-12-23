@@ -19,6 +19,7 @@ Keterangan kecil seperti “Photo from Unsplash” hilang otomatis begitu fileny
 | ✓ | Halaman / Menu | Slot Visual | Path File Saat Ini | Format & Rasio Ideal | Cara Ganti | Rekomendasi Foto/Klip Asli yang Cocok |
 | --- | --- | --- | --- | --- | --- | --- |
 | ☐ | Home, About | Foto kamu | `public/assets/photos/portrait.webp` | 4:5 (1200×1500), `.webp` < 200 KB | Timpa file | Yang sekarang foto profil LinkedIn-mu. Potret dari A7C II dengan latar biru polos bakal cocok sekali |
+| ☐ | Home, Behind the camera | Teaser Artfest 2025 | `public/assets/photos/artfest-teaser.webp` | 2.39:1, lebar 2000 px, `.webp` < 200 KB | Timpa file | Export frame langsung dari project editmu, lebih tajam daripada tangkapan YouTube |
 | ☐ | Home, Behind the camera | The Bund, Shanghai | `public/assets/photos/shanghai-bund.webp` | 4:3, lebar 1600 px | Timpa file | File asli tanpa kompresi Instagram |
 | ☐ | Home, Behind the camera | Lujiazui, Shanghai | `public/assets/photos/shanghai-skyline.webp` | 16:9, lebar 1600 px | Timpa file | File asli tanpa kompresi Instagram |
 | ☐ | Honors, It started with maths | Piala dan medali | `public/assets/photos/trophies.webp` | 1:1 (1400×1400) | Timpa file | File asli, atau foto baru berisi piala IRGL dan Stivofest |

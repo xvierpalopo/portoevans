@@ -19,10 +19,11 @@ Sampled from the mottled blue studio backdrop and the yellow tee on `@evanskano`
 | `backdrop-lift` | `#3C6785` | Mottling, secondary marks on blue |
 | `butter` | `#F2E394` | Achievements band, primary button, focus ring, meters |
 | `paper` | `#F3F4EF` | Reading surface, text on blue |
+| `black` | `#0A0A0B` | The screening room: the kit, languages, esports, the favicon. Once per page. |
 
-Sections are colour-blocked: blue, paper, butter. There is one theme. No dark-mode toggle, because blue and paper sections already alternate and every text pair passes AA.
+Sections are colour-blocked: blue, paper, butter, and one black room. There is one theme. No dark-mode toggle, because blue and paper sections already alternate and every text pair passes AA.
 
-Project screenshots keep their own colours.
+Project screenshots keep their own colours. So do app logos, but only while someone points at them.
 
 ## Type
 
@@ -45,6 +46,8 @@ Archivo and STIX replace the skill default (Helvetica, Montserrat, Poppins) beca
 - Only `transform`, `opacity` and `clip-path` animate. Enter easing `cubic-bezier(.22,1,.36,1)`.
 - One orchestrated moment: the hero. Elsewhere: heading desqueeze and media reveal, once each.
 - `prefers-reduced-motion`: the hero is a static contact sheet, videos show posters, headings are already wide.
+- Focus is the second idea, used for choosing: what you point at is sharp, its neighbours go soft (`project-index.tsx`, `kit.tsx`). Blur is switched, never animated.
+- Width carries meaning. Languages still being learned sit squeezed, and esports results widen as they improve.
 - No scroll-jacking. The hero is a sticky stage inside a tall track and the browser owns the scroll.
 
 ## Media
@@ -58,6 +61,7 @@ Archivo and STIX replace the skill default (Helvetica, Montserrat, Poppins) beca
 ## Copy
 
 - English, plain, first person, a little dry. Short sentences. Run the `manusiakan` pass on anything visible.
+- Vary how sentences open. Two in a row starting with “I” is one too many; let the work be the subject.
 - Every number has a source in a repository, a syllabus or a scoreboard. If there is no source, there is no number.
 - Credit teammates by name for work they did.
 - Never publish: private emails, student numbers, open security findings, teammates’ personal data. The contact email is the one on the public GitHub profile.
@@ -68,4 +72,5 @@ Archivo and STIX replace the skill default (Helvetica, Montserrat, Poppins) beca
 - Next.js App Router, React 19, TypeScript strict, Tailwind 4 tokens in `src/app/globals.css`.
 - Content lives in `src/content/*.ts` and is parsed by Zod at build time. Components never hold copy about projects.
 - `src/components/hero/engine.ts` owns every Three.js object and exposes `mount → { destroy }`. React does not touch meshes.
-- Commits use Conventional Commits, without AI co-author trailers.
+- App logos are symbols in `public/assets/icons/tools.svg`, listed in `src/content/kit.ts`. No icon package, no hotlinks.
+- Commits use Conventional Commits, without AI co-author or session trailers.
