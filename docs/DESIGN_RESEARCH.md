@@ -1,5 +1,7 @@
 # Riset desain
 
+Riset versi pertama. Overhaul 23 Desember 2026 mengganti konsepnya; lihat `IMPROVISATION_LOG.md`.
+
 ## Referensi yang dibuka
 
 **Vante (motionsites.ai, gratis).** File `references/vante-ribbon-hero.html` ternyata berasal dari sini, dan prompt gratisnya disimpan di `references/motionsites/`. Yang dipelajari: satu kurva Catmull-Rom untuk semua kartu, vertex kartu ditekuk mengikuti kurva, progres scroll dihaluskan, judul dua baris yang bergerak berlawanan arah. Kelemahannya: layar pertama kosong, kartu grid masuk dari luar layar tanpa hubungan dengan pita, kartu tidak bisa diklik, dan tidak ada mode reduced-motion.

@@ -1,34 +1,25 @@
-# Catatan improvisasi motion
+# Catatan desain, overhaul 23 Desember 2026
 
 ## Yang dilihat
 
-| Referensi | Yang menarik |
+| Referensi | Yang diambil |
 | --- | --- |
-| [Eugene Tykva](https://eugenetkv.com) (lewat Awwwards) | Karya aktif dibingkai sudut viewfinder, sisanya redup. Daftar nama di pojok menggerakkan gambar. |
-| [Quentin Brivet](https://quentinbrivet.fr) (lewat Awwwards) | Dock navigasi kecil yang selalu di tempat yang sama. |
-| [Axon](https://motionsites.ai/design/axon), MotionSites | Tag filter kecil di samping daftar studi. |
-| [Leon dan Vasari](https://motionsites.ai/templates/portfolio), MotionSites | Rak buku: satu item melebar, tetangganya tetap tipis. |
-| Haldoren dan Velden, MotionSites | Satu objek besar per layar, teks di belakangnya. |
+| [Fourstripes](https://fourstripes.com.au) (lewat Awwwards) | Latar kertas dengan kalimat besar, lalu media selebar layar. Pergantian terang ke gelap sebagai ritme. |
+| [Sphinx](https://www.sphinxisdesign.com) (lewat Awwwards) | Satu grotesk untuk semuanya, ukuran gambar yang berbeda-beda, banyak ruang kosong. |
+| [Gui Ferreira](https://guiferreira.com) (lewat Awwwards) | Bagian About: pernyataan besar, potret kecil, fakta di bawahnya. |
+| [Vante dan Reelmark](https://motionsites.ai/templates/portfolio), MotionSites | Pita kartu melengkung. Di sini dipindah ke latar terang dan setiap kartu bisa diklik. |
+| Long Pull, MotionSites | Band sinematik selebar layar dengan tipografi tebal di sekitarnya. |
+| Godly | Dilihat, tidak ada yang diambil langsung. |
 
-## Lima ide
+## Keputusan
 
-1. **Rack focus di daftar proyek.** Dipakai.
-2. **Kit dengan viewfinder.** Dipakai.
-3. **Bahasa yang masih tergencet.** Dipakai.
-4. **Rel adegan.** Dipakai, versi kecil.
-5. Tirai antar-section. Tidak dipakai, karena judul sudah punya animasi masuk dan dua gerakan besar akan berebut perhatian.
+- **Huruf.** Enam grotesk dibandingkan dengan kalimat yang sama. Schibsted Grotesk menang karena huruf I-nya berserif, jadi “AI” terbaca jelas.
+- **Terang dan gelap.** Kertas untuk karya dan catatan, tinta untuk film dan pertandingan. Tekstur biru bercak dihapus.
+- **Panel yang saling menindih** untuk tiga proyek utama, memakai `position: sticky` dan `animation-timeline`.
+- **Daftar yang menggerakkan satu bingkai** untuk lima proyek lain. Di HP barisnya terbuka di tempat.
+- **Band teaser** membuka dari bingkai kecil ke selebar layar.
+- **HP** punya hero sendiri: deck geser yang langsung tampil di layar pertama.
 
-## Penerapannya
+## Yang dibuang
 
-- **Rack focus** (`project-index.tsx`). Arahkan kursor ke satu proyek: gambarnya membesar, klipnya jalan, dan baris lain jadi buram. Di HP daftar tetap biasa.
-- **Kit** (`kit.tsx`). 19 logo dalam satu grid. Logo yang ditunjuk menyala dengan warna mereknya, dan namanya melebar di viewfinder. Filter tidak memindahkan apa pun, hanya mengaburkan yang tidak dipilih.
-- **Bahasa** (`language-list.tsx`). Bahasa harian tampil selebar penuh. Yang masih dipelajari tergencet setengah lebar dan melebar saat ditunjuk atau ditekan.
-- **Rel adegan** (`scene-rail.tsx`). Tujuh tanda di tepi kanan Home, dengan playhead yang mengikuti scroll lewat CSS. Muncul setelah hero, hanya di layar lebar.
-- **Hasil esports** (`esports-timeline.tsx`). Lebar huruf naik dari 62 ke 125 seiring hasilnya membaik.
-
-## Batasnya
-
-- Yang bergerak hanya `transform` dan `opacity`. Buram dipasang tanpa transisi.
-- Semua gerakan mati di `prefers-reduced-motion`.
-- Tidak ada dependency baru. Logo ada di satu file, `public/assets/icons/tools.svg`.
-- Logo dari Simple Icons (CC0). CapCut, Remotion, FigCraft, dan Google AI Studio digambar ulang.
+Judul melar, hasil esports yang digepengkan, bahasa yang “masih tergencet”, rel adegan di tepi kanan, meteran oval, huruf serif kedua, dan klip stock di “Behind the camera”.

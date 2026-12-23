@@ -2,6 +2,8 @@
 
 Cara pakainya gampang: siapkan file kamu, **kasih nama yang sama persis, timpa file lamanya**, commit, push. Vercel akan build ulang sendiri.
 
+Klip kamera (`camera-reel.mp4`) sengaja tidak tampil selama masih stock. Begitu kamu timpa dengan rekaman sendiri, klipnya langsung muncul di “Behind the camera”.
+
 Keterangan kecil seperti “Photo from Unsplash” hilang otomatis begitu filenya kamu timpa. Kamu tidak perlu mengubah kode.
 
 ## Prioritas: masih stock, tolong diganti
@@ -11,7 +13,7 @@ Keterangan kecil seperti “Photo from Unsplash” hilang otomatis begitu fileny
 | ☐ | Home, Behind the camera | Klip kamera (paling penting) | `public/assets/placeholders/camera-reel.mp4` | 16:10 (1280×804), `.mp4` < 3 MB, 6–12 detik, tanpa audio | Timpa file | Potongan terbaik dari Sony A7C II: suasana kampus saat senja, event OH Fasilkom, atau jalanan malam |
 | ☐ | Home, Behind the camera | Gambar diam klip di atas | `public/assets/placeholders/camera-reel.webp` | 16:10, `.webp` < 150 KB | Timpa file, ambil dari frame klipmu | Frame paling kuat dari klip yang sama |
 | ☐ | Uses, Machines | Meja kerja | `public/assets/placeholders/uses-desk.webp` | 16:10, lebar 1600 px, `.webp` < 200 KB | Timpa file | Mejamu sendiri malam hari: MacBook, Legion, satu lampu hangat |
-| ☐ | Uses, Camera and edit | Kamera | `public/assets/placeholders/uses-camera.webp` | 16:10, lebar 1600 px, `.webp` < 200 KB | Timpa file | Sony A7C II milikmu. Yang sekarang ini Sony A7S orang lain |
+| ☐ | Uses, Camera, edit and 3D | Kamera | `public/assets/placeholders/uses-camera.webp` | 16:10, lebar 1600 px, `.webp` < 200 KB | Timpa file | Sony A7C II milikmu. Yang sekarang ini Sony A7S orang lain |
 | ☐ | Now, Further out | Menulis novel | `public/assets/placeholders/now-writing.webp` | 16:10, lebar 1600 px, `.webp` < 200 KB | Timpa file | Buku catatan, draf ceritamu, atau rak novel bahasa Inggris |
 
 ## Sudah asli, boleh di-upgrade
@@ -31,7 +33,6 @@ Klip ini memang dimaksudkan sebagai suasana dan diberi keterangan di situs. Gant
 
 | ✓ | Halaman / Menu | Path File Saat Ini | Rekomendasi Pengganti |
 | --- | --- | --- | --- |
-| ☐ | Home, Behind the camera | `public/assets/media/lens.mp4` + `lens.jpg` | Makro lensa kameramu |
 | ☐ | Bahasa Dugong | `public/assets/media/dugong.mp4` + `dugong.jpg` | Rekaman layar mode karaoke |
 | ☐ | peniruwarna | `public/assets/media/peniruwarna.mp4` + `peniruwarna.jpg` | Rekaman After Effects, sebelum dan sesudah grade |
 | ☐ | CustomFlow and SnapBar | `public/assets/media/customflow.mp4` + `customflow.jpg` | Rekaman simulator chat |

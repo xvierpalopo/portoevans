@@ -6,9 +6,9 @@ Buka `docs/preview-board.html` langsung di browser untuk melihat semua ini dalam
 
 | Topik | Pilihan | Cara mengubah |
 | --- | --- | --- |
-| Konsep | Desqueeze | `CLAUDE.md` |
+| Konsep | House lights | `CLAUDE.md` |
 | Warna | Biru backdrop, mentega, kertas | token di `src/app/globals.css` |
-| Huruf | Archivo (sumbu lebar) dan STIX Two Text | `src/app/layout.tsx` |
+| Huruf | Schibsted Grotesk | `src/app/layout.tsx` |
 | Bahasa | Inggris | seluruh teks ada di `src/content/` |
 | Tema gelap | Tidak ada, section biru dan kertas bergantian | |
 

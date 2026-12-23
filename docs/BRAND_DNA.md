@@ -1,17 +1,10 @@
 # Brand DNA: @evanskano
 
+Catatan awal. Arah visual yang berlaku sekarang ada di `CLAUDE.md`.
+
 Dibaca langsung dari profil Instagram, repo GitHub `xvierpalopo`, dan memori XERJ pada 23 Desember 2026.
 
-## Yang terlihat di profil
-
-- Akun kecil dengan sedikit post, dan memang dibuat kecil.
-- Bio: “as the circle gets smaller, people get better”, lalu ditutup “-bocah epep”. Kalimat serius yang langsung dijatuhkan sendiri.
-- Foto selfie lift dengan teks “mom told me to be home by 9.59 pm”, caption-nya “hehe lewat dikit”.
-- Foto grup di depan backdrop studio biru bercak, semua berkaus putih.
-- Reel rekap kelas dengan judul teks putih besar di layar hitam.
-- Highlight cuma dua. Salah satunya soal masakan.
-
-## Dari @evanskano, akun utama
+## Dari @evanskano
 
 - Memperkenalkan diri sebagai “jack of all trades (bisa tapi gak jago)”, orang yang bisa banyak hal tapi belum jago banget. Jadi judul bagian About.
 - Menulis bahwa masuk Fasilkom saja tidak cukup keren, dan ingin membuat nama Fasilkom serta prodinya yang keren.
@@ -39,7 +32,3 @@ Dibaca langsung dari profil Instagram, repo GitHub `xvierpalopo`, dan memori XER
 ## Yang sengaja tidak diambil
 
 Foto teman tidak dipakai di situs, karena mereka tidak diminta izinnya.
-
-## Catatan
-
-Profil Instagram hanya punya satu reel, jadi arah sinematografi diambil dari alat yang dipakai dan promo PutaranFile.

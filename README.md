@@ -2,18 +2,18 @@
 
 My portfolio: eight projects from my first semester studying Artificial Intelligence at Universitas Indonesia, and the video side of what I do.
 
-![The opening screen, with a ribbon of projects crossing under the headline](src/app/opengraph-image.jpg)
+![The opening screen: “I build AI software and make films” above a curved ribbon of projects](src/app/opengraph-image.jpg)
 
-The page opens with a 3D ribbon of moving project clips. As you scroll, the ribbon sweeps past the camera and each clip peels off into a grid of links. After that it’s a normal site you can read.
+On a larger screen the page opens with a 3D ribbon of moving project clips. As you scroll, the ribbon sweeps past the camera and each clip peels off into a grid of links. On a phone the same projects are a deck you swipe, and the 3D code is never downloaded.
 
 ## Pages
 
 | Route | What’s there |
 | --- | --- |
-| `/` | The ribbon, a short introduction, eight projects, photos and film, results |
+| `/` | Eight projects, the Artfest 2025 teaser, results, two esports finals with playable moments, tools |
 | `/work/[slug]` | A case study per project: context, how it works, measurements, what’s still rough |
 | `/notes` | Reviews of my first-semester courses and what transfers to real code |
-| `/honors` | Competition results, where it started, benchmarks, certificates |
+| `/honors` | Competition results, both grand finals on video, benchmarks, certificates |
 | `/uses` | Hardware, camera, agents and tools |
 | `/now` | What I’m building and entering next |
 
@@ -50,6 +50,6 @@ Design rules are in [CLAUDE.md](CLAUDE.md). Research and asset notes are in [doc
 
 ## Credits
 
-The ribbon idea started from Vante, a free template on motionsites.ai. The code here is written from scratch. Six studio clips were generated with Google Flow. Three photos and one clip are free stock from Unsplash and Pexels. The site labels both. The Shanghai photos, the trophies and every product screen are mine.
+The ribbon idea started from Vante, a free template on motionsites.ai. The code here is written from scratch. Five studio clips were generated with Google Flow. Three photos and one clip are free stock from Unsplash and Pexels. The site labels both. The Shanghai photos, the trophies and every product screen are mine.
 
-ToolMate was built with Jessica Mayta, Grivinie Gwynneth and Farabi Azzam. Type is Archivo and STIX Two Text, both under the SIL Open Font License.
+ToolMate was built with Jessica Mayta, Grivinie Gwynneth and Farabi Azzam. Type is Schibsted Grotesk, under the SIL Open Font License.
