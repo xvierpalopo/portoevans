@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { Bars } from "@/components/bars";
 import { Plate } from "@/components/plate";
 import { projectBySlug, projects } from "@/content/projects";
@@ -53,7 +54,11 @@ export default async function WorkPage({ params }: Props) {
       </div>
 
       <figure>
-        <Plate media={project.media} sizes="100vw" priority className="cover" />
+        <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
+          <div className="cover">
+            <Plate media={project.media} sizes="100vw" priority className="h-full w-full" />
+          </div>
+        </ViewTransition>
         {project.media.origin === "generated" ? (
           <figcaption className="wrap t-small quiet mt-3">Studio clip generated with Google Flow</figcaption>
         ) : null}
@@ -154,7 +159,11 @@ export default async function WorkPage({ params }: Props) {
 
       <Link href={`/work/${next.slug}`} className="next-work on-butter">
         <span className="next-work-media">
-          <Image src={next.media.poster} alt="" fill sizes="(max-width: 899px) 100vw, 50vw" className="object-cover" />
+          <ViewTransition name={`cover-${next.slug}`} share="morph" default="none">
+            <span className="absolute inset-0">
+              <Image src={next.media.poster} alt="" fill sizes="(max-width: 899px) 100vw, 50vw" className="object-cover" />
+            </span>
+          </ViewTransition>
         </span>
         <span className="next-work-text">
           <span className="font-semibold">Next project</span>

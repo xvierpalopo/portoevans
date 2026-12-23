@@ -12,6 +12,9 @@ export const slots = z
     skyline: mediaSchema,
     trophies: mediaSchema,
     teaser: mediaSchema,
+    rehearsal: mediaSchema,
+    /** Shows up in the finals section once the file exists. */
+    spartan: mediaSchema,
     /** Stays off the site until the stock file is replaced with Evans’ own footage. */
     reel: mediaSchema,
     vectors: mediaSchema,
@@ -41,8 +44,21 @@ export const slots = z
       origin: "capture",
     },
     teaser: {
-      poster: "/assets/photos/artfest-teaser.webp",
-      alt: "A figure in a long dark coat walking up a misty forest path between two old trees",
+      poster: "/assets/film/artfest.webp",
+      video: "/assets/film/artfest.mp4",
+      videoSmall: "/assets/film/artfest-sm.mp4",
+      alt: "A man in a long black coat walking through a misty forest toward the camera",
+      origin: "capture",
+    },
+    rehearsal: {
+      poster: "/assets/story/rehearsal.webp",
+      video: "/assets/story/rehearsal.mp4",
+      alt: "A laptop running After Effects at the edge of a school hall while students rehearse",
+      origin: "capture",
+    },
+    spartan: {
+      poster: "/assets/photos/spartan.webp",
+      alt: "Evans with Team Spartan after winning the 2025 Kosayu Olympic League",
       origin: "capture",
     },
     reel: {

@@ -15,13 +15,13 @@ export function SiteFooter() {
               <li>
                 <a href={`mailto:${site.email}`} className="btn btn-butter">
                   Email me
-                </a>
+                </a>{" "}
               </li>
               {site.links.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} className="btn btn-line">
                     {link.label}
-                  </a>
+                  </a>{" "}
                 </li>
               ))}
             </ul>
@@ -35,7 +35,7 @@ export function SiteFooter() {
                 <li key={item.href}>
                   <Link href={item.href} className="nav-link">
                     {item.label}
-                  </Link>
+                  </Link>{" "}
                 </li>
               ))}
             </ul>

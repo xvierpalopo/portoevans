@@ -11,6 +11,8 @@ export const mediaSchema = z.object({
   poster: asset,
   /** Muted loop. Leave it out for a still project. */
   video: asset.optional(),
+  /** The same loop, encoded smaller for phones. */
+  videoSmall: asset.optional(),
   alt: text,
   /** "capture" is Evans' own, "generated" was made in Google Flow, "stock" is a free photo or clip. */
   origin: z.enum(["capture", "generated", "stock"]),
@@ -125,10 +127,31 @@ export const matchSchema = z.object({
   opponent: text,
   score: text,
   summary: text,
+  /** Length of the whole broadcast in seconds, for the timeline. */
+  length: z.number().int().positive(),
   /** YouTube id. */
   video: z.string().regex(/^[\w-]{11}$/),
   /** Seconds into the stream. */
   moments: z.array(z.object({ at: z.number().int().nonnegative(), label: text, note: text })).min(1),
+});
+
+/** One card in a tap-through story. A still, or a muted clip with a poster. */
+export const frameSchema = z.object({
+  poster: asset,
+  video: asset.optional(),
+  alt: text,
+  title: text,
+  text,
+});
+
+export const phraseSchema = z.object({
+  language: text,
+  /** BCP 47, for the browser’s own voice. */
+  code: text,
+  text,
+  /** The same line in Indonesian spelling, one entry per beat. */
+  read: text,
+  means: text,
 });
 
 export const nowItemSchema = z.object({ title: text, detail: text });
@@ -139,4 +162,6 @@ export type Comparison = z.infer<typeof comparisonSchema>;
 export type Tool = z.infer<typeof toolSchema>;
 export type Language = z.infer<typeof languageSchema>;
 export type Match = z.infer<typeof matchSchema>;
+export type Frame = z.infer<typeof frameSchema>;
+export type Phrase = z.infer<typeof phraseSchema>;
 export type Media = z.infer<typeof mediaSchema>;

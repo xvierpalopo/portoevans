@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { Bars } from "@/components/bars";
-import { MatchReel } from "@/components/match-reel";
 import { MediaFigure } from "@/components/media-figure";
 import { PageIntro } from "@/components/page-intro";
-import { esports, finals } from "@/content/esports";
+import { finals } from "@/content/esports";
 import { benchmarks, certifications, honors, leadership, origin } from "@/content/honors";
 import { slots } from "@/content/media";
+import { stillUrl } from "@/lib/youtube";
 
 export const metadata: Metadata = {
   title: "Honors",
-  description: "Competition results, two esports grand finals on video, model benchmarks and certificates.",
+  description: "Competition results, model benchmarks and certificates.",
 };
 
 export default function HonorsPage() {
   return (
     <main id="content">
-      <PageIntro title="Honors" lead="Competition results, two grand finals you can watch, and benchmarks with public source." />
+      <PageIntro title="Honors" lead="Competition results, and benchmarks with public source." />
 
       <section className="on-butter">
         <div className="wrap py-[clamp(56px,7vw,112px)]">
@@ -23,11 +25,11 @@ export default function HonorsPage() {
           <ul className="rule mt-5 border-t">
             {honors.map((honor) => (
               <li key={honor.event} className="rule grid gap-x-6 gap-y-1 border-b py-5 md:grid-cols-12 md:items-baseline">
-                <span className="t-2 md:col-span-5">{honor.result}</span>
+                <span className="t-2 md:col-span-5">{honor.result}</span>{" "}
                 <span className="font-semibold md:col-span-4">
                   {honor.event}
                   {honor.host ? <span className="font-normal">, {honor.host}</span> : null}
-                </span>
+                </span>{" "}
                 <span className="quiet md:col-span-3">{honor.detail}</span>
               </li>
             ))}
@@ -35,17 +37,15 @@ export default function HonorsPage() {
         </div>
       </section>
 
-      <section id="esports" className="on-ink">
-        <div className="wrap py-[var(--section)]">
-          <div className="grid gap-x-6 gap-y-6 pb-[clamp(32px,4.5vw,72px)] md:grid-cols-12 md:items-end">
-            <h2 data-reveal="rise" className="t-1 md:col-span-7">
-              {esports.title}
-            </h2>
-            <p className="prose md:col-span-5">{esports.lead}</p>
-          </div>
-          <MatchReel matches={finals} />
-        </div>
-      </section>
+      <Link href="/#finals" id="esports" className="next-work on-ink">
+        <span className="next-work-media">
+          <Image src={stillUrl(finals[1]!.video)} alt="" fill sizes="(max-width: 899px) 100vw, 50vw" className="object-cover" />
+        </span>
+        <span className="next-work-text">
+          <span className="t-1">Two finals on video</span>{" "}
+          <span className="t-lead mt-3 max-w-[32ch]">Kosayu Olympic League, runner-up in 2023 and champion in 2025.</span>
+        </span>
+      </Link>
 
       <section className="wrap grid gap-x-6 gap-y-9 pt-[var(--section)] md:grid-cols-12 md:items-end">
         <MediaFigure media={slots.trophies} ratio="1 / 1" sizes="(max-width: 768px) 92vw, 46vw" className="md:col-span-6" />
@@ -98,7 +98,7 @@ function Entries({ items }: { items: { name: string; detail: string }[] }) {
     <dl className="rule mt-6 border-t">
       {items.map((item) => (
         <div key={item.name} className="rule grid gap-x-6 gap-y-1 border-b py-4 sm:grid-cols-[2fr_3fr]">
-          <dt className="font-semibold">{item.name}</dt>
+          <dt className="font-semibold">{item.name}</dt>{" "}
           <dd className="quiet">{item.detail}</dd>
         </div>
       ))}

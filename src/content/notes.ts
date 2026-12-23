@@ -85,12 +85,12 @@ export const path = z.array(z.object({ when: z.string(), title: z.string(), deta
   {
     when: "High school, Malang",
     title: "PHP, MySQL and a camera",
-    detail: "Web basics at SMAK Kolese Santo Yusup, alongside multimedia for school events and the Artfest 2025 teaser.",
+    detail: "Away from home in Palopo. Web basics at SMAK Kolese Santo Yusup, multimedia for school events and the Artfest 2025 teaser.",
   },
   {
     when: "2025 to 2026",
-    title: "Entrance exam year",
-    detail: "Classes at Inten, then the university entrance exam.",
+    title: "One exam to get in",
+    detail: "Classes at PROSUS INTEN, first place in one of its practice exams, then UTBK-SNBT.",
   },
   {
     when: "August 2026",

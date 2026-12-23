@@ -11,6 +11,7 @@ export const finals = z.array(matchSchema).length(2).parse([
     opponent: "Spartan",
     score: "0–2",
     summary: "We came up through the lower bracket to meet Spartan, who hadn’t dropped a game.",
+    length: 8034,
     video: "Ys9xUwJxjKY",
     moments: [
       { at: 3916, label: "Respect ban", note: "Spartan bans four marksmen in one draft. The caster asks if they’re worried about the gold laner." },
@@ -27,6 +28,7 @@ export const finals = z.array(matchSchema).length(2).parse([
     opponent: "Geist",
     score: "3–0",
     summary: "I joined the team that beat us. We entered as Natraps, which is Spartan in reverse.",
+    length: 2013,
     video: "_Jmmvy2YzdI",
     moments: [
       { at: 192, label: "Match point", note: "Game 3 loads with Natraps two games up on Geist." },
@@ -38,5 +40,5 @@ export const finals = z.array(matchSchema).length(2).parse([
 
 export const esports = {
   title: "Lost to Spartan, then won with them",
-  lead: "Two Mobile Legends grand finals in the Kosayu Olympic League, two years apart. The 2023 broadcast lists me as “Vans.”, and the 2025 one as “Atychi’s Vow”. I played gold lane in both.",
+  lead: "Two Mobile Legends grand finals in the Kosayu Olympic League, two years apart. I played gold lane in both.",
 };

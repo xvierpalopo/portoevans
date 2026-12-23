@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { REDUCED, useMedia } from "@/lib/use-media";
+import { PHONE, REDUCED, useMedia } from "@/lib/use-media";
 
 type Props = {
   src: string;
+  /** A lighter encode for phones. */
+  small?: string;
   poster: string;
-  /** Leave it out to play whenever the clip is on screen. */
-  play?: boolean;
+  /** null plays on its own unless the visitor prefers less motion. true and false are their choice. */
+  play?: boolean | null;
   onPlayingChange?: (playing: boolean) => void;
 };
 
@@ -15,7 +17,7 @@ type Props = {
  * A muted clip that sits on top of its own poster image. The element is only
  * created close to the screen, so a phone never holds eight videos at once.
  */
-export function Loop({ src, poster, play = true, onPlayingChange }: Props) {
+export function Loop({ src, small, poster, play = null, onPlayingChange }: Props) {
   const anchor = useRef<HTMLSpanElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
@@ -25,7 +27,7 @@ export function Loop({ src, poster, play = true, onPlayingChange }: Props) {
   useEffect(() => {
     const el = anchor.current!;
     const close = new IntersectionObserver(([entry]) => entry?.isIntersecting && setNear(true), { rootMargin: "300px" });
-    const seen = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? false), { threshold: 0.35 });
+    const seen = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? false), { threshold: 0.25 });
     close.observe(el);
     seen.observe(el);
     return () => {
@@ -34,7 +36,7 @@ export function Loop({ src, poster, play = true, onPlayingChange }: Props) {
     };
   }, []);
 
-  const run = near && visible && play && !reduced;
+  const run = near && visible && (play ?? !reduced);
   useEffect(() => {
     const el = video.current;
     if (!el) return;
@@ -43,7 +45,19 @@ export function Loop({ src, poster, play = true, onPlayingChange }: Props) {
     start();
     // Low Power Mode refuses autoplay until the page has been touched.
     window.addEventListener("pointerup", start, { once: true });
-    return () => window.removeEventListener("pointerup", start);
+    // A clip that says it is playing but stands still gets loaded again.
+    let last = -1;
+    const watch = window.setInterval(() => {
+      if (!el.paused && el.currentTime === last) {
+        el.load();
+        start();
+      }
+      last = el.currentTime;
+    }, 4000);
+    return () => {
+      window.removeEventListener("pointerup", start);
+      window.clearInterval(watch);
+    };
   }, [run]);
 
   return (
@@ -51,7 +65,6 @@ export function Loop({ src, poster, play = true, onPlayingChange }: Props) {
       {near ? (
         <video
           ref={video}
-          src={src}
           poster={poster}
           muted
           loop
@@ -61,7 +74,10 @@ export function Loop({ src, poster, play = true, onPlayingChange }: Props) {
           onPlaying={() => onPlayingChange?.(true)}
           onPause={() => onPlayingChange?.(false)}
           className="h-full w-full object-cover"
-        />
+        >
+          {small ? <source src={small} media={PHONE} type="video/mp4" /> : null}
+          <source src={src} type="video/mp4" />
+        </video>
       ) : null}
     </span>
   );

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef, useState, ViewTransition } from "react";
 import type { Media } from "@/content/schema";
 import { Loop } from "./loop";
 
@@ -63,8 +63,12 @@ export function ProjectPicker({ items }: { items: Item[] }) {
         <div className="picker-frames bg-blue" aria-hidden="true">
           {items.map(({ slug, media }) => (
             <div key={slug} className="picker-frame" data-active={slug === active || undefined}>
-              <Image src={media.poster} alt="" fill sizes="(max-width: 899px) 1px, 54vw" className="object-cover" />
-              {media.video && slug === active ? <Loop src={media.video} poster={media.poster} /> : null}
+              <ViewTransition name={`cover-${slug}`} share="morph" default="none">
+                <span className="absolute inset-0">
+                  <Image src={media.poster} alt="" fill sizes="(max-width: 899px) 1px, 54vw" className="object-cover" />
+                  {media.video && slug === active ? <Loop src={media.video} poster={media.poster} /> : null}
+                </span>
+              </ViewTransition>
             </div>
           ))}
         </div>

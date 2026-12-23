@@ -4,7 +4,7 @@
 }
 .hero-canvas,
 .hero-label,
-.hero-deck {
+.hero-reel {
   display: none;
 }
 .hero-open {
@@ -62,47 +62,71 @@
   }
 }
 
-/* Phones: a deck you swipe. The first card is already on the opening screen. */
+/* Phones: two columns as a base, and a drum to spin on top of it. */
 @media (max-width: 760px) {
-  .hero-sheet {
-    padding-inline: 0;
-  }
-  .hero-sheet-title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .hero-open {
+    gap: 20px;
+    padding-block: 36px 28px;
   }
   .hero-grid {
-    display: flex;
-    gap: 12px;
-    padding-inline: var(--margin);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--margin);
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 12px;
   }
-  .hero-grid::-webkit-scrollbar {
+  .hero-caption > :last-child {
     display: none;
   }
-  .hero-grid > li {
-    flex: 0 0 min(84vw, 520px);
-    scroll-snap-align: start;
-  }
-  .hero-caption {
-    padding-top: 10px;
-    font-size: 1rem;
-  }
-  .hero-deck {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px var(--margin) 0;
-  }
-  .hero-deck .chip:disabled {
-    opacity: 0.35;
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .hero:not([data-engine="off"]) {
+    .hero-stage {
+      display: flex;
+      flex-direction: column;
+      min-height: 100svh;
+      overflow: clip;
+    }
+    /* The drum sits between the headline and the introduction. */
+    .hero-open {
+      display: contents;
+    }
+    .hero-title {
+      order: 1;
+      padding: 32px var(--margin) 0;
+      font-size: clamp(2.875rem, 13.4vw, 4.25rem);
+    }
+    .hero-reel {
+      order: 2;
+      display: block;
+      margin-top: 4px;
+    }
+    .hero-intro {
+      order: 3;
+      padding: 22px var(--margin) 104px;
+    }
+    .hero-sheet {
+      display: none;
+    }
+    .hero-drum {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 0.8;
+      max-height: 46svh;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .hero-front {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .hero-front-link {
+      display: grid;
+      min-height: 48px;
+      align-content: center;
+      line-height: 1.3;
+    }
   }
 }
 
