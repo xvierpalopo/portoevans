@@ -12,8 +12,8 @@ export const mediaSchema = z.object({
   /** Muted loop. Leave it out for a still project. */
   video: asset.optional(),
   alt: text,
-  /** "capture" is the real product, "generated" is atmosphere made in Google Flow. */
-  origin: z.enum(["capture", "generated"]),
+  /** "capture" is Evans' own, "generated" was made in Google Flow, "stock" is a free photo or clip. */
+  origin: z.enum(["capture", "generated", "stock"]),
 });
 
 export const figureSchema = z.object({
@@ -94,7 +94,11 @@ export const benchmarkSchema = z.object({
 
 export const entrySchema = z.object({ name: text, detail: text });
 
-export const usesGroupSchema = z.object({ title: text, items: z.array(entrySchema).min(1) });
+export const usesGroupSchema = z.object({
+  title: text,
+  slot: z.enum(["desk", "camera", "skills"]).optional(),
+  items: z.array(entrySchema).min(1),
+});
 
 export const nowItemSchema = z.object({ title: text, detail: text });
 
