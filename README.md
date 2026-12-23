@@ -1,0 +1,55 @@
+# portoevans
+
+My portfolio: eight projects from my first semester studying Artificial Intelligence at Universitas Indonesia, and the video side of what I do.
+
+![The opening screen, with a ribbon of projects crossing under the headline](src/app/opengraph-image.jpg)
+
+The page opens with a 3D ribbon of moving project clips. As you scroll, the ribbon sweeps past the camera and each clip peels off into a grid of links. After that it’s a normal site you can read.
+
+## Pages
+
+| Route | What’s there |
+| --- | --- |
+| `/` | The ribbon, three featured projects, five more, camera work, results |
+| `/work/[slug]` | A case study per project: context, how it works, measurements, what’s still rough |
+| `/notes` | Reviews of my first-semester courses and what transfers to real code |
+| `/honors` | Competition results, benchmarks, certificates |
+| `/uses` | Hardware, camera, agents and tools |
+| `/now` | What I’m building and entering next |
+
+## Run it
+
+You need Node 20.9 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Before pushing:
+
+```bash
+npm run typecheck
+npm run build
+```
+
+Set `NEXT_PUBLIC_SITE_URL` to the public address so the sitemap and social images use it. On Vercel the production domain is picked up without it.
+
+## How the hero works
+
+- `src/components/hero/ribbon-path.ts` draws one curve around the viewer.
+- `src/components/hero/engine.ts` bends eight planes along that curve, plays the nearest videos and moves each card into its slot. It owns every Three.js object and releases them when you leave the page.
+- The slots are ordinary links in a CSS grid. The scene measures them, so the layout lives in CSS and the links work with a keyboard or a screen reader.
+- If you prefer reduced motion, or WebGL isn’t available, you get the same grid with still images and the 3D code does nothing.
+
+## Editing content
+
+Everything you read on the site is in `src/content/`. Zod checks each file, so a missing field stops the build. Clips go in `public/assets/media/` as `name.mp4` with a `name.jpg` poster.
+
+Design rules are in [CLAUDE.md](CLAUDE.md). Research and asset notes are in [docs/](docs/).
+
+## Credits
+
+The ribbon idea started from Vante, a free template on motionsites.ai. The code here is written from scratch. Six studio clips were generated with Google Flow, and the site says so where they appear. Product screens and recordings come from the projects themselves.
+
+ToolMate was built with Jessica Mayta, Grivinie Gwynneth and Farabi Azzam. Type is Archivo and STIX Two Text, both under the SIL Open Font License.
