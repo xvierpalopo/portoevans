@@ -1,6 +1,7 @@
 # local-only material
 /references/
 /public/assets/staging/
+/public/assets/inbox/
 
 # dependencies
 /node_modules
