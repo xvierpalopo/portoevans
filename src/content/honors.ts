@@ -3,10 +3,8 @@ import { benchmarkSchema, entrySchema, honorSchema } from "./schema";
 
 export const honors = z.array(honorSchema).parse([
   { event: "STACK 2026", host: "GDGoC ITB", result: "Top 10 finalist", detail: "ToolMate, with Team Bibit Sawit", featured: true },
-  { event: "IRGL", host: "Universitas Kristen Petra", result: "2nd place", detail: "Informatics Rally Games and Logic", featured: true },
-  { event: "Chemurgy Innovation Summit", host: "ITB", result: "Semifinalist", detail: "Poster competition", featured: true },
-  { event: "Stivofest x Techno Cup", host: "Universitas Brawijaya", result: "Champion", detail: "Mobile Legends, yes, it counts" },
-  { event: "Binusian", result: "3rd place", detail: "Esports" },
+  { event: "IRGL 2025", host: "Universitas Kristen Petra", result: "2nd place", detail: "Out of 120+ teams, in a national informatics and logic rally", featured: true },
+  { event: "Chemurgy Innovation Summit 2025", host: "ITB", result: "Semifinalist", detail: "National poster competition", featured: true },
   { event: "Pekan RISTEK 2026", host: "Fasilkom UI", result: "Competitor", detail: "Data and AI, with Jessica Mayta and Farabi Azzam" },
   { event: "ForgeHacks Online 2026", result: "Competitor", detail: "Hackathon" },
 ]);
@@ -55,10 +53,13 @@ export const certifications = z.array(entrySchema).parse([
 export const leadership = z.array(entrySchema).parse([
   { name: "OH Fasilkom UI", detail: "Documentation and cinematography staff" },
   { name: "Artfest Kosayu and orientation week", detail: "Multimedia and documentation lead" },
-  { name: "Student council, SMAK Kolese Santo Yusup", detail: "Arts and culture division" },
+  {
+    name: "Student council, SMAK Kolese Santo Yusup",
+    detail: "Arts and culture section, 2024 to 2025. Multimedia for school events, and the go-between for committees, stage crews and the videotron vendor.",
+  },
 ]);
 
 export const origin = {
   title: "It started with maths",
-  text: "Before hackathons there were maths competitions: Math Action, a third place, a lot of lanyards. I photographed the pile in June 2023, before high school, and lit it like a crime scene.",
+  text: "Before hackathons there were maths competitions: Math Action, a third place, a lot of lanyards. This is the pile in June 2023, before high school, lit like a crime scene.",
 };

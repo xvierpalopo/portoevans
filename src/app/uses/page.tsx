@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { LanguageList } from "@/components/language-list";
 import { MediaFigure } from "@/components/media-figure";
 import { PageIntro } from "@/components/page-intro";
+import { ToolIcon } from "@/components/tool-icon";
+import { languages } from "@/content/kit";
 import { slots } from "@/content/media";
 import { projectBySlug } from "@/content/projects";
 import { uses } from "@/content/uses";
@@ -34,7 +37,10 @@ export default function UsesPage() {
             <dl className="border-t border-deep/25 md:col-span-7 md:col-start-6 md:self-start">
               {group.items.map((item) => (
                 <div key={item.name} className="grid gap-x-6 gap-y-1 border-b border-deep/25 py-4 sm:grid-cols-[2fr_3fr]">
-                  <dt className="font-semibold">{item.name}</dt>
+                  <dt className="flex items-start gap-3 font-semibold">
+                    {item.icon ? <ToolIcon id={item.icon} className="mt-[3px] size-5 flex-none" /> : null}
+                    {item.name}
+                  </dt>
                   <dd>{item.detail}</dd>
                 </div>
               ))}
@@ -42,6 +48,14 @@ export default function UsesPage() {
           </section>
         ))}
       </div>
+      <section className="on-black">
+        <div className="wrap py-[var(--section)]">
+          <h2 data-reveal="wide" className="display mb-[clamp(32px,4vw,64px)] text-[clamp(1.9rem,4.4vw,4.25rem)]">
+            Languages, by width
+          </h2>
+          <LanguageList languages={languages} />
+        </div>
+      </section>
     </main>
   );
 }

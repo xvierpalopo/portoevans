@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Bars } from "@/components/bars";
+import { EsportsTimeline } from "@/components/esports-timeline";
 import { MediaFigure } from "@/components/media-figure";
 import { PageIntro } from "@/components/page-intro";
+import { esports } from "@/content/esports";
 import { benchmarks, certifications, honors, leadership, origin } from "@/content/honors";
 import { slots } from "@/content/media";
 
 export const metadata: Metadata = {
   title: "Honors and proof",
-  description: "Competition results, model benchmarks, certificates and the work away from the keyboard.",
+  description: "Competition results, an esports arc with timestamps, model benchmarks and certificates.",
 };
 
 export default function HonorsPage() {
@@ -34,6 +36,18 @@ export default function HonorsPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section id="esports" className="on-black">
+        <div className="wrap py-[var(--section)]">
+          <div className="grid gap-x-6 gap-y-6 pb-[clamp(36px,4.6vw,72px)] md:grid-cols-12 md:items-end">
+            <h2 data-reveal="wide" className="display text-[clamp(2.4rem,5.6vw,5.6rem)] md:col-span-5">
+              {esports.title}
+            </h2>
+            <p className="prose-serif md:col-span-7">{esports.lead}</p>
+          </div>
+          <EsportsTimeline stops={esports.stops} />
         </div>
       </section>
 
@@ -91,7 +105,7 @@ function Entries({ items }: { items: { name: string; detail: string }[] }) {
   return (
     <ul className="mt-7 border-t border-deep/25">
       {items.map((item) => (
-        <li key={item.name} className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-b border-deep/25 py-4">
+        <li key={item.name} className="grid gap-x-6 gap-y-1 border-b border-deep/25 py-4 sm:grid-cols-[2fr_3fr]">
           <span className="font-semibold">{item.name}</span>
           <span>{item.detail}</span>
         </li>

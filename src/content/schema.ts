@@ -94,10 +94,38 @@ export const benchmarkSchema = z.object({
 
 export const entrySchema = z.object({ name: text, detail: text });
 
+const toolId = z.enum([
+  "resolve", "aftereffects", "premiere", "lightroom", "capcut", "blender", "remotion", "figcraft",
+  "nextjs", "react", "tailwind", "supabase", "vercel", "onnx", "ollama", "github", "colab", "aistudio", "claudecode",
+]);
+
+export const toolSchema = z.object({
+  id: toolId,
+  name: text,
+  group: z.enum(["motion", "engineering"]),
+  tint: z.string().regex(/^#[0-9a-f]{6}$/),
+  note: text,
+});
+
+export const languageSchema = z.object({ name: text, level: z.enum(["daily", "learning"]), note: text });
+
 export const usesGroupSchema = z.object({
   title: text,
   slot: z.enum(["desk", "camera", "skills"]).optional(),
-  items: z.array(entrySchema).min(1),
+  items: z.array(entrySchema.extend({ icon: toolId.optional() })).min(1),
+});
+
+export const esportsStopSchema = z.object({
+  when: text,
+  result: text,
+  /** Archivo’s width axis runs from 62 to 125. */
+  width: z.number().min(62).max(125),
+  event: text,
+  score: text,
+  text: text.optional(),
+  /** YouTube id and length in seconds. */
+  video: z.object({ id: z.string().regex(/^[\w-]{11}$/), length: z.number().int().positive() }).optional(),
+  moments: z.array(z.object({ at: z.number().int().nonnegative(), label: text, note: text })).default([]),
 });
 
 export const nowItemSchema = z.object({ title: text, detail: text });
@@ -105,4 +133,7 @@ export const nowItemSchema = z.object({ title: text, detail: text });
 export type Project = z.infer<typeof projectSchema>;
 export type Course = z.infer<typeof courseSchema>;
 export type Comparison = z.infer<typeof comparisonSchema>;
+export type Tool = z.infer<typeof toolSchema>;
+export type Language = z.infer<typeof languageSchema>;
+export type EsportsStop = z.infer<typeof esportsStopSchema>;
 export type Media = z.infer<typeof mediaSchema>;

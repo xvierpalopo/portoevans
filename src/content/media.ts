@@ -11,6 +11,7 @@ export const slots = z
     bund: mediaSchema,
     skyline: mediaSchema,
     trophies: mediaSchema,
+    teaser: mediaSchema,
     reel: mediaSchema,
     lens: mediaSchema,
     vectors: mediaSchema,
@@ -37,6 +38,11 @@ export const slots = z
     trophies: {
       poster: "/assets/photos/trophies.webp",
       alt: "A dark pile of trophies, medals and participant badges, several from mathematics competitions",
+      origin: "capture",
+    },
+    teaser: {
+      poster: "/assets/photos/artfest-teaser.webp",
+      alt: "A figure in a long dark coat walking up a misty forest path between two old trees",
       origin: "capture",
     },
     reel: {

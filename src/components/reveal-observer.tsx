@@ -22,5 +22,12 @@ export function RevealObserver() {
     return () => io.disconnect();
   }, [pathname]);
 
+  // iOS only paints :active on plain elements once something listens for touches.
+  useEffect(() => {
+    const noop = () => {};
+    document.addEventListener("touchstart", noop, { passive: true });
+    return () => document.removeEventListener("touchstart", noop);
+  }, []);
+
   return null;
 }

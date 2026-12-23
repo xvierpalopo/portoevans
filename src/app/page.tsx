@@ -1,12 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/hero/hero";
+import { Kit } from "@/components/kit";
 import { Meter } from "@/components/meter";
 import { MediaFigure } from "@/components/media-figure";
 import { Plate } from "@/components/plate";
+import { ProjectIndex } from "@/components/project-index";
+import { SceneRail } from "@/components/scene-rail";
 import { SiteHeader } from "@/components/site-header";
 import { about } from "@/content/about";
 import { honors } from "@/content/honors";
+import { languages, tools } from "@/content/kit";
 import { slots } from "@/content/media";
 import { courses } from "@/content/notes";
 import { projectBySlug, projects } from "@/content/projects";
@@ -21,11 +25,23 @@ const cards = projects.map((p) => ({
 }));
 
 const features = ["bahasa-dugong", "toolmate", "putaranfile"].map((slug) => projectBySlug.get(slug)!);
-const index = projects.filter((p) => !features.includes(p));
+const index = projects
+  .filter((p) => !features.includes(p))
+  .map(({ slug, title, tagline, media }) => ({ slug, title, tagline, media }));
+
+const scenes = [
+  { id: "about", label: "About" },
+  { id: "work", label: "Work" },
+  { id: "camera", label: "Camera" },
+  { id: "scoreboard", label: "Scoreboard" },
+  { id: "kit", label: "Kit" },
+  { id: "notes", label: "Notes" },
+  { id: "contact", label: "Contact" },
+];
 
 const film = [
   { name: "Remotion", detail: "The PutaranFile promo is 42 seconds of React, rendered at 60 fps.", href: "/work/putaranfile" },
-  { name: "After Effects", detail: "I wrote peniruwarna, a panel that borrows the colours of a film still.", href: "/work/peniruwarna" },
+  { name: "After Effects", detail: "peniruwarna lifts the colours off a film still and lays them over your footage.", href: "/work/peniruwarna" },
   { name: "Event documentation", detail: "OH Fasilkom UI now, Artfest Kosayu and orientation week before that.", href: "/honors" },
 ];
 
@@ -45,8 +61,8 @@ export default function Home() {
           </h1>
           <div className="hero-intro">
             <p className="text-lg leading-snug md:text-xl">
-              I’m Evans Kano, a first-year AI student at Universitas Indonesia. I build software that runs on your own
-              device, and I shoot and edit video.
+              I’m Evans Kano, a first-year AI student at Universitas Indonesia. The software runs on your own device, and
+              the video is shot and cut by the same person.
             </p>
             <p className="hero-scroll mt-4 text-butter">Scroll to roll</p>
           </div>
@@ -73,7 +89,17 @@ export default function Home() {
             {about.facts.map((fact) => (
               <div key={fact.name} className="grid gap-x-6 gap-y-0.5 border-b border-deep/25 py-3.5 sm:grid-cols-[1fr_3fr]">
                 <dt className="font-semibold">{fact.name}</dt>
-                <dd>{fact.detail}</dd>
+                <dd>
+                  {fact.detail}
+                  {fact.link ? (
+                    <>
+                      {" "}
+                      <Link href={fact.link.href} className="link font-semibold">
+                        {fact.link.label}
+                      </Link>
+                    </>
+                  ) : null}
+                </dd>
               </div>
             ))}
           </dl>
@@ -115,22 +141,10 @@ export default function Home() {
         </div>
 
         <h3 className="mt-[clamp(80px,10vw,150px)] text-xl font-semibold">Five more</h3>
-        <ul className="mt-5 border-t border-deep/25">
-          {index.map((project) => (
-            <li key={project.slug} className="border-b border-deep/25">
-              <Link href={`/work/${project.slug}`} className="row group">
-                <span className="display text-[clamp(1.5rem,2.6vw,2.4rem)]">{project.title}</span>
-                <span className="max-w-[46ch] leading-snug">{project.tagline}</span>
-                <span className="row-thumb">
-                  <Image src={project.media.poster} alt="" fill sizes="160px" className="object-cover" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ProjectIndex items={index} />
       </section>
 
-      <section className="on-backdrop">
+      <section id="camera" className="on-backdrop">
         <div className="wrap grid gap-x-6 gap-y-10 py-[var(--section)] md:grid-cols-12">
           <h2 data-reveal="wide" className="display text-[clamp(2.6rem,6.4vw,6.5rem)] md:col-span-12">
             Behind the camera
@@ -138,8 +152,9 @@ export default function Home() {
           <MediaFigure media={slots.lens} sizes="(max-width: 768px) 92vw, 56vw" className="md:col-span-7" />
           <div className="md:col-span-4 md:col-start-9 md:self-end">
             <p className="prose-serif">
-              An anamorphic lens squeezes the picture, and someone stretches it back afterwards. I like both halves of
-              that job. I shoot on a Sony A7C II, grade in DaVinci Resolve, and write my own tools when the edit needs one.
+              An anamorphic lens squeezes the picture, and someone stretches it back afterwards. Both halves of that job
+              happen here: a Sony A7C II for the first, DaVinci Resolve for the second, and a homemade tool when the edit
+              asks for something neither of them does.
             </p>
             <ul className="mt-8 grid gap-5 border-t border-paper/35 pt-6">
               {film.map((item) => (
@@ -152,6 +167,25 @@ export default function Home() {
               ))}
             </ul>
           </div>
+          <figure className="md:col-span-12">
+            <a
+              href="https://www.youtube.com/watch?v=bYup-YE8e2g"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="teaser"
+              data-reveal="frame"
+            >
+              <Image src={slots.teaser.poster} alt={slots.teaser.alt} fill sizes="(max-width: 1560px) 92vw, 1430px" className="object-cover" />
+              <span className="finder" />
+              <span className="btn btn-butter relative">
+                Watch the teaser, 1:38<span className="sr-only"> (YouTube, new tab)</span>
+              </span>
+            </a>
+            <figcaption className="mt-3 max-w-[70ch] text-[0.9375rem] leading-snug opacity-85">
+              “Through The Clock”, the official teaser for Artfest Kosayu 2025. My edit: a foggy forest, a pocket watch that
+              glitches, then the stage. Published by SMAK Kosayu in February 2025.
+            </figcaption>
+          </figure>
           <div className="strip md:col-span-12">
             <MediaFigure media={slots.bund} ratio="1272 / 952" sizes="(max-width: 768px) 92vw, 30vw" caption="The Bund, Shanghai, 2024" />
             <MediaFigure media={slots.skyline} ratio="1446 / 808" sizes="(max-width: 768px) 92vw, 40vw" caption="Lujiazui from across the river, 2024" />
@@ -160,7 +194,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-butter text-deep">
+      <section id="scoreboard" className="bg-butter text-deep">
         <div className="wrap py-[clamp(64px,8vw,120px)]">
           <h2 data-reveal="wide" className="display text-[clamp(2.2rem,4.6vw,4.6rem)]">
             On the scoreboard
@@ -178,6 +212,18 @@ export default function Home() {
                   <span className="md:col-span-3">{honor.detail}</span>
                 </li>
               ))}
+            <li className="grid gap-x-6 gap-y-1 border-b border-deep/40 py-5 md:grid-cols-12 md:items-baseline">
+              <span className="text-2xl font-semibold [font-stretch:112%] md:col-span-5 md:text-3xl">1st place</span>
+              <span className="font-semibold md:col-span-4">
+                Stivofest 2025<span className="font-normal">, Universitas Brawijaya</span>
+              </span>
+              <span className="md:col-span-3">
+                Out of 32 teams. Mobile Legends, and yes, it counts.{" "}
+                <Link href="/honors#esports" className="link font-semibold">
+                  How that happened
+                </Link>
+              </span>
+            </li>
           </ul>
           <Link href="/honors" className="btn mt-9">
             See the proof
@@ -185,15 +231,24 @@ export default function Home() {
         </div>
       </section>
 
-      <section>
+      <section id="kit" className="on-black">
+        <div className="wrap py-[var(--section)]">
+          <h2 data-reveal="wide" className="display mb-[clamp(32px,4vw,64px)] text-[clamp(2.6rem,6.4vw,6.5rem)]">
+            What’s in the kit
+          </h2>
+          <Kit tools={tools} languages={languages} />
+        </div>
+      </section>
+
+      <section id="notes">
         <div className="wrap grid gap-x-6 gap-y-12 py-[var(--section)] md:grid-cols-12">
           <div className="md:col-span-5">
             <h2 data-reveal="wide" className="display text-[clamp(2.6rem,5.2vw,5.4rem)]">
               Notes from the first class
             </h2>
             <p className="prose-serif mt-6 max-w-[38ch]">
-              The AI degree at Fasilkom UI is new, so there’s no senior to ask which course will hurt. I’m writing it down
-              for the next class.
+              The AI degree at Fasilkom UI is new, so there’s no senior to ask which course will hurt. The next class gets
+              these.
             </p>
             <Link href="/notes" className="btn mt-8">
               Read the notes
@@ -212,6 +267,8 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      <SceneRail scenes={scenes} />
     </main>
   );
 }

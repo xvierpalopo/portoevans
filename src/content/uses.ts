@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { usesGroupSchema } from "./schema";
 
+/** The reasons. What each tool was used for lives in kit.ts. */
 export const uses = z.array(usesGroupSchema).parse([
   {
     title: "Machines",
@@ -11,37 +12,42 @@ export const uses = z.array(usesGroupSchema).parse([
     ],
   },
   {
-    title: "Camera and edit",
+    title: "Camera, edit and 3D",
     slot: "camera",
     items: [
       { name: "Sony A7C II", detail: "Full frame, small enough to carry to class." },
-      { name: "DaVinci Resolve", detail: "Where the colour happens." },
-      { name: "After Effects", detail: "Motion graphics, with my own peniruwarna panel docked on the side." },
-      { name: "Premiere Pro", detail: "For projects that already live there." },
-      { name: "Remotion", detail: "Video written in React. The PutaranFile promo is 42 seconds of components." },
-      { name: "FigCraft", detail: "Interfaces, and the Dugong characters before I rig them." },
+      { icon: "resolve", name: "DaVinci Resolve", detail: "Nodes beat a stack of layers once a grade gets complicated." },
+      { icon: "aftereffects", name: "After Effects", detail: "Titles, glitches and anything that needs keyframes. peniruwarna stays docked on the side." },
+      { icon: "premiere", name: "Premiere Pro", detail: "Opened when somebody else’s project is a .prproj." },
+      { icon: "lightroom", name: "Adobe Lightroom", detail: "Culling and colour for stills." },
+      { icon: "capcut", name: "CapCut", detail: "Quick vertical cuts, when opening Resolve would take longer than the edit." },
+      { icon: "blender", name: "Blender", detail: "Modelling. The camera moves are free and the location never closes." },
+      { icon: "remotion", name: "Remotion", detail: "Video written in React, so a typo in a title is a one-line fix." },
+      { icon: "figcraft", name: "FigCraft", detail: "Layouts and characters, drawn before anything gets rigged or coded." },
+    ],
+  },
+  {
+    title: "Building and shipping",
+    items: [
+      { icon: "nextjs", name: "Next.js and React", detail: "The default for anything with a URL." },
+      { icon: "tailwind", name: "Tailwind CSS", detail: "Tokens first, then classes. Fewer one-off greys that way." },
+      { icon: "supabase", name: "Supabase", detail: "Postgres with auth, when a project needs a server." },
+      { icon: "vercel", name: "Vercel", detail: "Push to main, wait a minute, check it on a phone." },
+      { icon: "onnx", name: "PyTorch to ONNX Runtime", detail: "Train in one, ship in the other. It’s how a model gets into a browser tab." },
+      { icon: "colab", name: "Google Colab", detail: "For notebooks that would cook the laptop." },
+      { icon: "aistudio", name: "Google AI Studio", detail: "A place to argue with Gemini before the argument reaches production." },
+      { icon: "github", name: "GitHub", detail: "Issues, releases, and the CI run that says no." },
     ],
   },
   {
     title: "Agents in parallel",
     slot: "skills",
     items: [
-      { name: "Claude Code", detail: "Long tasks: a plan, a test gate, and no “done” without output to show for it." },
+      { icon: "claudecode", name: "Claude Code", detail: "Long tasks: a plan, a test gate, and no “done” without output to show for it." },
       { name: "Antigravity", detail: "Reads the same skill folder through a symlink, so both agents follow one set of rules." },
       { name: "Orca", detail: "Gives each agent its own worktree. They stop stepping on each other’s files." },
       { name: "XERJ", detail: "Local search engine used as memory, one namespace per project." },
-      { name: "Ollama", detail: "Local models, for work that shouldn’t leave the laptop." },
-    ],
-  },
-  {
-    title: "Code",
-    items: [
-      { name: "TypeScript and Next.js", detail: "Dugongin, ToolMate and this site." },
-      { name: "Swift, SwiftUI and AppKit", detail: "Lumi Lite, PutaranFile and SnapBar." },
-      { name: "Python and PyTorch", detail: "Training, evaluation, and the engine inside peniruwarna." },
-      { name: "ONNX", detail: "How a trained model gets into a browser tab." },
-      { name: "Supabase", detail: "Postgres with auth, when a project needs a server." },
-      { name: "C# and WinUI 3", detail: "The Windows half of Lumi Lite." },
+      { icon: "ollama", name: "Ollama", detail: "Local models, for work that shouldn’t leave the laptop." },
     ],
   },
 ]);

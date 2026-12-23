@@ -4,6 +4,7 @@
   --color-*: initial;
   --color-backdrop: #16324a;
   --color-deep: #0e2233;
+  --color-black: #0a0a0b;
   --color-lift: #3c6785;
   --color-butter: #f2e394;
   --color-paper: #f3f4ef;
@@ -59,6 +60,28 @@ body {
     --focus: var(--color-butter);
     background: var(--color-backdrop) url("/assets/media/backdrop.webp") center / cover;
     color: var(--color-paper);
+  }
+
+  /* The screening room with the lights off. Used once per page at most. */
+  .on-black {
+    --focus: var(--color-butter);
+    background: var(--color-black);
+    color: var(--color-paper);
+  }
+
+  /* Viewfinder corners. */
+  .finder {
+    position: relative;
+  }
+  .finder::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid currentColor;
+    pointer-events: none;
+    --c: linear-gradient(#000 0 0);
+    mask: var(--c) 0 0 / 18px 18px, var(--c) 100% 0 / 18px 18px, var(--c) 0 100% / 18px 18px, var(--c) 100% 100% / 18px 18px;
+    mask-repeat: no-repeat;
   }
 
   .display {
@@ -144,7 +167,21 @@ body {
     }
   }
 
-  /* Index rows: the still opens up beside the title on hover. */
+  .teaser {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 2.39;
+    padding: clamp(20px, 3.4vw, 52px);
+    border-radius: var(--radius-frame);
+    overflow: hidden;
+  }
+  .teaser .finder {
+    position: absolute;
+    inset: clamp(8px, 1.6vw, 24px);
+  }
+
+  /* Index rows: the lens opens on the row you point at. */
   .row {
     display: grid;
     grid-template-columns: 5fr 5fr 160px;
@@ -157,15 +194,71 @@ body {
     position: relative;
     display: block;
     aspect-ratio: 1144 / 720;
-    border-radius: var(--radius-frame);
+  }
+  .row-lens {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 384px;
+    aspect-ratio: 1144 / 720;
+    border-radius: 14px;
     overflow: hidden;
+    transform: translateY(-50%) scale(0.41667);
+    transform-origin: 100% 50%;
   }
-  .row .display {
-    transition: transform 0.45s var(--ease-lens);
+  .row-clip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
   }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .row:hover .display {
-      transform: translateX(14px);
+  .row-finder {
+    position: absolute;
+    inset: 12px;
+    color: var(--color-butter);
+    opacity: 0;
+  }
+  @media (hover: hover) and (min-width: 761px) {
+    .row:is(:hover, :focus-visible) {
+      position: relative;
+      z-index: 2;
+    }
+    .row:is(:hover, :focus-visible) .row-lens {
+      border-radius: var(--radius-frame);
+      transform: translateY(-50%);
+    }
+    .row:is(:hover, :focus-visible) :is(.row-finder, .row-clip[data-live]) {
+      opacity: 1;
+    }
+    .index:has(.row:hover) .row:not(:hover) {
+      opacity: 0.3;
+      filter: blur(1.5px);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .row {
+      transition: opacity 0.3s;
+    }
+    .row .display,
+    .row-lens {
+      transition: transform 0.55s var(--ease-lens);
+    }
+    .row-clip,
+    .row-finder {
+      transition: opacity 0.25s;
+    }
+    .teaser img {
+      transition: transform 1.2s var(--ease-lens);
+    }
+    @media (hover: hover) {
+      .row:hover .display {
+        transform: translateX(14px);
+      }
+      .teaser:hover img {
+        transform: scale(1.04);
+      }
     }
   }
   @media (max-width: 760px) {
@@ -176,6 +269,311 @@ body {
     }
     .row-thumb {
       grid-area: 1 / 2 / span 2;
+    }
+    .row-lens {
+      width: 100%;
+      border-radius: var(--radius-frame);
+      transform: translateY(-50%);
+    }
+  }
+
+  /* The kit. */
+  .kit-finder {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    min-height: clamp(150px, 15vw, 230px);
+    padding: clamp(20px, 2.8vw, 44px);
+  }
+  /* On a phone the readout stays in view while a thumb works through the grid. */
+  @media (max-width: 759px) {
+    .kit-finder {
+      position: sticky;
+      z-index: 1;
+      top: 0;
+      min-height: 132px;
+      background: var(--color-black);
+    }
+    .teaser {
+      aspect-ratio: 1.6;
+    }
+  }
+  .kit-readout {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.6vw, 26px);
+    transform-origin: 0 50%;
+  }
+  .kit-readout-icon {
+    flex: none;
+    width: clamp(32px, 5vw, 78px);
+    color: var(--tint);
+  }
+  .kit-readout-name {
+    font-size: clamp(1.75rem, 5.6vw, 5.5rem);
+  }
+  .kit-readout-note {
+    min-height: 1.4em;
+    font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+    line-height: 1.4;
+  }
+  .kit-filter {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid color-mix(in oklab, var(--color-paper) 40%, transparent);
+    border-radius: var(--radius-frame);
+    font-weight: 600;
+  }
+  .kit-filter[aria-pressed="true"] {
+    background: var(--color-butter);
+    border-color: var(--color-butter);
+    color: var(--color-deep);
+  }
+  .kit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+  @media (min-width: 760px) {
+    .kit-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  @media (min-width: 1100px) {
+    .kit-grid {
+      grid-template-columns: repeat(10, 1fr);
+    }
+  }
+  .kit-mark {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    height: 100%;
+    min-height: clamp(96px, 9vw, 132px);
+    padding: clamp(10px, 1vw, 14px);
+    border: 1px solid color-mix(in oklab, var(--color-paper) 18%, transparent);
+    border-radius: var(--radius-frame);
+    text-align: left;
+    font-size: clamp(0.75rem, 0.95vw, 0.875rem);
+    line-height: 1.2;
+  }
+  .kit-icon {
+    width: clamp(24px, 2.4vw, 34px);
+  }
+  .kit-mark[aria-pressed="true"] {
+    border-color: var(--tint);
+  }
+  .kit-mark[aria-pressed="true"] .kit-icon {
+    color: var(--tint);
+  }
+  .kit-languages {
+    margin-top: clamp(56px, 6vw, 96px);
+  }
+  .kit-grid > li[data-soft],
+  .kit-languages[data-soft] {
+    opacity: 0.22;
+    filter: blur(1.5px);
+  }
+  .kit-grid > li[data-soft]:is(:hover, :focus-within) {
+    opacity: 1;
+    filter: none;
+  }
+
+  /* Languages: daily ones at full width, new ones still squeezed. */
+  .lang {
+    display: grid;
+    gap: 2px 24px;
+    align-items: baseline;
+    padding-block: 12px;
+    border-bottom: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+  }
+  .lang-name {
+    justify-self: start;
+    font-size: clamp(1.75rem, 2.6vw, 2.6rem);
+    white-space: nowrap;
+    transform-origin: 0 50%;
+  }
+  .lang[data-level="learning"] .lang-name {
+    transform: scaleX(0.5);
+  }
+  .lang[data-level="learning"]:is(:hover, :active) .lang-name {
+    transform: none;
+  }
+  .lang-note {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  @media (min-width: 1100px) {
+    .lang {
+      grid-template-columns: 1fr minmax(0, 15.5rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kit-readout {
+      animation: desqueeze 0.5s var(--ease-lens);
+    }
+    .kit-grid > li,
+    .kit-languages {
+      transition: opacity 0.35s;
+    }
+    .kit-mark,
+    .lang-name {
+      transition: transform 0.45s var(--ease-lens);
+    }
+    @media (hover: hover) {
+      .kit-grid > li:hover .kit-mark {
+        transform: scale(1.07);
+      }
+      .kit-grid > li:hover + li .kit-mark,
+      .kit-grid > li:has(+ li:hover) .kit-mark {
+        transform: scale(1.025);
+      }
+    }
+  }
+
+  /* Links into a stream, with a scrub bar that marks where each one lands. */
+  .scrub {
+    position: relative;
+    margin-top: 26px;
+    padding-top: 38px;
+  }
+  .scrub::before {
+    content: "";
+    position: absolute;
+    inset: 12px 0 auto;
+    height: 2px;
+    background: color-mix(in oklab, var(--color-paper) 35%, transparent);
+  }
+  .scrub-moments {
+    display: grid;
+    gap: 24px;
+  }
+  @media (min-width: 640px) {
+    .scrub-moments {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .scrub-moments > li::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: var(--at);
+    width: 4px;
+    height: 16px;
+    margin-left: -2px;
+    background: var(--color-butter);
+    transition: transform 0.3s var(--ease-lens);
+  }
+  .scrub-moments > li:is(:hover, :focus-within)::before {
+    transform: scale(2, 1.6);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid color-mix(in oklab, currentColor 55%, transparent);
+    border-radius: var(--radius-frame);
+    font-weight: 600;
+  }
+  .chip-time {
+    color: var(--color-butter);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (hover: hover) {
+    .chip:hover {
+      background: var(--color-butter);
+      color: var(--color-deep);
+    }
+    .chip:hover .chip-time {
+      color: inherit;
+    }
+  }
+
+  /* The home page as an edit timeline: one tick per scene, a playhead that follows the scroll. */
+  .rail {
+    display: none;
+  }
+  @media (hover: hover) and (min-width: 1200px) {
+    .rail {
+      display: block;
+      position: fixed;
+      z-index: 30;
+      top: 50%;
+      right: 10px;
+      padding-block: 8px;
+      border-radius: var(--radius-frame);
+      background: color-mix(in oklab, var(--color-deep) 92%, transparent);
+      color: var(--color-paper);
+      --focus: var(--color-butter);
+      opacity: 0;
+      transform: translate(14px, -50%);
+      transition: opacity 0.25s, transform 0.4s var(--ease-lens);
+    }
+    .rail[data-on] {
+      opacity: 1;
+      transform: translate(0, -50%);
+    }
+    .rail a {
+      position: relative;
+      display: block;
+      width: 32px;
+      height: 28px;
+    }
+    .rail a::before {
+      content: "";
+      position: absolute;
+      top: 13px;
+      left: 9px;
+      width: 14px;
+      height: 2px;
+      background: currentColor;
+      transform: scaleX(0.5);
+      transform-origin: 100% 50%;
+      transition: transform 0.35s var(--ease-lens);
+    }
+    .rail a:is(:hover, :focus-visible, [aria-current])::before {
+      transform: none;
+    }
+    .rail a[aria-current] {
+      color: var(--color-butter);
+    }
+    .rail-label {
+      position: absolute;
+      top: 50%;
+      right: calc(100% + 8px);
+      padding: 3px 10px;
+      border-radius: var(--radius-frame);
+      background: var(--color-deep);
+      font-size: 0.875rem;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(8px, -50%);
+      transition: opacity 0.2s, transform 0.35s var(--ease-lens);
+    }
+    .rail:is(:hover, :focus-within) .rail-label {
+      opacity: 1;
+      transform: translate(0, -50%);
+    }
+    @supports (animation-timeline: scroll()) {
+      .rail::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 2px;
+        background: var(--color-butter);
+        transform-origin: 50% 0;
+        animation: playhead linear both;
+        animation-timeline: scroll(root);
+      }
     }
   }
 
@@ -206,6 +604,18 @@ body {
     .link:hover {
       text-decoration-thickness: 3px;
     }
+  }
+}
+
+@keyframes desqueeze {
+  from {
+    opacity: 0;
+    transform: scaleX(0.5);
+  }
+}
+@keyframes playhead {
+  from {
+    transform: scaleY(0);
   }
 }
 
