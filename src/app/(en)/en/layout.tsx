@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Shell, shellMetadata, shellViewport } from "@/app/shell";
 
-export const metadata = shellMetadata("en");
+export const metadata = shellMetadata;
 export const viewport = shellViewport;
 
 export default function EnglishLayout({ children }: { children: ReactNode }) {

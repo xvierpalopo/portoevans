@@ -1,120 +1,153 @@
 import { z } from "zod";
+import { both, same, text } from "./both";
 
-/** Everything here comes from the 2026 curriculum guide of the S1 Kecerdasan Artifisial programme, Fasilkom UI. */
+/**
+ * Left: Buku Panduan Kurikulum Prodiska 2026 (S1 Kecerdasan Artifisial).
+ * Right: Buku Panduan Kurikulum 2024 (S1 Ilmu Komputer). Both are Fasilkom UI’s own guides.
+ * `ai` marks compulsory courses whose name or syllabus is about AI. That count is Evans’.
+ */
+const course = z.object({ name: both, credits: z.number().int().positive(), ai: z.boolean().optional(), free: z.boolean().optional() });
+const semester = z.object({ ai: z.array(course).min(1), cs: z.array(course).min(1) });
+const total = (list: { credits: number }[]) => list.reduce((sum, c) => sum + c.credits, 0);
+
+const c = (id: string, en: string, credits: number, flag?: "ai" | "free") => ({ name: { id, en }, credits, ...(flag ? { [flag]: true } : {}) });
+
+const plan = z
+  .array(semester)
+  .length(8)
+  .refine((s) => total(s.flatMap((x) => x.ai)) === 144 && total(s.flatMap((x) => x.cs)) === 144, "both programmes are 144 credits")
+  .parse([
+    {
+      ai: [c("Kalkulus Univariat", "Univariate Calculus", 4), c("Logika dan Struktur Diskret", "Logic and Discrete Structures", 4), c("Struktur Linear", "Linear Structures", 4), c("Dasar-Dasar Pemrograman 1", "Programming Foundations 1", 4), c("Agama", "Religion", 2), c("Bahasa Inggris", "English", 2)],
+      cs: [c("Kalkulus 1", "Calculus 1", 3), c("Matematika Diskret 1", "Discrete Mathematics 1", 3), c("Dasar-Dasar Pemrograman 1", "Programming Foundations 1", 4), c("Pengantar Sistem Digital", "Introduction to Digital Systems", 4), c("Agama", "Religion", 2), c("Bahasa Inggris", "English", 2)],
+    },
+    {
+      ai: [c("Desain Produk Kecerdasan Artifisial", "AI Product Design", 3, "ai"), c("Probabilitas dan Statistika", "Probability and Statistics", 3), c("Struktur Data dan Algoritma", "Data Structures and Algorithms", 4), c("Dasar-Dasar Pemrograman 2", "Programming Foundations 2", 4), c("MPK Terintegrasi", "Integrated Personality Development", 6)],
+      cs: [c("Kalkulus 2", "Calculus 2", 3), c("Matematika Diskret 2", "Discrete Mathematics 2", 3), c("Pengantar Organisasi Komputer", "Introduction to Computer Organisation", 3), c("Dasar-Dasar Pemrograman 2", "Programming Foundations 2", 4), c("MPK Terintegrasi", "Integrated Personality Development", 6)],
+    },
+    {
+      ai: [c("Sains Data dan Pemelajaran Mesin", "Data Science and Machine Learning", 4, "ai"), c("Representasi Pengetahuan dan Penalaran", "Knowledge Representation and Reasoning", 3, "ai"), c("Kalkulus Multivariat", "Multivariate Calculus", 3), c("Arsitektur Komputer dan Sistem Operasi", "Computer Architecture and Operating Systems", 4), c("Basis Data", "Databases", 4)],
+      cs: [c("Pemrograman Berbasis Platform", "Platform-Based Programming", 4), c("Struktur Data dan Algoritma", "Data Structures and Algorithms", 4), c("Aljabar Linier", "Linear Algebra", 3), c("Sistem Operasi", "Operating Systems", 4), c("Statistika dan Probabilitas", "Statistics and Probability", 3)],
+    },
+    {
+      ai: [c("Pemelajaran Dalam", "Deep Learning", 4, "ai"), c("Pencarian dan Optimisasi", "Search and Optimisation", 4, "ai"), c("Penglihatan Komputer", "Computer Vision", 4, "ai"), c("Rekayasa dan Operasi Sistem KA", "AI Systems Engineering and Operations", 4, "ai"), c("Rekayasa Data", "Data Engineering", 4)],
+      cs: [c("Basis Data", "Databases", 4), c("Sistem Interaksi", "Interactive Systems", 3), c("Pengantar Keamanan Perangkat Lunak", "Introduction to Software Security", 3), c("Teori Bahasa dan Automata", "Formal Languages and Automata", 4), c("Pemrograman Lanjut", "Advanced Programming", 4)],
+    },
+    {
+      ai: [c("Kecerdasan Artifisial Generatif", "Generative AI", 4, "ai"), c("Pengolahan Bahasa Manusia", "Natural Language Processing", 4, "ai"), c("Etika Kecerdasan Artifisial", "AI Ethics", 3, "ai"), c("Jaringan Komputer", "Computer Networks", 4), c("Metodologi Penelitian", "Research Methods", 3)],
+      cs: [c("Kecerdasan Artifisial dan Sains Data Dasar", "Foundations of AI and Data Science", 4, "ai"), c("Jaringan Komputer", "Computer Networks", 4), c("Analisis Numerik", "Numerical Analysis", 3), c("Desain dan Analisis Algoritma", "Design and Analysis of Algorithms", 4), c("Rekayasa Perangkat Lunak", "Software Engineering", 3)],
+    },
+    {
+      ai: [c("Proyek Pengembangan Produk KA", "AI Product Development Project", 6, "ai"), c("Pilihan", "Electives", 12, "free")],
+      cs: [c("Proyek Perangkat Lunak", "Software Project", 6), c("Metodologi Penelitian", "Research Methods", 3), c("Pilihan", "Electives", 11, "free")],
+    },
+    {
+      ai: [c("Kerja Praktik", "Internship", 6), c("Komputer dan Masyarakat", "Computers and Society", 3), c("Pilihan", "Electives", 9, "free")],
+      cs: [c("Kerja Praktik", "Internship", 6), c("Komputer dan Masyarakat", "Computers and Society", 3), c("Pilihan", "Electives", 8, "free")],
+    },
+    {
+      ai: [c("Tugas Akhir", "Final Thesis", 6), c("Pilihan", "Electives", 6, "free")],
+      cs: [c("Tugas Akhir", "Final Thesis", 6), c("Pilihan", "Electives", 10, "free")],
+    },
+  ]);
+
+const counted = (side: "ai" | "cs") => total(plan.flatMap((s) => s[side]).filter((x) => x.ai));
+
 export const degree = z
   .object({
-    title: z.string(),
-    lead: z.string(),
-    changes: z.array(z.object({ course: z.string(), when: z.string(), usual: z.string(), here: z.string() })).min(4),
-    credits: z.array(z.object({ id: z.string(), label: z.string(), amount: z.string(), weight: z.number(), text: z.string(), items: z.array(z.string()) })),
-    labs: z.array(z.object({ name: z.string(), detail: z.string().optional() })),
-    facts: z.array(z.object({ name: z.string(), detail: z.string() })),
-    aside: z.string(),
+    tab: both,
+    title: both,
+    lead: both,
+    ai: both,
+    cs: both,
+    answer: z.array(z.object({ q: both, ai: both, cs: both })).min(3),
+    planTitle: both,
+    planText: both,
+    semester: both,
+    credits: both,
+    legend: both,
+    changesTitle: both,
+    changes: z.array(z.object({ name: both, ai: both, cs: both })).min(4),
+    zoom: z.object({ title: both, text: both, label: both, slope: both, gap: both, alt: both }),
+    deeperTitle: both,
+    deeper: z.array(both).min(3),
+    ratingsTitle: both,
+    ratingsText: both,
+    ratings: z.array(z.object({ name: both, score: z.number().int().min(1).max(5), why: both })).length(4),
+    hard: both,
+    sources: both,
   })
   .parse({
-    title: "How an AI degree differs from computer science",
-    lead: "The first cohort started in 2026. It leads to the same title as computer science, S.Kom., after 144 credits and eight semesters, but the maths, the hardware and the product work are rebuilt around AI.",
+    tab: { id: "S1 Kecerdasan Artifisial UI vs Ilmu Komputer", en: "AI degree vs computer science at UI" },
+    title: { id: "Jurusan AI itu bedanya apa dengan Ilmu Komputer?", en: "How is an AI degree different from computer science?" },
+    lead: {
+      id: "Di UI dua jurusan ini satu fakultas, sama-sama 144 sks, dan gelarnya sama: S.Kom. Bedanya ada di isi dan urutannya. Saya bandingkan buku kurikulumnya satu per satu.",
+      en: "At Universitas Indonesia both degrees sit in the same faculty, take 144 credits and end in the same title, S.Kom. What differs is the content and the order. I went through both curriculum guides to compare them.",
+    },
+    ai: { id: "Kecerdasan Artifisial", en: "Artificial Intelligence" },
+    cs: { id: "Ilmu Komputer", en: "Computer Science" },
+    answer: [
+      { q: { id: "Kuliah AI wajib yang pertama", en: "First compulsory AI course" }, ai: { id: "Semester 2", en: "Semester 2" }, cs: { id: "Semester 5", en: "Semester 5" } },
+      { q: { id: "Kuliah wajib tentang AI", en: "Compulsory credits about AI" }, ai: { id: `${counted("ai")} sks`, en: `${counted("ai")} credits` }, cs: { id: `${counted("cs")} sks`, en: `${counted("cs")} credits` } },
+      { q: { id: "Proyek besar di semester 6", en: "Big project in semester 6" }, ai: { id: "Produk AI", en: "An AI product" }, cs: { id: "Perangkat lunak", en: "Software" } },
+    ],
+    planTitle: { id: "Semester demi semester", en: "Semester by semester" },
+    planText: { id: "Tinggi kotaknya mengikuti jumlah sks. Yang berwarna adalah kuliah wajib tentang AI.", en: "Block height follows the credits. Coloured blocks are compulsory AI courses." },
+    semester: same("Semester"),
+    credits: { id: "sks", en: "credits" },
+    legend: { id: "Hitungan saya dari nama dan silabus mata kuliah wajib. Dengan memilih peminatan, mahasiswa Ilmu Komputer juga bisa menambah kuliah AI.", en: "Counted by me from the names and syllabuses of compulsory courses. Computer science students can add more AI through electives." },
+    changesTitle: { id: "Nama mirip, isi beda", en: "Similar names, different content" },
     changes: [
       {
-        course: "Univariate calculus",
-        when: "Semester 1",
-        usual: "Limits first, then derivatives and integrals, with examples from physics.",
-        here: "Infinitesimals first. Zoom in far enough and a smooth curve becomes a line, the idea automatic differentiation is built on.",
+        name: { id: "Kalkulus", en: "Calculus" },
+        ai: { id: "Dimulai dari infinitesimal: kurva yang diperbesar terus akan terlihat lurus. Dari situ langsung ke automatic differentiation, cara model AI belajar.", en: "Starts from infinitesimals: magnify a curve enough and it looks straight. That leads directly to automatic differentiation, the way AI models learn." },
+        cs: { id: "Fungsi, limit, turunan, integral, lalu deret dan persamaan diferensial di Kalkulus 2.", en: "Functions, limits, derivatives and integrals, then series and differential equations in Calculus 2." },
       },
       {
-        course: "Linear structures",
-        when: "Semester 1",
-        usual: "Matrices and row reduction first, vector spaces later.",
-        here: "Vector spaces first, in the spirit of Axler, then straight to the geometry of high-dimensional data: eigenvalues and SVD.",
+        name: { id: "Aljabar linear", en: "Linear algebra" },
+        ai: { id: "Semester 1. Ruang vektor dulu, matriks belakangan, sampai SVD untuk memampatkan data.", en: "Semester 1. Vector spaces first and matrices later, up to SVD for compressing data." },
+        cs: { id: "Semester 3. Sistem persamaan dan matriks dulu, lalu ruang vektor dan nilai eigen.", en: "Semester 3. Systems of equations and matrices first, then vector spaces and eigenvalues." },
       },
       {
-        course: "Multivariate calculus",
-        when: "Maths core",
-        usual: "Surfaces and volumes in three dimensions.",
-        here: "Loss landscapes, Jacobians and Hessians, up to backpropagation.",
+        name: { id: "Kalkulus banyak variabel", en: "Multivariable calculus" },
+        ai: { id: "Loss landscape, Jacobian, Hessian, dan backpropagation.", en: "Loss landscapes, Jacobians, Hessians and backpropagation." },
+        cs: { id: "Integral lipat dan geometri ruang, bagian dari Kalkulus 2.", en: "Multiple integrals and the geometry of space, as part of Calculus 2." },
       },
       {
-        course: "Probability and statistics",
-        when: "Maths core",
-        usual: "Formulas and tables, mostly by hand.",
-        here: "Simulations in Python that lead to entropy, KL divergence, cross-entropy and Bayesian estimation.",
-      },
-      {
-        course: "AI product design",
-        when: "Semester 2",
-        usual: "Product work tends to arrive late, often in a final project.",
-        here: "Compulsory in the second semester.",
-      },
-      {
-        course: "Computer architecture and operating systems",
-        when: "Semester 3",
-        usual: "Processors, memory and scheduling.",
-        here: "Also bfloat16 and INT8 quantisation, RISC-V, CUDA cores and warps, systolic arrays and TPUs.",
+        name: { id: "Mesin komputernya", en: "The machine itself" },
+        ai: { id: "Satu kuliah 4 sks: RISC-V, sistem operasi, angka presisi rendah seperti INT8, sampai GPU dan TPU.", en: "One 4-credit course: RISC-V, operating systems, low-precision numbers such as INT8, up to GPUs and TPUs." },
+        cs: { id: "Tiga kuliah, 11 sks: sistem digital, organisasi komputer, dan sistem operasi.", en: "Three courses, 11 credits: digital systems, computer organisation and operating systems." },
       },
     ],
-    credits: [
-      {
-        id: "core",
-        label: "AI core",
-        amount: "73",
-        weight: 73,
-        text: "Compulsory courses that belong to the programme. More than half the degree.",
-        items: [
-          "Data science and machine learning",
-          "Deep learning",
-          "Search and optimisation",
-          "Computer vision",
-          "Natural language processing",
-          "Generative AI",
-          "Data engineering",
-          "Engineering and operations of AI systems",
-          "AI ethics",
-          "AI product development project, 6 credits",
-        ],
-      },
-      {
-        id: "electives",
-        label: "Electives",
-        amount: "27 to 29",
-        weight: 28,
-        text: "Chosen around the faculty’s five research labs.",
-        items: [
-          "Edge AI",
-          "AI databases and RAG",
-          "Reinforcement learning",
-          "Robotics",
-          "Speech processing",
-          "Knowledge graphs",
-          "Graph machine learning",
-          "Bioinformatics",
-        ],
-      },
-      {
-        id: "rest",
-        label: "Everything else",
-        amount: "42 to 44",
-        weight: 43,
-        text: "The credits that remain out of 144, outside the programme’s own core and electives.",
-        items: [],
-      },
+    zoom: {
+      title: { id: "Kalkulus versi semester satu", en: "First-semester calculus, in one slider" },
+      text: { id: "Perbesar kurvanya. Lama-lama dia tidak bisa dibedakan dari garis lurus. Geser gambarnya untuk pindah titik.", en: "Zoom into the curve. After a while you can’t tell it from a straight line. Drag the picture to move along it." },
+      label: { id: "Perbesaran", en: "Zoom" },
+      slope: { id: "Kemiringan di titik ini", en: "Slope at this point" },
+      gap: { id: "Selisih kurva dan garis di tepi", en: "Gap between curve and line at the edge" },
+      alt: { id: "Kurva bergelombang dan garis singgungnya", en: "A wavy curve and its tangent line" },
+    },
+    deeperTitle: { id: "Pilih Ilmu Komputer kalau kamu mau ini", en: "Pick computer science if you want these" },
+    deeper: [
+      { id: "Teori bahasa dan automata", en: "Formal languages and automata" },
+      { id: "Desain dan analisis algoritma", en: "Design and analysis of algorithms" },
+      { id: "Keamanan perangkat lunak", en: "Software security" },
+      { id: "Rekayasa perangkat lunak", en: "Software engineering" },
+      { id: "Sistem digital", en: "Digital systems" },
     ],
-    labs: [
-      { name: "CSL", detail: "Computer systems" },
-      { name: "IRNLP", detail: "Information retrieval and language" },
-      { name: "IRoS", detail: "Intelligent robots and systems" },
-      { name: "Lexin" },
-      { name: "MLCV", detail: "Machine learning and computer vision" },
+    ratingsTitle: { id: "Seberapa susah semester satunya?", en: "How hard is the first semester?" },
+    ratingsText: { id: "Menurut saya, yang masuk tanpa Matematika Lanjut dan Fisika dari SMA.", en: "In my opinion, coming in without Advanced Maths or Physics from high school." },
+    ratings: [
+      { name: { id: "Kalkulus Univariat", en: "Univariate Calculus" }, score: 5, why: { id: "Paling berat, karena saya mulai dari nol. Setelah UTS makin kewalahan begitu masuk penerapannya.", en: "The hardest, since I started from zero. After midterms, the applications buried me." } },
+      { name: { id: "Logika dan Struktur Diskret", en: "Logic and Discrete Structures" }, score: 4, why: { id: "Berat, dan UTS-nya bikin kaget: jadwalnya mepet dengan ujian lain dan saya belum siap.", en: "Heavy, and the midterm was a shock: it was packed in next to other exams and I wasn’t ready." } },
+      { name: { id: "Dasar-Dasar Pemrograman 1", en: "Programming Foundations 1" }, score: 4, why: { id: "Aman sampai OOP. Materi setelah itu mulai bikin kewalahan.", en: "Fine up to OOP. What came after it started to overwhelm me." } },
+      { name: { id: "Struktur Linear", en: "Linear Structures" }, score: 2, why: { id: "Justru paling seru dan paling ringan, karena hubungannya dengan AI terasa jelas.", en: "The most fun and the lightest, because you can see what it does for AI." } },
     ],
-    facts: [
-      {
-        name: "Modelled on",
-        detail: "Carnegie Mellon’s BS in AI, Penn’s BSE in AI, and NTU’s programmes in AI and Society and in Data Science and AI",
-      },
-      { name: "Checked against", detail: "ACM, IEEE-CS and AAAI CS2023, ACM CCDSC 2021, the European Commission’s JRC AICBB 2021, and IABEE" },
-      { name: "Approved by", detail: "Rector’s decree 1513/SK/R/UI/2025" },
-      { name: "Graduates should", detail: "Model, engineer whole AI systems, reason mathematically, weigh the ethics, and question what an AI tells them" },
-      { name: "The pace", detail: "About 60 hours a week for 20 credits, much of it self-directed" },
-    ],
-    aside:
-      "The guide has its own statement on AI use. Its cover was processed with Nano Banana, and Claude Sonnet helped with proofreading and the Typst layout.",
+    hard: { id: "dari 5", en: "out of 5" },
+    sources: {
+      id: "Sumber: Buku Panduan Kurikulum Prodiska 2026 dan Buku Panduan Kurikulum 2024 S1 Ilmu Komputer, Fasilkom UI. Kurikulum bisa berubah, jadi cek lagi ke fakultas sebelum mendaftar.",
+      en: "Sources: the 2026 curriculum guide for Artificial Intelligence and the 2024 guide for Computer Science, Fasilkom UI. Curricula change, so check with the faculty before you apply.",
+    },
   });
+
+export const semesters = plan;

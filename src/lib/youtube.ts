@@ -3,9 +3,9 @@ export const watchUrl = (id: string, at = 0) => `https://www.youtube.com/watch?v
 
 export const stillUrl = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 
-/** Muted, because phones only start a video on their own when it is silent. YouTube’s controls turn the sound on. */
 const HOST = "https://www.youtube-nocookie.com";
 
+/** Muted, because phones only start a video by themselves when it is silent. YouTube’s own controls turn the sound on. */
 export const embedUrl = (id: string, at: number) =>
   `${HOST}/embed/${id}?${new URLSearchParams({
     start: String(at),

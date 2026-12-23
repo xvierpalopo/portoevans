@@ -1,25 +1,48 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight } from "next/font/google";
 import type { ReactNode } from "react";
-import { YELLOW, copy, type Lang } from "@/content/objects";
+import { SiteProvider } from "@/components/site";
+import type { Both, Lang } from "@/content/both";
+import { YELLOW } from "@/content/objects";
+import { site } from "@/content/site";
+import { pathFor, type Place } from "@/lib/routes";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
+import "./pages.css";
+import "@/components/demos/demos.css";
 
 const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight" });
 
 export const shellViewport: Viewport = { themeColor: YELLOW, colorScheme: "light", viewportFit: "cover" };
 
-export const shellMetadata = (lang: Lang): Metadata => ({
-  metadataBase: new URL(siteUrl),
-  title: copy.title[lang],
-  description: copy.description[lang],
-  authors: [{ name: "Evans Kano" }],
-  alternates: { canonical: lang === "id" ? "/" : "/en", languages: { id: "/", en: "/en" } },
-  openGraph: { type: "website", siteName: "Evans Kano", title: copy.title[lang], description: copy.description[lang], locale: lang === "id" ? "id_ID" : "en_US" },
-});
+export const shellMetadata: Metadata = { metadataBase: new URL(siteUrl), authors: [{ name: "Evans Kano" }] };
+
+const share = {
+  url: "/opengraph-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Evans Kano as a cartoon in a yellow jacket, with a glass ring, a dugong charm, a trophy and other objects circling his head",
+};
+
+/** Title, description, share image and the link between the two language versions of one page. */
+export function pageMetadata(lang: Lang, to: Place, title: Both, description: Both, slug?: string): Metadata {
+  const words = { title: title[lang], description: description[lang] };
+  return {
+    ...words,
+    alternates: { canonical: pathFor(to, lang, slug), languages: { id: pathFor(to, "id", slug), en: pathFor(to, "en", slug), "x-default": pathFor(to, "id", slug) } },
+    openGraph: { ...words, type: "website", siteName: "Evans Kano", url: pathFor(to, lang, slug), locale: lang === "id" ? "id_ID" : "en_US", images: [share] },
+    twitter: { ...words, card: "summary_large_image", images: [share] },
+  };
+}
+
+const { menu, close, made, outside, play, pause } = site;
 
 export const Shell = ({ lang, children }: { lang: Lang; children: ReactNode }) => (
   <html lang={lang} className={interTight.variable}>
-    <body>{children}</body>
+    <body>
+      <SiteProvider first={lang} nav={site.nav} links={site.links} email={site.email} words={{ menu, close, made, outside, play, pause }}>
+        {children}
+      </SiteProvider>
+    </body>
   </html>
 );

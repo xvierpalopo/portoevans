@@ -10,7 +10,8 @@ const config: NextConfig = {
   },
   poweredByHeader: false,
   agentRules: false,
-  experimental: { agentUpgrade: false },
+  // Two root layouts, one per language, so the 404 page needs its own document.
+  experimental: { agentUpgrade: false, globalNotFound: true },
   async headers() {
     // File names stay the same when media is swapped, so cache for an hour and refresh in the background.
     return [
