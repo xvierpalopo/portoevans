@@ -1,11 +1,18 @@
 import { T } from "@/components/site";
+import { Table } from "@/components/table";
 import { tools } from "@/content/tools";
 import { Page } from "./page";
+import "./tools.css";
 
 export const toolsColor = "#FFC56E";
 
 export const ToolsPage = () => (
   <Page color={toolsColor} tab={tools.tab} title={tools.title} lead={tools.lead}>
+    <section className="bench-band">
+      <div className="wrap">
+        <Table items={tools.groups.flatMap((group) => group.items)} hint={tools.hint} />
+      </div>
+    </section>
     <section className="white">
       <div className="wrap">
         {tools.groups.map((group) => (
@@ -16,13 +23,15 @@ export const ToolsPage = () => (
             <ul>
               {group.items.map((item) => (
                 <li key={item.name}>
-                  {item.icon ? (
-                    <svg width="28" height="28" aria-hidden="true">
-                      <use href={`/assets/icons/tools.svg#${item.icon}`} />
-                    </svg>
-                  ) : (
-                    <i aria-hidden="true">{item.name[0]}</i>
-                  )}
+                  <span className="kit-chip" data-thing={item.thing} aria-hidden="true">
+                    {item.icon ? (
+                      <svg viewBox="0 0 24 24">
+                        <use href={`/assets/icons/tools.svg#${item.icon}`} />
+                      </svg>
+                    ) : (
+                      <b>{item.mark ?? item.name[0]}</b>
+                    )}
+                  </span>
                   <div>
                     <h3>{item.name}</h3>
                     <p>

@@ -1,8 +1,10 @@
 import { Tangent } from "@/components/demos/tangent";
 import { Semesters } from "@/components/semesters";
 import { T } from "@/components/site";
-import { degree, semesters } from "@/content/degree";
+import { Weigh } from "@/components/weigh";
+import { degree, semesters, units } from "@/content/degree";
 import { Page } from "./page";
+import "./degree.css";
 
 export const degreeColor = "#B9A2FF";
 
@@ -47,6 +49,7 @@ export const DegreePage = () => (
   <Page color={degreeColor} tab={degree.tab} title={degree.title} lead={degree.lead}>
     <section className="white">
       <div className="wrap">
+        <Weigh units={units} names={{ ai: degree.ai, cs: degree.cs }} credits={degree.credits} words={degree.weigh} />
         <div className="versus-big">
           <Versus rows={degree.answer.map(({ q, ai, cs }) => ({ name: q, ai, cs }))} />
         </div>

@@ -61,6 +61,8 @@ export const degree = z
     ai: both,
     cs: both,
     answer: z.array(z.object({ q: both, ai: both, cs: both })).min(3),
+    /** The scale: the same 144 credits balance until only the AI ones are left on it. */
+    weigh: z.object({ all: both, only: both, level: both, tipped: both }),
     planTitle: both,
     planText: both,
     semester: both,
@@ -79,10 +81,10 @@ export const degree = z
   })
   .parse({
     tab: { id: "S1 Kecerdasan Artifisial UI vs Ilmu Komputer", en: "AI degree vs computer science at UI" },
-    title: { id: "Jurusan AI itu bedanya apa dengan Ilmu Komputer?", en: "How is an AI degree different from computer science?" },
+    title: { id: "Jurusan AI itu bedanya apa sama Ilmu Komputer?", en: "How is an AI degree different from computer science?" },
     lead: {
-      id: "Di UI dua jurusan ini satu fakultas, sama-sama 144 sks, dan gelarnya sama: S.Kom. Bedanya ada di isi dan urutannya. Saya bandingkan buku kurikulumnya satu per satu.",
-      en: "At Universitas Indonesia both degrees sit in the same faculty, take 144 credits and end in the same title, S.Kom. What differs is the content and the order. I went through both curriculum guides to compare them.",
+      id: "Di UI dua jurusan ini satu fakultas, sama-sama 144 sks, gelarnya pun sama: S.Kom. Bedanya di isi dan urutannya, jadi saya bandingkan buku kurikulumnya satu per satu.",
+      en: "At Universitas Indonesia both degrees sit in the same faculty, take 144 credits and end in the same title, S.Kom. What differs is the content and the order, so I went through both curriculum guides course by course.",
     },
     ai: { id: "Kecerdasan Artifisial", en: "Artificial Intelligence" },
     cs: { id: "Ilmu Komputer", en: "Computer Science" },
@@ -91,21 +93,27 @@ export const degree = z
       { q: { id: "Kuliah wajib tentang AI", en: "Compulsory credits about AI" }, ai: { id: `${counted("ai")} sks`, en: `${counted("ai")} credits` }, cs: { id: `${counted("cs")} sks`, en: `${counted("cs")} credits` } },
       { q: { id: "Proyek besar di semester 6", en: "Big project in semester 6" }, ai: { id: "Produk AI", en: "An AI product" }, cs: { id: "Perangkat lunak", en: "Software" } },
     ],
+    weigh: {
+      all: { id: "Semua 144 sks", en: "All 144 credits" },
+      only: { id: "Kuliah AI wajib saja", en: "Compulsory AI only" },
+      level: { id: "Ditimbang semua, dua-duanya sama berat.", en: "Weigh everything and they balance." },
+      tipped: { id: "Sisakan kuliah AI wajibnya, langsung jomplang.", en: "Keep only the compulsory AI courses and it tips right over." },
+    },
     planTitle: { id: "Semester demi semester", en: "Semester by semester" },
-    planText: { id: "Tinggi kotaknya mengikuti jumlah sks. Yang berwarna adalah kuliah wajib tentang AI.", en: "Block height follows the credits. Coloured blocks are compulsory AI courses." },
+    planText: { id: "Makin tinggi kotaknya, makin besar sks-nya. Yang berwarna itu kuliah wajib tentang AI.", en: "Block height follows the credits. Coloured blocks are compulsory AI courses." },
     semester: same("Semester"),
     credits: { id: "sks", en: "credits" },
-    legend: { id: "Hitungan saya dari nama dan silabus mata kuliah wajib. Dengan memilih peminatan, mahasiswa Ilmu Komputer juga bisa menambah kuliah AI.", en: "Counted by me from the names and syllabuses of compulsory courses. Computer science students can add more AI through electives." },
+    legend: { id: "Ini hitungan saya dari nama dan silabus mata kuliah wajib. Lewat peminatan, mahasiswa Ilmu Komputer juga bisa menambah kuliah AI.", en: "My own count, from the names and syllabuses of compulsory courses. Computer science students can add more AI through electives." },
     changesTitle: { id: "Nama mirip, isi beda", en: "Similar names, different content" },
     changes: [
       {
         name: { id: "Kalkulus", en: "Calculus" },
-        ai: { id: "Dimulai dari infinitesimal: kurva yang diperbesar terus akan terlihat lurus. Dari situ langsung ke automatic differentiation, cara model AI belajar.", en: "Starts from infinitesimals: magnify a curve enough and it looks straight. That leads directly to automatic differentiation, the way AI models learn." },
+        ai: { id: "Mulai dari infinitesimal: kurva yang diperbesar terus lama-lama kelihatan lurus. Dari situ langsung ke automatic differentiation, cara model AI belajar.", en: "Starts from infinitesimals: magnify a curve enough and it looks straight. That leads directly to automatic differentiation, the way AI models learn." },
         cs: { id: "Fungsi, limit, turunan, integral, lalu deret dan persamaan diferensial di Kalkulus 2.", en: "Functions, limits, derivatives and integrals, then series and differential equations in Calculus 2." },
       },
       {
         name: { id: "Aljabar linear", en: "Linear algebra" },
-        ai: { id: "Semester 1. Ruang vektor dulu, matriks belakangan, sampai SVD untuk memampatkan data.", en: "Semester 1. Vector spaces first and matrices later, up to SVD for compressing data." },
+        ai: { id: "Semester 1. Ruang vektor dulu, matriks belakangan, sampai SVD buat memampatkan data.", en: "Semester 1. Vector spaces first and matrices later, up to SVD for compressing data." },
         cs: { id: "Semester 3. Sistem persamaan dan matriks dulu, lalu ruang vektor dan nilai eigen.", en: "Semester 3. Systems of equations and matrices first, then vector spaces and eigenvalues." },
       },
       {
@@ -121,7 +129,7 @@ export const degree = z
     ],
     zoom: {
       title: { id: "Kalkulus versi semester satu", en: "First-semester calculus, in one slider" },
-      text: { id: "Perbesar kurvanya. Lama-lama dia tidak bisa dibedakan dari garis lurus. Geser gambarnya untuk pindah titik.", en: "Zoom into the curve. After a while you can’t tell it from a straight line. Drag the picture to move along it." },
+      text: { id: "Perbesar kurvanya. Lama-lama dia tidak bisa dibedakan dari garis lurus. Geser gambarnya buat pindah titik.", en: "Zoom into the curve. After a while you can’t tell it from a straight line. Drag the picture to move along it." },
       label: { id: "Perbesaran", en: "Zoom" },
       slope: { id: "Kemiringan di titik ini", en: "Slope at this point" },
       gap: { id: "Selisih kurva dan garis di tepi", en: "Gap between curve and line at the edge" },
@@ -139,9 +147,9 @@ export const degree = z
     ratingsText: { id: "Menurut saya, yang masuk tanpa Matematika Lanjut dan Fisika dari SMA.", en: "In my opinion, coming in without Advanced Maths or Physics from high school." },
     ratings: [
       { name: { id: "Kalkulus Univariat", en: "Univariate Calculus" }, score: 5, why: { id: "Paling berat, karena saya mulai dari nol. Setelah UTS makin kewalahan begitu masuk penerapannya.", en: "The hardest, since I started from zero. After midterms, the applications buried me." } },
-      { name: { id: "Logika dan Struktur Diskret", en: "Logic and Discrete Structures" }, score: 4, why: { id: "Berat, dan UTS-nya bikin kaget: jadwalnya mepet dengan ujian lain dan saya belum siap.", en: "Heavy, and the midterm was a shock: it was packed in next to other exams and I wasn’t ready." } },
-      { name: { id: "Dasar-Dasar Pemrograman 1", en: "Programming Foundations 1" }, score: 4, why: { id: "Aman sampai OOP. Materi setelah itu mulai bikin kewalahan.", en: "Fine up to OOP. What came after it started to overwhelm me." } },
-      { name: { id: "Struktur Linear", en: "Linear Structures" }, score: 2, why: { id: "Justru paling seru dan paling ringan, karena hubungannya dengan AI terasa jelas.", en: "The most fun and the lightest, because you can see what it does for AI." } },
+      { name: { id: "Logika dan Struktur Diskret", en: "Logic and Discrete Structures" }, score: 4, why: { id: "Berat, dan UTS-nya bikin kaget: jadwalnya mepet sama ujian lain dan saya belum siap.", en: "Heavy, and the midterm was a shock: it was packed in next to other exams and I wasn’t ready." } },
+      { name: { id: "Dasar-Dasar Pemrograman 1", en: "Programming Foundations 1" }, score: 4, why: { id: "Aman sampai OOP. Materi setelah itu mulai bikin kewalahan.", en: "Fine up to OOP. After that it started getting away from me." } },
+      { name: { id: "Struktur Linear", en: "Linear Structures" }, score: 2, why: { id: "Malah paling seru dan paling ringan, karena kelihatan jelas nyambungnya ke AI.", en: "The most fun and the lightest, because you can see what it does for AI." } },
     ],
     hard: { id: "dari 5", en: "out of 5" },
     sources: {
@@ -151,3 +159,7 @@ export const degree = z
   });
 
 export const semesters = plan;
+
+/** Which of the 144 credits, counted from semester 1, belong to compulsory AI courses. */
+const aiUnits = (side: "ai" | "cs") => plan.flatMap((s) => s[side]).flatMap((x) => Array.from({ length: x.credits }, () => x.ai === true)).flatMap((ai, i) => (ai ? [i] : []));
+export const units = { ai: aiUnits("ai"), cs: aiUnits("cs") };
