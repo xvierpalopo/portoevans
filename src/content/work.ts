@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { asset, both, hex, https, photo, same, text } from "./both";
 import { stack } from "./esports";
+import recordingData from "./recordings.json";
 
 const GH = "https://github.com/xvierpalopo";
 
@@ -19,8 +20,6 @@ const workSchema = z.object({
   soon: both.optional(),
   /** Real screens only. */
   cover: z.object({ src: asset, video: asset.optional(), width: z.number(), height: z.number(), alt: both }).optional(),
-  /** Evans’ own screen recording of the app. The page shows it above the cover as soon as this is filled in. */
-  recording: z.object({ src: asset, poster: asset, width: z.number(), height: z.number(), alt: both, caption: both }).optional(),
   why: z.array(both).min(1),
   steps: z.array(z.object({ name: both, text: both })).min(3).max(6),
   proof: z.array(z.object({ value: both, label: both, source: both })),
@@ -60,10 +59,10 @@ export const works = z.array(downloadable).length(9).parse([
     cover: { src: "/assets/work/putaranfile-donut.webp", width: 1520, height: 1000, alt: { id: "Cincin kaca PutaranFile terbuka di atas beberapa file di desktop", en: "The PutaranFile glass ring open over a few files on the desktop" } },
     why: [
       { id: "Situs hapus latar yang benar-benar gratis sudah hampir habis, dan yang tersisa mengembalikan gambar yang sudah dikecilkan. Bawaan macOS hasilnya kasar dan tidak bisa buat video.", en: "Truly free background removers have almost disappeared, and the ones left hand back a shrunken image. The one built into macOS is rough and can’t do video." },
-      { id: "PutaranFile mengerjakan semuanya tanpa internet. Tahan Option, seret file, cincin kaca muncul di kursor. Lepas di salah satu irisannya untuk menghapus latar, mengecilkan ukuran, atau mengubah format.", en: "PutaranFile does all of it offline. Hold Option, drag a file, and a glass ring opens at the cursor. Drop it on a slice to remove the background, shrink it or convert it." },
+      { id: "PutaranFile mengerjakan semuanya tanpa internet. Tahan Option, seret file, cincin kaca muncul di kursor. Lepas di salah satu irisan buat hapus latar, kecilkan ukuran, atau ubah format.", en: "PutaranFile does all of it offline. Hold Option, drag a file, and a glass ring opens at the cursor. Drop it on a slice to remove the background, shrink it or convert it." },
     ],
     steps: [
-      { name: { id: "Tangkap", en: "Catch" }, text: { id: "Aplikasi sadar ada file yang sedang diseret sambil Option ditahan, lalu membuka cincin tepat di kursor.", en: "The app notices a drag with Option held down and opens the ring right at the cursor." } },
+      { name: { id: "Tangkap", en: "Catch" }, text: { id: "Begitu ada file diseret sambil Option ditahan, cincinnya terbuka tepat di kursor.", en: "The app notices a drag with Option held down and opens the ring right at the cursor." } },
       { name: { id: "Sesuaikan", en: "Adapt" }, text: { id: "Isi irisannya mengikuti jenis file. Format yang sering dipakai pindah ke depan.", en: "The slices change with the file type. Formats you use often move to the front." } },
       { name: { id: "Potong", en: "Cut" }, text: { id: "BiRefNet mencari objek di foto, MatAnyone menangani video, lalu warna tepinya dibersihkan supaya tidak ada garis putih.", en: "BiRefNet finds the subject in photos, MatAnyone handles video, and the edge colours are cleaned so no white halo is left." } },
       { name: { id: "Simpan", en: "Save" }, text: { id: "Hasilnya ditaruh di sebelah file asli. File aslinya tidak pernah ditimpa.", en: "The result lands next to the original. The original is never overwritten." } },
@@ -96,7 +95,7 @@ export const works = z.array(downloadable).length(9).parse([
     cover: { src: "/assets/work/dugong-aja.webp", width: 1452, height: 840, alt: { id: "Halaman depan DugonginAja dengan lima karakter di atas judul Nyanyi lagu asing semudah baca Indonesia", en: "DugonginAja home screen with five characters above a headline about singing foreign songs as easily as reading Indonesian" } },
     why: [
       { id: "Tulisan Indonesia dibaca persis seperti ejaannya. Kalau bisa membaca “Cintaku”, pasti bisa mengucapkannya. Lirik Korea, Prancis, atau Arab tidak begitu, dan ejaan Latin yang beredar dibuat untuk penutur bahasa Inggris.", en: "Indonesian is read the way it’s spelled. If you can read “Cintaku”, you can say it. Korean, French or Arabic lyrics don’t give you that, and the usual romanisation is written for English speakers." },
-      { id: "DugonginAja mengubah lirik asing jadi ejaan santai, seperti yang diketik teman di chat. Semuanya diproses di HP, jadi tidak ada biaya per lagu dan teksnya tidak ke mana-mana. DugonginBahasa memakai mesin yang sama untuk belajar bicara 16 bahasa.", en: "DugonginAja turns foreign lyrics into the casual spelling a friend would text you. It all runs on the phone, so a song costs nothing to process and the text stays put. DugonginBahasa uses the same engine to teach speaking in 16 languages." },
+      { id: "DugonginAja mengubah lirik asing jadi ejaan santai, seperti yang diketik teman di chat. Semuanya diproses di HP, jadi tidak ada biaya per lagu dan teksnya tidak ke mana-mana. DugonginBahasa pakai mesin yang sama buat belajar bicara 16 bahasa.", en: "DugonginAja turns foreign lyrics into the casual spelling a friend would text you. It all runs on the phone, so a song costs nothing to process and the text stays put. DugonginBahasa uses the same engine to teach speaking in 16 languages." },
     ],
     steps: [
       { name: { id: "Kenali", en: "Detect" }, text: { id: "Teks campuran dipisah menurut aksara dan bahasanya. Nama seperti Jakarta atau Spotify dibiarkan utuh.", en: "Mixed text is split by script and language. Names like Jakarta or Spotify stay intact." } },
@@ -112,7 +111,7 @@ export const works = z.array(downloadable).length(9).parse([
     figures: [
       { src: "/assets/work/dugong-bahasa.webp", width: 1368, height: 770, alt: { id: "Halaman DugonginBahasa dengan latihan menyusun kalimat di layar HP", en: "DugonginBahasa page with a sentence-building exercise on a phone" }, caption: { id: "DugonginBahasa, aplikasi belajar dari mesin yang sama.", en: "DugonginBahasa, the lesson app built on the same engine." } },
     ],
-    lesson: { id: "Lonjakan terbesar datang dari memperbaiki aturan bahasanya. Dari situ saja hasilnya naik dari 218 ke 375 soal benar, sebelum modelnya dilatih ulang.", en: "The biggest jump came from fixing the language rules. That alone took it from 218 to 375 correct answers, before the model was retrained." },
+    lesson: { id: "Lonjakan terbesarnya datang dari membetulkan aturan bahasa. Dari situ saja soal yang benar naik dari 218 ke 375, sebelum modelnya dilatih ulang.", en: "The biggest jump came from fixing the language rules. That alone took it from 218 to 375 correct answers, before the model was retrained." },
     limits: { id: "Bahasa Arab tanpa harakat masih paling lemah: 14 dari 20 di soal tersulit. Pemutaran lewat Spotify Premium belum diuji di HP sungguhan.", en: "Arabic without vowel marks is still the weakest: 14 of 20 on the hardest set. Spotify Premium playback hasn’t been tested on a physical phone." },
   },
   {
@@ -135,7 +134,7 @@ export const works = z.array(downloadable).length(9).parse([
       { id: "Bagian saya: aplikasi Next.js, API, basis data Supabase, dan pengujian aturan keamanannya.", en: "My part: the Next.js app, the API, the Supabase database and the tests for the safety rules." },
     ],
     steps: [
-      { name: { id: "Foto", en: "Scan" }, text: { id: "Pemilik rumah memotret kerusakan, mencentang gejala, dan menjelaskan lewat ketikan atau suara.", en: "The homeowner takes a photo, ticks symptoms and explains by typing or talking." } },
+      { name: { id: "Foto", en: "Scan" }, text: { id: "Pemilik rumah foto kerusakannya, centang gejalanya, lalu cerita lewat ketikan atau suara.", en: "The homeowner takes a photo, ticks symptoms and explains by typing or talking." } },
       { name: { id: "Sarankan", en: "Advise" }, text: { id: "Gemini menebak jenis kerusakan dan skor bahaya 0 sampai 100. Dia tidak boleh memutuskan apa-apa.", en: "Gemini suggests a category and a hazard score from 0 to 100. It isn’t allowed to decide anything." } },
       { name: { id: "Putuskan", en: "Decide" }, text: { id: "Kode biasa yang memutuskan. Kalau berisiko tinggi, bantuan jarak jauh dikunci dan nomor darurat muncul.", en: "Plain code decides. If the risk is high, remote help is locked and emergency numbers appear." } },
       { name: { id: "Pesan", en: "Book" }, text: { id: "Aplikasi mencari teknisi terdekat, dan bayarannya ditahan sampai pemilik rumah bilang selesai.", en: "The app finds a technician nearby, and the payment is held until the homeowner says it’s fixed." } },
@@ -147,7 +146,7 @@ export const works = z.array(downloadable).length(9).parse([
     ],
     figures: [],
     photos: [stack],
-    lesson: { id: "Biarkan AI memberi pendapat, lalu kode biasa yang mengambil keputusan. Aturan selalu berperilaku sama, jadi bisa diuji.", en: "Let the AI give an opinion and let plain code make the decision. Rules behave the same way every time, so they can be tested." },
+    lesson: { id: "Biar AI yang berpendapat dan kode biasa yang memutuskan. Aturan selalu memberi jawaban yang sama, jadi bisa diuji.", en: "Let the AI give an opinion and let plain code make the decision. Rules behave the same way every time, so they can be tested." },
     limits: { id: "Uji bahayanya baru 29 foto, cukup buat memilih ambang, tapi belum buat menjanjikan apa-apa. Pembayarannya masih simulasi.", en: "The hazard test has 29 photos, enough to pick a threshold and too few to promise anything. Payments are still simulated." },
   },
   {
@@ -168,7 +167,7 @@ export const works = z.array(downloadable).length(9).parse([
     cover: { src: "/assets/work/lumi-lite-panel.webp", width: 1600, height: 900, alt: { id: "Panel Lumi Lite terbuka dari notch MacBook dengan jadwal kelas dan peringatan hujan", en: "Lumi Lite open from the MacBook notch with today’s classes and a rain alert" } },
     why: [
       { id: "Jadwal saya ada di satu situs kampus, tugas di situs lain, dan hujan Depok tidak peduli dua-duanya. Lumi Lite menaruh ketiganya di balik notch.", en: "My schedule lives on one campus site, my assignments on another, and the rain in Depok ignores both. Lumi Lite puts all three behind the notch." },
-      { id: "Arahkan kursor, dia terbuka. Pergi, dia melipat lagi jadi strip dengan dua mata piksel yang sesekali melirik. Idenya terinspirasi SeeLumi, dan ini proyek open source yang berdiri sendiri.", en: "Point at it and it opens. Move away and it folds back into a strip with two pixel eyes that glance around now and then. It’s inspired by SeeLumi and is an independent open-source project." },
+      { id: "Arahkan kursor, dia terbuka. Pergi, dia melipat lagi jadi strip dengan dua mata piksel yang sesekali melirik. Idenya terinspirasi SeeLumi, tapi proyeknya open source dan berdiri sendiri.", en: "Point at it and it opens. Move away and it folds back into a strip with two pixel eyes that glance around now and then. It’s inspired by SeeLumi, but it’s its own open-source project." },
     ],
     steps: [
       { name: { id: "Menempel", en: "Dock" }, text: { id: "Bisa ditarik ke empat sisi layar. Di samping, dia berubah jadi tab tipis.", en: "Drag it to any of the four screen edges. On the sides it turns into a slim tab." } },
@@ -192,7 +191,7 @@ export const works = z.array(downloadable).length(9).parse([
     color: "#4FD3C1",
     line: { id: "Lihat panggung dari kursimu sebelum bayar.", en: "See the stage from your seat before you pay." },
     role: { id: "Arsitektur, tampilan 3D, server, film demo", en: "Architecture, 3D view, server, demo film" },
-    status: { id: "Sudah daring, tugas akhir mata kuliah", en: "Live, course final project" },
+    status: { id: "Sudah online, tugas akhir mata kuliah", en: "Live, course final project" },
     team: { id: "Proyek kelompok 14, Dasar-Dasar Pemrograman 1 kelas G.", en: "Group 14 project for Programming Foundations 1, class G." },
     stack: ["Python", "Flask", "Three.js", "PostgreSQL", "Supabase", "Vercel"],
     links: [
@@ -201,7 +200,7 @@ export const works = z.array(downloadable).length(9).parse([
     ],
     cover: { src: "/assets/media/titiket.jpg", video: "/assets/media/titiket.mp4", width: 1280, height: 804, alt: { id: "Denah kursi stadion GBK di sebelah pemandangan 3D dari kursi yang dipilih", en: "Seat map of the GBK stadium beside a 3D view from the selected seat" } },
     why: [
-      { id: "Tugasnya cuma bikin proyek Python. Denah kursi selalu datar, jadi orang beli tiket tanpa tahu bakal lihat apa dari sana.", en: "The brief was simply a Python project. Seat maps are flat, so people buy a ticket without knowing what they’ll see from it." },
+      { id: "Tugasnya cuma bikin proyek Python. Denah kursi selalu datar, jadi orang beli tiket tanpa tahu bakal lihat apa dari sana.", en: "The brief only asked for a Python project. Seat maps are flat, so people buy a ticket without knowing what they’ll see from it." },
       { id: "titiket.com menaruh kamera di kursimu, di bioskop atau stadion GBK, lalu menilai pemandangannya: seberapa banyak panggung yang terlihat, seberapa mendongak lehermu, dan apa yang menghalangi.", en: "titiket.com places a camera at your seat, in a cinema or the GBK stadium, then scores the view: how much stage you see, how far your neck tilts, and what’s in the way." },
     ],
     steps: [
@@ -219,7 +218,7 @@ export const works = z.array(downloadable).length(9).parse([
       { src: "/assets/work/titiket-gbk.webp", width: 1120, height: 718, alt: { id: "Denah stadion dengan pemandangan 3D saat senja", en: "Stadium seat map with a 3D view at golden hour" }, caption: { id: "Stadion GBK saat senja, dari kategori 3.", en: "The GBK stadium at golden hour, from category 3." } },
       { src: "/assets/work/titiket-xxi.webp", width: 1120, height: 718, alt: { id: "Denah bioskop dengan pemandangan 3D ke layar", en: "Cinema seat map with a 3D view of the screen" }, caption: { id: "Versi bioskop, dengan trailer yang diputar di layar 3D.", en: "The cinema version, with a trailer playing on the 3D screen." } },
     ],
-    lesson: { id: "Pustaka machine learning bikin ukurannya melewati batas server 250 MB. Akhirnya rekomendasinya saya tulis ulang dari nol, dan jadi paham rumusnya.", en: "The machine learning libraries pushed it past the 250 MB server limit. I rewrote the recommender from scratch and finally understood the formula." },
+    lesson: { id: "Library machine learning bikin ukurannya lewat batas server 250 MB. Akhirnya rekomendasinya saya tulis ulang dari nol, sekalian jadi paham rumusnya.", en: "The machine learning libraries pushed it past the 250 MB server limit. I rewrote the recommender from scratch and finally understood the formula." },
     limits: { id: "Ini tugas kuliah: pembayarannya simulasi dan daftar konsernya contoh.", en: "This is coursework: payments are simulated and the concerts are samples." },
   },
   {
@@ -227,19 +226,19 @@ export const works = z.array(downloadable).length(9).parse([
     name: same("Through The Clock"),
     kind: { id: "Film", en: "Film" },
     color: "#A9D98B",
-    line: { id: "Teaser Artfest. Saya yang merekam dan mengedit.", en: "The Artfest teaser. I filmed it and edited it." },
+    line: { id: "Teaser Artfest. Saya yang rekam dan edit.", en: "The Artfest teaser. Shot and cut by me." },
     role: { id: "Kameramen dan editor", en: "Camera and edit" },
     status: { id: "Tayang 23 Februari 2025", en: "Released 23 February 2025" },
     team: { id: "Dibuat untuk Artfest SMAK Kolese Santo Yusup, Malang, dan tayang di kanal YouTube sekolah.", en: "Made for Artfest at SMAK Kolese Santo Yusup, Malang, and released on the school’s YouTube channel." },
     stack: ["Sony A7", "After Effects", "DaVinci Resolve"],
     links: [{ label: { id: "Buka di YouTube", en: "Open on YouTube" }, href: "https://www.youtube.com/watch?v=bYup-YE8e2g" }],
-    cover: { src: "/assets/film/artfest.webp", video: "/assets/film/artfest.mp4", width: 1280, height: 720, alt: { id: "Seorang pria berjas hitam panjang berjalan di hutan berkabut", en: "A man in a long black coat walking through a misty forest" } },
+    cover: { src: "/assets/film/through-the-clock.webp", video: "/assets/film/artfest.mp4", width: 1280, height: 720, alt: { id: "Seorang pria berjas hitam panjang berjalan di hutan berkabut", en: "A man in a long black coat walking through a misty forest" } },
     why: [
       { id: "Artfest itu acara seni tahunan di SMA saya. Tema 2025 namanya Through The Clock, dan teaser ini yang mengumumkannya.", en: "Artfest is the yearly arts festival at my senior high school. The 2025 theme was Through The Clock, and this teaser announced it." },
       { id: "Ceritanya sederhana: seseorang menemukan jam saku di hutan, membukanya, lalu terlempar ke acaranya.", en: "The story is simple: someone finds a pocket watch in a forest, opens it, and is thrown into the festival." },
     ],
     steps: [
-      { name: { id: "Rekam", en: "Film" }, text: { id: "Direkam dengan Sony A7 generasi pertama. Sekarang saya pakai Sony A7C II.", en: "Shot on a first-generation Sony A7. I use a Sony A7C II now." } },
+      { name: { id: "Rekam", en: "Film" }, text: { id: "Direkam pakai Sony A7 generasi pertama. Sekarang saya pakai Sony A7C II.", en: "Shot on a first-generation Sony A7. I use a Sony A7C II now." } },
       { name: { id: "Efek", en: "Effects" }, text: { id: "Cahaya jam dan gambar yang pecah dikerjakan di After Effects.", en: "The glowing watch and the glitches were done in After Effects." } },
       { name: { id: "Warna", en: "Colour" }, text: { id: "Hijau hutannya disetel di DaVinci Resolve.", en: "The forest greens were graded in DaVinci Resolve." } },
     ],
@@ -263,8 +262,8 @@ export const works = z.array(downloadable).length(9).parse([
     links: [{ label: { id: "Lihat kodenya", en: "See the code" }, href: `${GH}/peniruwarna` }],
     soon: { id: "Panelnya belum dirilis publik", en: "The panel isn’t publicly released yet" },
     why: [
-      { id: "Meniru warna film secara manual di After Effects isinya kebanyakan menebak kurva.", en: "Matching a film’s colours by hand in After Effects is mostly guessing at curves." },
-      { id: "Panel ini mengerjakan tebakan pertamanya. Pilih gambar acuan, taruh penanda waktu di adegan yang mewakili, lalu lima layer penyesuaian muncul di atas klip.", en: "This panel makes the first guess. Choose a reference, park the playhead on a frame that represents the scene, and five adjustment layers appear above your clip." },
+      { id: "Meniru warna film secara manual di After Effects itu kebanyakan menebak kurva.", en: "Matching a film’s colours by hand in After Effects is mostly guessing at curves." },
+      { id: "Panel ini mengerjakan tebakan pertamanya. Pilih gambar acuan, taruh playhead di adegan yang mewakili, lalu lima adjustment layer muncul di atas klip.", en: "This panel makes the first guess. Choose a reference, park the playhead on a frame that represents the scene, and five adjustment layers appear above your clip." },
     ],
     steps: [
       { name: { id: "Baca", en: "Read" }, text: { id: "Panel menebak apakah acuannya cuplikan film, kartu palet, atau kotak warna, lalu mengambil warnanya.", en: "The panel guesses whether the reference is a film still, a palette card or plain swatches, then extracts its colours." } },
@@ -292,11 +291,11 @@ export const works = z.array(downloadable).length(9).parse([
     links: [],
     soon: { id: "Dua-duanya belum dirilis publik", en: "Neither is publicly released yet" },
     why: [
-      { id: "CustomFlow adalah agen WhatsApp untuk penjual barang custom. Dia menjawab pertanyaan, menawar dalam batas tertentu, mengirim tagihan, lalu menunggu manusia menyetujui uang mukanya.", en: "CustomFlow is a WhatsApp agent for people who sell custom goods. It answers questions, negotiates within limits, sends the invoice, then waits for a human to approve the deposit." },
+      { id: "CustomFlow itu agen WhatsApp buat penjual barang custom. Dia menjawab pertanyaan, menawar sampai batas tertentu, mengirim tagihan, lalu menunggu manusia menyetujui uang mukanya.", en: "CustomFlow is a WhatsApp agent for people who sell custom goods. It answers questions, negotiates within limits, sends the invoice, then waits for a human to approve the deposit." },
       { id: "SnapBar tinggal di menu bar Mac. Screenshot baru langsung tersalin dan muncul di rak kecil. Yang umurnya lebih dari lima hari pindah ke Sampah.", en: "SnapBar lives in the Mac menu bar. A new screenshot is copied straight away and shows up on a small shelf. Anything older than five days moves to the Trash." },
     ],
     steps: [
-      { name: { id: "Satu otak", en: "One brain" }, text: { id: "Simulator dan WhatsApp memakai kode yang sama, jadi yang saya uji persis yang diterima pelanggan.", en: "The simulator and WhatsApp use the same code, so what I test is what customers get." } },
+      { name: { id: "Satu otak", en: "One brain" }, text: { id: "Simulator dan WhatsApp pakai kode yang sama, jadi yang saya uji persis yang diterima pelanggan.", en: "The simulator and WhatsApp use the same code, so what I test is what customers get." } },
       { name: { id: "Satu langkah", en: "One step" }, text: { id: "Satu pesan paling banyak menurunkan harga satu tahap.", en: "A message can lower the price by one round at most." } },
       { name: { id: "Satu manusia", en: "One human" }, text: { id: "Uang muka hanya bisa disetujui orang.", en: "Only a person can approve a deposit." } },
     ],
@@ -306,7 +305,7 @@ export const works = z.array(downloadable).length(9).parse([
       { value: { id: "5 hari", en: "5 days" }, label: { id: "sebelum screenshot masuk Sampah", en: "before a screenshot moves to the Trash" }, source: same("SnapBar") },
     ],
     figures: [],
-    lesson: { id: "Batas tawar-menawarnya satu baris kode. Sepintar apa pun pesannya, harganya tidak bisa turun di bawah itu.", en: "The bargaining limit is one line of code. However clever the message is, the price can’t go below it." },
+    lesson: { id: "Batas tawar-menawarnya satu baris kode. Sepintar apa pun pesannya, harganya tidak bisa turun lagi dari situ.", en: "The bargaining limit is one line of code. However clever the message is, the price can’t go below it." },
     limits: { id: "CustomFlow baru jalan di simulatornya sendiri. WhatsApp dan pembayaran sungguhan jadi ujian berikutnya.", en: "CustomFlow has only run in its own simulator so far. Real WhatsApp and payment accounts are the next test." },
   },
   {
@@ -320,12 +319,12 @@ export const works = z.array(downloadable).length(9).parse([
     stack: ["Claude Code", "Antigravity", "Markdown", "MCP", "XERJ"],
     links: [{ label: { id: "Lihat di GitHub", en: "See them on GitHub" }, href: GH }],
     why: [
-      { id: "Saya pakai beberapa AI sekaligus, dan semuanya butuh aturan kerja yang sama. Skill adalah folder berisi petunjuk yang hanya dibaca saat tugasnya cocok.", en: "I run several coding agents at once, and each one needs the same working rules. A skill is a folder of instructions an agent reads only when the task calls for it." },
+      { id: "Saya pakai beberapa AI sekaligus, dan semuanya butuh aturan kerja yang sama. Skill itu folder berisi petunjuk yang baru dibaca kalau tugasnya cocok.", en: "I run several coding agents at once, and each one needs the same working rules. A skill is a folder of instructions an agent reads only when the task calls for it." },
       { id: "Namanya sengaja Indonesia semua. Situs ini juga dikerjakan dengan keenamnya.", en: "The names are Indonesian on purpose. This site was made with all six." },
     ],
     steps: [
-      { name: { id: "Arahkan", en: "Route" }, text: { id: "Tiap skill menyebut tugasnya sendiri dan kapan harus menyerahkan ke skill lain.", en: "Each skill states what it owns and when to hand over to another." } },
-      { name: { id: "Muat", en: "Load" }, text: { id: "Berkas pendek dibaca dulu. Sisanya hanya saat tahapnya sampai.", en: "A short file loads first. The rest is read only when its phase comes up." } },
+      { name: { id: "Arahkan", en: "Route" }, text: { id: "Tiap skill menyebut bagiannya sendiri dan kapan harus oper ke skill lain.", en: "Each skill states what it owns and when to hand over to another." } },
+      { name: { id: "Muat", en: "Load" }, text: { id: "File pendek dibaca dulu. Sisanya nanti, kalau sudah sampai tahapnya.", en: "A short file loads first. The rest is read only when its phase comes up." } },
       { name: { id: "Ingat", en: "Remember" }, text: { id: "Keputusan disimpan di mesin pencari lokal, terpisah untuk tiap proyek.", en: "Decisions go to a local search engine, kept apart for each project." } },
       { name: { id: "Buktikan", en: "Verify" }, text: { id: "Tidak ada yang dianggap selesai tanpa hasil uji atau dilihat di browser sungguhan.", en: "Nothing counts as done without a test result or a look in a real browser." } },
     ],
@@ -334,10 +333,15 @@ export const works = z.array(downloadable).length(9).parse([
       { value: same("26"), label: { id: "pola tulisan AI di manusiakan", en: "AI writing patterns in manusiakan" }, source: REPO },
     ],
     figures: [],
-    lesson: { id: "Aturan pendek yang disertai alasan akan diikuti. Aturan panjang cuma dibaca sekilas.", en: "Short rules that come with a reason get followed. Long ones get skimmed." },
+    lesson: { id: "Aturan pendek yang ada alasannya diikuti. Yang panjang cuma dibaca sekilas.", en: "Short rules that come with a reason get followed. Long ones get skimmed." },
     limits: { id: "Semuanya disetel untuk cara kerja saya. manusiakan dibangun dari blader/humanizer dan pengendalisemuanya membungkus CLI-Anything, dua-duanya dicantumkan di repositorinya.", en: "They’re tuned to the way I work. manusiakan builds on blader/humanizer and pengendalisemuanya wraps CLI-Anything, both credited in their repositories." },
   },
 ]);
+
+/** Evans’ own screen recordings, by project. `npm run rekaman` writes the file; a project without one shows its demo alone. */
+export const recordings: Partial<Record<string, { src: string; poster: string; width: number; height: number }>> = z
+  .partialRecord(z.enum(["lumi-lite", "putaranfile"]), z.object({ src: asset, poster: asset, width: z.number(), height: z.number() }))
+  .parse(recordingData);
 
 export const workBySlug = new Map(works.map((w) => [w.slug, w]));
 
@@ -352,11 +356,11 @@ export const skills = z.array(z.object({ name: text, task: both, does: both })).
 ]);
 
 export const catalogue = z
-  .object({ tab: both, title: both, lead: both, role: both, status: both, team: both, stack: both, how: both, lesson: both, limits: both, next: both, promo: both })
+  .object({ tab: both, title: both, lead: both, role: both, status: both, team: both, stack: both, how: both, lesson: both, limits: both, next: both, promo: both, recording: both, tryIt: both, recorded: both })
   .parse({
     tab: { id: "Karya Evans Kano", en: "Work by Evans Kano" },
     title: { id: "Semua karya", en: "All the work" },
-    lead: { id: "Aplikasi, situs, film, dan alat buat diri sendiri. Hampir semuanya bisa dicoba di halamannya.", en: "Apps, sites, a film and tools for myself. You can try nearly all of them on their page." },
+    lead: { id: "Aplikasi, situs, film, dan alat buat diri sendiri. Hampir semuanya bisa dicoba di halamannya.", en: "Apps, sites, a film, and tools I made for myself. You can try nearly all of them right on their page." },
     role: { id: "Bagian saya", en: "My part" },
     status: { id: "Sekarang", en: "Right now" },
     team: { id: "Tim", en: "Team" },
@@ -365,5 +369,8 @@ export const catalogue = z
     lesson: { id: "Yang saya pelajari", en: "What I learned" },
     limits: { id: "Yang belum beres", en: "What isn’t finished" },
     next: { id: "Berikutnya", en: "Next" },
-    promo: { id: "Film promonya, 42 detik, saya buat dengan Remotion. Suaranya bisa dinyalakan.", en: "The 42-second film I made for it in Remotion. You can turn the sound on." },
+    promo: { id: "Film promonya, 42 detik, saya bikin pakai Remotion. Suaranya bisa dinyalakan.", en: "The 42-second film I made for it in Remotion. You can turn the sound on." },
+    recording: { id: "Rekaman", en: "Recording" },
+    tryIt: { id: "Coba sendiri", en: "Try it yourself" },
+    recorded: { id: "Rekaman layar aplikasinya, pakai data contoh.", en: "The real app, recorded with sample data." },
   });

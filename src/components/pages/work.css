@@ -1,0 +1,553 @@
+/* The catalogue and the project pages. Loaded by work.tsx only. */
+
+/* ---------- inside the device: whatever was a figure keeps no frame of its own ---------- */
+.device-screen :is(.media, .clip) {
+  height: 100%;
+}
+.device-screen :is(.media img, .media > video, .clip, .clip:focus-visible) {
+  border-radius: 0;
+}
+.device-screen .clip:focus-visible {
+  outline-offset: -5px;
+}
+.face-window {
+  display: block;
+  border-radius: 14px;
+  border: 2px solid var(--color-ink);
+  background: #f6f6f6;
+  overflow: clip;
+}
+.face-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.face-names {
+  display: grid;
+  align-content: center;
+  height: 100%;
+  padding: 0 6.5%;
+  color: #fff;
+  font-size: calc(var(--s) * 0.079);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+.face-names > :nth-child(even) {
+  text-align: right;
+}
+
+/* ---------- catalogue ---------- */
+.works li {
+  position: relative;
+  /* A device may stand up over the row above, never fall into the one below. */
+  clip-path: inset(-40vw 0 0);
+  view-timeline: --row block;
+}
+.works a {
+  display: grid;
+  gap: 22px;
+  padding: 24px var(--margin) 0;
+}
+.works a:focus-visible {
+  outline-offset: -6px;
+  border-radius: 14px;
+}
+.works-words {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.works-line {
+  display: grid;
+  max-width: 34ch;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.works-face {
+  display: block;
+  --size: 80vw;
+  width: var(--size);
+  margin-inline: auto;
+  padding-bottom: 6px;
+}
+.works [data-kind="phone"] .works-face {
+  --size: 38vw;
+  padding-bottom: 30px;
+}
+.works [data-kind="screen"] .works-face {
+  --size: 76vw;
+  padding-bottom: 22px;
+}
+.works [data-kind="window"] .works-face {
+  --size: 50vw;
+  padding-bottom: 26px;
+}
+.works-rise,
+.works-lean {
+  display: block;
+}
+.works-rise {
+  animation: rise-up 1s linear both;
+  animation-timeline: --row;
+  transform-origin: 50% 100%;
+}
+@keyframes rise-up {
+  0% {
+    transform: translate3d(0, 46%, 0) rotate(var(--turn, -5deg));
+  }
+  38%,
+  100% {
+    transform: none;
+  }
+}
+.works li:nth-child(even) {
+  --turn: 5deg;
+}
+/* Laptops open while they come up. */
+.works .device-lid,
+.onward .device-lid {
+  animation: open-lid 1s linear both;
+  animation-timeline: --row;
+}
+@keyframes open-lid {
+  0%,
+  6% {
+    transform: rotateX(-58deg);
+  }
+  40%,
+  100% {
+    transform: none;
+  }
+}
+:is(.works, .onward) [data-kind="screen"] .device-lid,
+:is(.works, .onward) [data-kind="phone"] .device-lid {
+  animation: none;
+}
+/* The pointer has weight here. */
+.works-lean {
+  transition: transform 0.7s var(--ease-out);
+}
+@media (hover: hover) {
+  [data-lean]:hover .works-lean {
+    transform: perspective(1200px) translate3d(0, -3%, 0) rotateX(calc(var(--my, 0) * -9deg)) rotateY(calc(var(--mx, 0) * 14deg)) scale(1.035);
+    transition-duration: 0.35s;
+  }
+  .works a .h1 {
+    transition: transform 0.7s var(--ease-out);
+  }
+  .works a:hover .h1 {
+    transform: translate3d(0.14em, 0, 0);
+  }
+}
+:is(.works a, .onward):active .works-lean {
+  transform: scale(0.97);
+  transition-duration: 0.09s;
+}
+
+/* ---------- a project: arriving ---------- */
+/* You came in through a screen. Its bezel is the last thing to pass on the way in. */
+main:has(> .work-stage) {
+  overflow-x: clip;
+}
+main:has(> .work-stage) > .head {
+  position: relative;
+}
+.white > .wrap.split.split-top > .facts {
+  margin-top: 0;
+}
+main:has(> .work-stage) > .head::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100svh;
+  border-radius: 30px;
+  box-shadow: 0 0 0 80px var(--color-ink);
+  pointer-events: none;
+  animation: pass 1s var(--ease-out) both;
+}
+@keyframes pass {
+  from {
+    transform: scale(0.965);
+  }
+  to {
+    transform: scale(1.1);
+    visibility: hidden;
+  }
+}
+
+/* The demo of a Mac app on a Mac. Phones show the demo alone, at full width. */
+.on-mac .demo {
+  min-width: 0;
+}
+.on-mac .device-base {
+  display: none;
+}
+/* The same machine as the demo’s: a screen of 780px at most. Phones give the recording their full width. */
+.recorded {
+  max-width: 988px;
+  margin-inline: auto;
+}
+.recorded .note {
+  margin-top: 16px;
+}
+@media (max-width: 760px) {
+  .recorded .device[data-kind="laptop"] .device-scene {
+    --s: calc(100cqw / (1 + 2 * (var(--bezel) + var(--rim))));
+  }
+  .recorded :is(.device-base, .device-shade) {
+    display: none;
+  }
+}
+
+/* ---------- a project: the picture, then the words ---------- */
+.work-show {
+  overflow: clip;
+}
+.work-show > .wrap {
+  display: grid;
+  gap: clamp(72px, 9vw, 150px);
+}
+.band.work-show > .wrap > * + * {
+  margin-top: 0;
+}
+.work-cover,
+.work-promo {
+  view-timeline: --row block;
+}
+.work-tilt {
+  transform-origin: 50% 12%;
+  animation: stand 1s linear both;
+  animation-timeline: --row;
+}
+@keyframes stand {
+  0%,
+  6% {
+    transform: perspective(1400px) rotateX(30deg) scale(0.84);
+  }
+  40%,
+  100% {
+    transform: none;
+  }
+}
+.work-promo .note {
+  margin-top: 28px;
+}
+.work-how {
+  display: grid;
+  gap: 36px;
+}
+.work-how li {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding-block: 22px 34px;
+  view-timeline: --row block;
+}
+.work-how p {
+  max-width: 42ch;
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  line-height: 1.45;
+}
+/* The line above each step draws itself as you read down. */
+.work-rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1.5px;
+  background: currentColor;
+  transform-origin: 0 50%;
+  animation: draw-rule 1s linear both;
+  animation-timeline: --row;
+}
+@keyframes draw-rule {
+  0% {
+    transform: scaleX(0.12);
+  }
+  42%,
+  100% {
+    transform: none;
+  }
+}
+.white > .wrap > .work-figures:has(> :only-child) .media {
+  max-width: 1180px;
+}
+.work-proof {
+  display: grid;
+}
+.work-proof div {
+  display: grid;
+  gap: 14px;
+  padding-block: 22px 26px;
+  border-top: 1.5px solid;
+}
+.work-proof dd {
+  order: -1;
+  font-size: clamp(4.25rem, 13vw, 13rem);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  word-spacing: 0.06em;
+  white-space: nowrap;
+}
+.work-proof dt {
+  max-width: 30ch;
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  line-height: 1.4;
+}
+.work-proof small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+.white > .wrap > .work-proof {
+  margin-top: clamp(72px, 9vw, 150px);
+}
+.work-after {
+  display: grid;
+  gap: 12px;
+}
+.work-after > div {
+  display: grid;
+  align-content: space-between;
+  gap: 40px;
+  padding: 22px 22px 26px;
+  border-radius: 22px;
+}
+.work-after > div + div {
+  box-shadow: inset 0 0 0 1.5px;
+}
+.work-after p {
+  max-width: 44ch;
+  font-size: clamp(1.1875rem, 1.65vw, 1.625rem);
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+}
+
+/* ---------- the next project ---------- */
+.onward {
+  display: block;
+  overflow: clip;
+  padding-top: clamp(56px, 7vw, 112px);
+  view-timeline: --row block;
+}
+.onward:focus-visible {
+  outline-offset: -6px;
+  border-radius: 14px;
+}
+.onward > .wrap {
+  display: grid;
+  gap: 36px;
+}
+.onward-words {
+  display: grid;
+  gap: 8px;
+}
+.onward-words > :first-child {
+  font-weight: 500;
+}
+.onward .h1 {
+  font-size: clamp(2.75rem, 5.6vw, 6rem);
+  overflow-wrap: anywhere;
+}
+.onward .h1 svg {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.2em;
+  vertical-align: -0.06em;
+  transition: transform 0.4s var(--ease-out);
+}
+.onward-face {
+  display: block;
+  width: min(100%, 88vw);
+  margin-inline: auto;
+  padding-bottom: 8px;
+  transform-origin: 50% 100%;
+  animation: draw-in 1s linear both;
+  animation-timeline: --row;
+}
+.onward[data-kind="phone"] .onward-face {
+  width: 50vw;
+  padding-bottom: 44px;
+}
+.onward[data-kind="window"] .onward-face {
+  width: 64vw;
+  padding-bottom: 32px;
+}
+.onward[data-kind="screen"] .onward-face {
+  padding-bottom: 32px;
+}
+@keyframes draw-in {
+  0% {
+    transform: translate3d(0, 46%, 0) scale(0.62);
+  }
+  62%,
+  100% {
+    transform: none;
+  }
+}
+
+@media (min-width: 761px) {
+  .works a {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 40px;
+    min-height: clamp(290px, 27vw, 440px);
+    padding-top: 0;
+  }
+  .works-words {
+    align-self: center;
+    padding-block: 40px;
+    gap: 16px;
+  }
+  .works-line {
+    font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  }
+  .works-face {
+    --size: 37vw;
+    margin: 0 0 0 auto;
+    padding: 1.8vw 0 1vw;
+  }
+  .works [data-kind="phone"] .works-face {
+    --size: 13vw;
+    margin-right: 12.5vw;
+    padding-block: 2vw 2.4vw;
+  }
+  .works [data-kind="screen"] .works-face {
+    --size: 32vw;
+    margin-right: 3vw;
+    padding-block: 2.4vw 2vw;
+  }
+  .works [data-kind="window"] .works-face {
+    --size: 20vw;
+    margin-right: 9vw;
+    padding-block: 2.2vw;
+  }
+  .recorded .note {
+    margin-top: 20px;
+    text-align: center;
+  }
+  .on-mac.device[data-kind="laptop"] .device-scene {
+    --s: min(76cqw, 780px);
+    display: grid;
+    justify-items: center;
+  }
+  .on-mac .demo {
+    display: contents;
+  }
+  .on-mac .device-base {
+    display: block;
+    order: 1;
+    width: calc(var(--s) * 1.041);
+  }
+  .on-mac .note {
+    order: 2;
+    margin-top: 20px;
+    text-align: center;
+  }
+  .on-mac :is(.donut, .lumi) {
+    width: calc(var(--s) * (1 + 2 * (var(--bezel) + var(--rim))));
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1.6;
+    border: calc(var(--s) * var(--bezel)) solid var(--device-ink);
+    border-bottom-width: calc(var(--s) * 0.026);
+    border-radius: calc(var(--s) * (var(--radius) + var(--bezel))) calc(var(--s) * (var(--radius) + var(--bezel))) calc(var(--s) * 0.012) calc(var(--s) * 0.012);
+    outline: calc(var(--s) * var(--rim)) solid var(--device-side);
+  }
+  .work-cover,
+  .work-promo {
+    width: 86%;
+    margin-inline: auto;
+  }
+  .work-how {
+    grid-template-columns: 5fr 7fr;
+    gap: 40px;
+  }
+  .work-how > h2 {
+    position: sticky;
+    top: 48px;
+    align-self: start;
+  }
+  .work-how li {
+    padding-block: 26px 46px;
+  }
+  /* One photo stands under the steps instead of alone at the left. */
+  .work-how ~ .wall:has(> :only-child) {
+    padding-left: calc((100% - 40px) * 5 / 12 + 40px);
+  }
+  .work-proof div {
+    grid-template-columns: 8fr 4fr;
+    align-items: end;
+    gap: 40px;
+    padding-block: 34px 38px;
+  }
+  .work-after {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .work-after > div {
+    gap: 88px;
+    padding: 30px 32px 36px;
+    border-radius: 28px;
+  }
+  .onward > .wrap {
+    grid-template-columns: 5fr 7fr;
+    align-items: end;
+    gap: 40px;
+  }
+  .onward-words {
+    align-self: center;
+    padding-bottom: 80px;
+    gap: 14px;
+  }
+  .onward-face {
+    width: 100%;
+    padding-bottom: 0.8vw;
+  }
+  .onward[data-kind="phone"] .onward-face {
+    width: 19vw;
+    padding-bottom: 4vw;
+  }
+  .onward[data-kind="window"] .onward-face {
+    width: 28vw;
+    padding-bottom: 4vw;
+  }
+  .onward[data-kind="screen"] .onward-face {
+    padding-bottom: 3vw;
+  }
+}
+@media (hover: hover) {
+  .onward:hover .h1 svg {
+    transform: translateX(10px);
+  }
+}
+
+/* Browsers without scroll timelines: scrub.tsx writes --p on the row, and the lid reads it like everything else. */
+@supports not (animation-timeline: view()) {
+  :is(.works, .onward) .device-lid {
+    animation-play-state: paused;
+    animation-delay: calc(var(--p, 1) * -1s);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .works-rise,
+  :is(.works, .onward) .device-lid,
+  .work-tilt,
+  .work-rule,
+  .onward-face {
+    animation: none;
+  }
+  .works-lean,
+  .works a .h1 {
+    transition: none;
+    transform: none !important;
+  }
+  main:has(> .work-stage) > .head::before {
+    display: none;
+  }
+}

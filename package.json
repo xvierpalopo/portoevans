@@ -7,7 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "rekaman": "node tools/rekaman/build.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",
