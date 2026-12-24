@@ -1,11 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useRef, ViewTransition } from "react";
+import { useRef, ViewTransition, type CSSProperties } from "react";
 import { pathFor } from "@/lib/routes";
 import { setSound, useSound } from "@/lib/sound";
 import { sfx } from "./head/sfx";
 import { Go, Out, T, useSite } from "./site";
+import "./bar.css";
 
 /** The top bar. It scrolls away with the page. Phones get the same links in a full sheet. */
 export function Bar() {
@@ -76,6 +77,13 @@ export function Bar() {
   );
 }
 
+/** Place, reach, height at rest and seconds per swing. Three paces that never line up. */
+const LEVELS = [
+  [14.4, 4.2, 0.5, 0.92],
+  [18.3, 6.4, 0.62, 1.27],
+  [22.2, 3.6, 0.42, 1.06],
+] as const;
+
 /** Music and effects, on every page. Off until it is pressed. */
 function Sound() {
   const { lang, words } = useSite();
@@ -91,9 +99,15 @@ function Sound() {
         sfx.hello();
       }}
     >
-      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M3 7.8v4.4h2.8L10 15.6V4.4L5.8 7.8Z" fill="currentColor" />
-        <path d={on ? "M13 7.4a3.7 3.7 0 0 1 0 5.2M15.3 5a7 7 0 0 1 0 10" : "m13.4 8 4 4m0-4-4 4"} />
+      <svg viewBox="0 0 24 20" width="24" height="20" aria-hidden="true">
+        <path d="M2.4 8v4a.6.6 0 0 0 .6.6h2.3l4 3.3a.5.5 0 0 0 .8-.4V4.5a.5.5 0 0 0-.8-.4l-4 3.3H3a.6.6 0 0 0-.6.6Z" fill="currentColor" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+        {LEVELS.map(([x, reach, rest, pace]) => (
+          <line key={x} className="level" x1={x} x2={x} y1={10 - reach} y2={10 + reach} style={{ "--rest": rest, "--dot": (1.2 / (reach + 1.2)).toFixed(3), "--pace": `${pace}s` } as CSSProperties} />
+        ))}
+        <g>
+          <line x1="1.6" y1="3.4" x2="12.4" y2="16.6" />
+          <line x1="1.6" y1="3.4" x2="12.4" y2="16.6" />
+        </g>
       </svg>
     </button>
   );

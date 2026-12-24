@@ -1,0 +1,56 @@
+/*
+ * The sound button. A speaker, and beside it three small bars that move only while there is something to hear. Off, they
+ * shrink to dots and a line crosses the speaker. Everything is a transform, so the button never changes size.
+ */
+.bar-sound svg {
+  overflow: visible;
+}
+.bar-sound line {
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+/* The line across the speaker, with a rim in the page colour so it reads on top of it. */
+.bar-sound g {
+  transform-origin: 7px 10px;
+  transition: transform 0.45s var(--ease-out);
+}
+.bar-sound g line:first-child {
+  stroke: var(--ground);
+  stroke-width: 5.4;
+}
+.bar-sound g line:last-child {
+  stroke-width: 1.8;
+}
+.bar-sound[aria-pressed="true"] g {
+  transform: rotate(-24deg) scale(0);
+}
+.bar-sound .level {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(var(--rest));
+  transition: transform 0.45s var(--ease-out);
+}
+.bar-sound[aria-pressed="false"] .level {
+  transform: scaleY(var(--dot));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar-sound[aria-pressed="true"] .level {
+    animation: level var(--pace) 0.4s ease-in-out infinite alternate backwards;
+  }
+}
+/* Starts and ends at the height it rests at, so switching on has no jump. */
+@keyframes level {
+  0% {
+    transform: scaleY(var(--rest));
+  }
+  35% {
+    transform: scaleY(0.95);
+  }
+  70% {
+    transform: scaleY(0.22);
+  }
+  100% {
+    transform: scaleY(0.7);
+  }
+}

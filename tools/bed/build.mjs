@@ -1,9 +1,12 @@
 /**
  * Writes the music under the site: node tools/bed/build.mjs
  *
- * Eight slow chords in D major with a thumb piano over them, composed and synthesised in this file, so there is no
- * sample and no licence behind it. Everything is written into a circle, which is why the loop has no seam. The file
- * carries a little of the other end on both sides, because encoders add some silence at the start.
+ * Slow chords in D major, composed and synthesised in this file, so there is no sample and no licence behind it. The
+ * chords go round in a circle, which is why the loop has no seam. After them come two notes of a felt mallet with their
+ * room. sound.ts plays those live, a new phrase every time, so nobody hears the same minute twice.
+ *
+ * Phone speakers lose nearly everything under 300 Hz and push 2 to 5 kHz. So the low notes carry overtones that a phone
+ * can still play, and everything thins out well before 2 kHz.
  */
 import { spawnSync } from "node:child_process";
 import { rmSync, writeFileSync } from "node:fs";
@@ -12,120 +15,141 @@ import { join } from "node:path";
 
 const RATE = 32000;
 const BAR = 7.2;
-const SLOT = BAR / 16;
 const OUT = "public/assets/audio/bed.m4a";
 
-/** Steps above D3. */
+/** First bar, how many bars it stays, bass note, then the notes above it. Steps from D3. Uneven on purpose. */
 const chords = [
-  [0, 7, 14, 16, 19],
-  [-3, 4, 12, 14, 19],
-  [-7, 9, 12, 16, 19],
-  [-5, 2, 9, 14, 16],
-  [4, 7, 14, 19, 21],
-  [-3, 7, 12, 16, 21],
-  [-7, 5, 12, 14, 19],
-  [-5, 2, 9, 14, 21],
+  [0, 2, -12, [2, 7, 12, 16, 21]],
+  [2, 1, -3, [2, 7, 12, 14, 19]],
+  [3, 1, -7, [2, 9, 12, 16, 19]],
+  [4, 2, -8, [4, 7, 12, 14, 21]],
+  [6, 1, -7, [4, 9, 12, 14, 19]],
+  [7, 1, -5, [2, 7, 12, 14, 16]],
 ];
-/** Slot in the bar and step above D3, bar by bar. */
-const tune = [
-  [[0, 24], [3, 21], [6, 19], [10, 16]],
-  [[2, 19], [5, 21], [8, 26]],
-  [[0, 24], [4, 19], [6, 21], [12, 16]],
-  [[2, 19], [5, 14], [10, 16]],
-  [[0, 28], [3, 26], [6, 24], [9, 19]],
-  [[2, 21], [6, 24], [11, 26]],
-  [[0, 31], [4, 28], [7, 24], [12, 21]],
-  [[3, 26], [8, 19], [13, 21]],
-];
-
-const N = Math.round(chords.length * BAR * RATE);
-const dry = [new Float64Array(N), new Float64Array(N)];
-const send = [new Float64Array(N), new Float64Array(N)];
+const BARS = 8;
+const N = Math.round(BARS * BAR * RATE);
+const TAIL = Math.round(3.6 * RATE);
 const hz = (step) => 146.832 * 2 ** (step / 12);
 let seed = 5;
 const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const smooth = (t) => t * t * (3 - 2 * t);
+const clamp = (t) => Math.min(1, Math.max(0, t));
+const pair = (n) => [new Float64Array(n), new Float64Array(n)];
 
-/** Adds a voice, wrapping past the end back to the start. */
-function voice(at, length, pan, wet, wave) {
+/** Adds a sound to a pair of channels, wrapping past the end back to the start. */
+function add([left, right], at, length, pan, wave) {
+  const n = left.length;
   const from = Math.round(at * RATE);
-  const gain = [Math.cos(((pan + 1) * Math.PI) / 4), Math.sin(((pan + 1) * Math.PI) / 4)];
+  const l = Math.cos(((pan + 1) * Math.PI) / 4);
+  const r = Math.sin(((pan + 1) * Math.PI) / 4);
   for (let i = 0; i < length * RATE; i++) {
     const v = wave(i / RATE);
-    const k = (((from + i) % N) + N) % N;
+    const k = (((from + i) % n) + n) % n;
+    left[k] += v * l;
+    right[k] += v * r;
+  }
+}
+
+/**
+ * One held note: overtones that breathe on their own. One player in the middle and two quiet ones beside it, a hair out
+ * of tune. Two equal players would cancel each other once a second on a phone, where left and right become one.
+ */
+function hold(to, step, at, length, pan, loud, slope, top) {
+  for (const [side, share] of [[0, 1], [-1, 0.2], [1, 0.2]]) {
+    const w = 2 * Math.PI * hz(step) * 2 ** ((side * (2.2 + random() * 2.6)) / 1200);
+    const parts = [];
+    for (let h = 1; h <= 10 && hz(step) * h < 4200; h++) {
+      const f = hz(step) * h;
+      // Rolls off like a soft low-pass, so a high note has fewer overtones than a low one.
+      const level = (share * h ** -slope) / Math.sqrt(1 + (f / top) ** 4);
+      parts.push([w * h, level, random() * 6.283, 0.11 + random() * 0.32, random() * 6.283]);
+    }
+    add(to, at, length, Math.max(-1, Math.min(1, pan + side * 0.7)), (t) => {
+      const env = smooth(clamp(t / 3.2)) * smooth(clamp((length - t) / 4.2));
+      let v = 0;
+      for (let i = 0; i < parts.length; i++) {
+        const [f, level, phase, pace, lean] = parts[i];
+        v += level * (1 + (i ? 0.45 : 0.15) * Math.sin(pace * t + lean)) * Math.sin(f * t + phase);
+      }
+      return env * v * loud;
+    });
+  }
+}
+
+/** A felt mallet: no click, and the overtones go first. */
+const mallet = (step) => (t) => {
+  const w = 2 * Math.PI * hz(step);
+  return smooth(clamp(t / 0.016)) * smooth(clamp((3 - t) / 0.6)) * (Math.exp(-t * 1.9) * Math.sin(w * t) + 0.3 * Math.exp(-t * 3.6) * Math.sin(2 * w * t + 0.4) + 0.12 * Math.exp(-t * 7) * Math.sin(3 * w * t + 1) + 0.03 * Math.exp(-t * 14) * Math.sin(4.02 * w * t));
+};
+
+/** A room: eight delays that feed each other. A circle runs twice, so its tail is already there at the start. */
+function room(send, circle) {
+  const n = send[0].length;
+  const delays = [1123, 1327, 1559, 1801, 2063, 2281, 2543, 2803];
+  const lines = delays.map((d) => new Float64Array(d));
+  const damp = new Float64Array(8);
+  const heads = new Int32Array(8);
+  const wet = pair(n);
+  const low = [0, 0];
+  for (let i = circle ? 0 : n; i < n * 2; i++) {
+    const k = i % n;
+    const read = lines.map((line, j) => line[heads[j]]);
+    const sum = read.reduce((a, b) => a + b, 0) / 4;
+    const out = [0, 0];
+    for (let j = 0; j < 8; j++) {
+      damp[j] += ((read[j] - sum) * 0.88 ** (delays[j] / 1500) - damp[j]) * 0.46;
+      lines[j][heads[j]] = damp[j] + send[j % 2][k] * 0.5;
+      heads[j] = (heads[j] + 1) % delays[j];
+      out[j % 2] += read[j];
+    }
+    // Nothing muddy in the room below 250 Hz.
     for (const side of [0, 1]) {
-      dry[side][k] += v * gain[side];
-      send[side][k] += v * gain[side] * wet;
+      low[side] += (out[side] - low[side]) * 0.048;
+      if (i >= n) wet[side][k] = out[side] - low[side];
     }
   }
+  return wet;
 }
 
-chords.forEach((chord, bar) => {
-  chord.forEach((step, i) => {
-    const f = hz(step);
-    const w = 2 * Math.PI * f;
-    const rise = 3;
-    const length = BAR + 4;
-    const bright = 0.5 + 0.35 * Math.sin((bar / chords.length) * 2 * Math.PI + i);
-    const lean = random() * 6;
-    voice(bar * BAR - 1, length, ((i % 2 ? 1 : -1) * i) / 6, 0.5, (t) => {
-      const env = smooth(Math.min(1, t / rise)) * smooth(Math.min(1, (length - t) / 4));
-      // A few pure tones that breathe on their own, so the chord is never quite still.
-      const breath = (n) => 1 + 0.25 * Math.sin(t * (0.5 + n * 0.23) + lean + n);
-      const tone = Math.sin(w * t) + bright * 0.42 * breath(1) * Math.sin(2.002 * w * t) + bright * 0.16 * breath(2) * Math.sin(3.001 * w * t) + 0.05 * breath(3) * Math.sin(4.003 * w * t);
-      return env * tone * (i ? 0.034 : 0.044);
-    });
+const pad = pair(N);
+chords.forEach(([bar, bars, bass, notes], c) => {
+  const at = bar * BAR - 1.4;
+  const length = bars * BAR + 4.2;
+  // The middle of the piece opens up a little, the ends are darker.
+  const top = 620 + 1100 * (0.5 - 0.5 * Math.cos((2 * Math.PI * (bar + bars / 2)) / BARS));
+  hold(pad, bass, at, length, 0, 0.027, 1.05, 700);
+  notes.forEach((step, i) => {
+    // Each note arrives in its own time.
+    const late = i * 0.35 + random() * 0.5;
+    hold(pad, step, at + late, length - late, ((i % 2 ? 1 : -1) * (i + 1)) / 9, [0.014, 0.022, 0.032, 0.036, 0.034][i], 1.1, top);
   });
 });
-tune.forEach((notes, bar) =>
-  notes.forEach(([slot, step]) => {
-    const w = 2 * Math.PI * hz(step);
-    const loud = 0.05 + random() * 0.022;
-    voice(bar * BAR + slot * SLOT + random() * 0.025, 3, (random() - 0.5) * 0.8, 0.9, (t) => {
-      const hit = Math.min(1, t / 0.005) * Math.min(1, (3 - t) / 0.2);
-      return hit * loud * (Math.exp(-t * 2.1) * Math.sin(w * t) + 0.18 * Math.exp(-t * 5) * Math.sin(2.01 * w * t) + 0.09 * Math.exp(-t * 26) * Math.sin(5.4 * w * t));
-    });
-  }),
-);
+const wet = room(pad, true);
+const bed = pad.map((side, s) => side.map((v, i) => v + wet[s][i] * 0.6));
 
-/** A room: eight delays that feed each other. It runs around the circle twice, so its tail is already there at the start. */
-const delays = [1123, 1327, 1559, 1801, 2063, 2281, 2543, 2803];
-const lines = delays.map((d) => new Float64Array(d));
-const damp = new Float64Array(8);
-const heads = new Int32Array(8);
-const wet = [new Float64Array(N), new Float64Array(N)];
-const low = [0, 0];
-for (let i = 0; i < N * 2; i++) {
-  const k = i % N;
-  const read = lines.map((line, n) => line[heads[n]]);
-  const sum = read.reduce((a, b) => a + b, 0) / 4;
-  let l = 0;
-  let r = 0;
-  for (let n = 0; n < 8; n++) {
-    damp[n] += ((read[n] - sum) * 0.86 ** (delays[n] / 1500) - damp[n]) * 0.42;
-    lines[n][heads[n]] = damp[n] + send[n % 2][k] * 0.5;
-    heads[n] = (heads[n] + 1) % delays[n];
-    if (n % 2) r += read[n];
-    else l += read[n];
-  }
-  // Nothing muddy in the room below 150 Hz.
-  low[0] += (l - low[0]) * 0.029;
-  low[1] += (r - low[1]) * 0.029;
-  if (i >= N) {
-    wet[0][k] = l - low[0];
-    wet[1][k] = r - low[1];
-  }
-}
+/** The two notes, at E4 and C sharp 5. sound.ts bends them to where it needs them. */
+const notes = [14, 23].map((step) => {
+  const one = pair(TAIL);
+  add(one, 0, 3, 0, mallet(step));
+  const hall = room(one, false);
+  const peak = Math.max(...one[0].map(Math.abs));
+  return one.map((side, s) => side.map((v, i) => ((v * 0.9 + hall[s][i] * 0.55) / peak) * smooth(clamp((TAIL - i) / (0.8 * RATE)))));
+});
 
-const mix = [0, 1].map((side) => dry[side].map((v, i) => v + wet[side][i] * 0.55));
-let peak = 0;
-let power = 0;
-for (const side of mix) for (const v of side) (peak = Math.max(peak, Math.abs(v))), (power += v * v);
-const gain = 10 ** (-29.5 / 20) / Math.sqrt(power / (2 * N));
-console.log(`${(N / RATE).toFixed(1)} s, peak ${(20 * Math.log10(peak * gain)).toFixed(1)} dBFS`);
-
+const level = (sides) => Math.sqrt(sides.reduce((sum, side) => sum + side.reduce((a, v) => a + v * v, 0), 0) / (2 * sides[0].length));
+const gain = 10 ** (-28 / 20) / level(bed);
 const EDGE = RATE / 4;
-const total = N + EDGE * 2;
+const GAP = RATE / 10;
+const total = N + EDGE * 2 + notes.length * (TAIL + GAP);
+const mix = pair(total);
+for (const s of [0, 1]) {
+  for (let i = 0; i < N + EDGE * 2; i++) mix[s][i] = bed[s][(i - EDGE + N) % N] * gain;
+  notes.forEach((note, n) => note[s].forEach((v, i) => (mix[s][N + EDGE * 2 + GAP + n * (TAIL + GAP) + i] = v * 0.16)));
+}
+let peak = 0;
+for (const side of mix) for (const v of side) peak = Math.max(peak, Math.abs(v));
+console.log(`${(total / RATE).toFixed(1)} s, peak ${(20 * Math.log10(peak)).toFixed(1)} dBFS, notes at ${notes.map((_, n) => ((N + EDGE * 2 + GAP + n * (TAIL + GAP)) / RATE).toFixed(2)).join(" and ")} s`);
+
 const wav = Buffer.alloc(44 + total * 8);
 wav.write("RIFF", 0);
 wav.writeUInt32LE(36 + total * 8, 4);
@@ -139,9 +163,9 @@ wav.writeUInt16LE(8, 32);
 wav.writeUInt16LE(32, 34);
 wav.write("data", 36);
 wav.writeUInt32LE(total * 8, 40);
-for (let i = 0; i < total; i++) for (const side of [0, 1]) wav.writeFloatLE(mix[side][(i - EDGE + N) % N] * gain, 44 + i * 8 + side * 4);
-const raw = join(tmpdir(), "bed.wav");
+for (let i = 0; i < total; i++) for (const s of [0, 1]) wav.writeFloatLE(mix[s][i], 44 + i * 8 + s * 4);
+const raw = join(tmpdir(), `bed-${process.pid}.wav`);
 writeFileSync(raw, wav);
-const done = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", raw, "-c:a", "aac_at", "-b:a", "64k", "-map_metadata", "-1", "-movflags", "+faststart", OUT], { stdio: "inherit" });
+const done = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", raw, "-c:a", "aac_at", "-b:a", "56k", "-map_metadata", "-1", "-movflags", "+faststart", OUT], { stdio: "inherit" });
 rmSync(raw);
 process.exit(done.status ?? 1);
