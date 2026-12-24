@@ -1,0 +1,469 @@
+/* One trip, Palopo to Malang to Depok. The numbers for the camera come from journey.tsx. */
+.route-plan,
+.route-line {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: var(--thick);
+  stroke-linecap: round;
+}
+.route-plan {
+  stroke-dasharray: 0 calc(var(--thick) * 4);
+  stroke-width: calc(var(--thick) * 0.72);
+}
+.route-line[pathLength] {
+  stroke-dasharray: 1;
+}
+
+/* ---------- the whole trip, under the title ---------- */
+.route {
+  --thick: 0.17;
+  position: relative;
+  /* Room for the names above and under the dots. */
+  margin: 62px 12px 58px;
+}
+.route svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.route-line[pathLength]:only-of-type,
+.route .route-line {
+  animation: set-out 2.2s 0.25s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+@keyframes set-out {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.route-stop {
+  position: absolute;
+  display: grid;
+  width: max-content;
+  min-height: 44px;
+  min-width: 44px;
+}
+.route-stop i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  animation: pop 0.7s var(--spring) backwards;
+}
+.route-stop span {
+  transition: transform 0.5s var(--ease-out);
+}
+.route-stop[data-stop="palopo"] {
+  transform: translate(-100%, -100%);
+  padding-bottom: 14px;
+}
+.route-stop[data-stop="palopo"] i {
+  right: -9px;
+  bottom: -9px;
+  animation-delay: 0.2s;
+}
+.route-stop[data-stop="malang"] {
+  transform: translateX(-50%);
+  padding-top: 18px;
+}
+.route-stop[data-stop="malang"] i {
+  left: calc(50% - 9px);
+  top: -9px;
+  animation-delay: 1.35s;
+}
+.route-stop[data-stop="depok"] {
+  transform: translateY(-100%);
+  padding-bottom: 14px;
+}
+.route-stop[data-stop="depok"] i {
+  left: -9px;
+  bottom: -9px;
+  animation-delay: 2.1s;
+}
+.route-stop:focus-visible {
+  border-radius: 14px;
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+@media (hover: hover) {
+  .route-stop:hover span {
+    transform: translateY(-5px);
+  }
+  .route-stop:hover[data-stop="malang"] span {
+    transform: translateY(5px);
+  }
+}
+
+/* ---------- from city to city ---------- */
+.leg {
+  /* Pixels for one degree on the map. */
+  --u: max(74px, 12.5vw);
+  --thick: 0.07;
+  --fx: calc(var(--margin) + 13px);
+  --fy: 66lvh;
+  --ty: 46lvh;
+  --mx: 48vw;
+  --my: -8lvh;
+  position: relative;
+  height: 205lvh;
+  view-timeline: --leg block;
+}
+.leg-stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: clip;
+}
+.leg-ground {
+  position: absolute;
+  inset: 0;
+  background: var(--leg-to);
+}
+.leg-focus {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(var(--fx), var(--ty));
+}
+.leg-world {
+  position: absolute;
+  transform: translate(calc(var(--u) * var(--x)), calc(var(--u) * var(--y)));
+}
+.leg-world svg {
+  display: block;
+  width: calc(var(--u) * 15);
+  height: calc(var(--u) * 7);
+  overflow: visible;
+}
+.leg-city {
+  position: absolute;
+  transform: translateY(-100%);
+  margin-left: -13px;
+  padding-bottom: 30px;
+  white-space: nowrap;
+}
+.leg-city :is(h2, .leg-name) {
+  margin-left: -0.05em;
+  font-size: min(clamp(5rem, 24vw, 16rem), 30lvh);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+.leg-city .lead {
+  max-width: none;
+  min-height: 1.35em;
+}
+.leg-city::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+.leg-head {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px;
+  border-radius: 50%;
+  border: 7px solid var(--color-ink);
+  background: #fff;
+}
+/* Malang is reached from above, so its name hangs under the dot. Depok is reached from below. */
+.leg-city[data-under] {
+  display: flex;
+  flex-direction: column-reverse;
+  transform: none;
+  padding: 30px 0 0;
+}
+.leg-city[data-under]::after {
+  top: -13px;
+  bottom: auto;
+}
+.leg[data-leg="1"] {
+  --fy: 46lvh;
+  --ty: 66lvh;
+}
+.leg-arrive {
+  position: absolute;
+  bottom: 0;
+  height: 100lvh;
+}
+.leg + .band {
+  position: relative;
+  padding-top: 0;
+}
+@media (min-height: 561px) {
+  .leg[data-leg="0"] + .band {
+    margin-top: -14lvh;
+  }
+}
+
+@media (min-width: 761px) {
+  .route {
+    --thick: 0.075;
+    margin: -64px 14px 84px;
+  }
+  .route-stop i {
+    width: 24px;
+    height: 24px;
+    margin: -3px;
+  }
+  .leg {
+    --thick: 0.045;
+    --fy: 72lvh;
+    --ty: 44lvh;
+    --mx: 44vw;
+    --my: -12lvh;
+  }
+  .leg[data-leg="1"] {
+    --fy: 44lvh;
+    /* High enough for the line behind him to leave on the right and not through the floor. */
+    --ty: min(70lvh, 100lvh - var(--u) * 1.66 - 20px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .leg .scrub {
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --leg;
+    animation-range: contain;
+  }
+  .leg-focus {
+    animation-name: leg-focus !important;
+  }
+  .leg-zoom {
+    animation-name: leg-zoom !important;
+  }
+  .leg-ground {
+    animation-name: leg-land !important;
+  }
+}
+@keyframes leg-land {
+  0%,
+  62% {
+    clip-path: circle(0px at var(--fx) var(--ty));
+    animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.4);
+  }
+  86%,
+  100% {
+    clip-path: circle(150vmax at var(--fx) var(--ty));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leg {
+    height: 100lvh;
+  }
+  .route * {
+    animation: none !important;
+  }
+}
+
+/* ---------- food ---------- */
+.dishes > div {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dishes dt i {
+  display: inline-block;
+  font-style: normal;
+}
+
+/* ---------- the two he never took ---------- */
+.subjects [data-missing] li {
+  position: relative;
+  width: fit-content;
+  text-decoration: none;
+  view-timeline: --subject block;
+}
+.subjects [data-missing] s {
+  text-decoration: none;
+}
+.subjects [data-missing] i {
+  position: absolute;
+  left: -0.08em;
+  right: -0.08em;
+  top: 0.58em;
+  height: 0.075em;
+  border-radius: 1em;
+  background: var(--color-ink);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .subjects [data-missing] i {
+    animation-name: strike;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --subject;
+  }
+}
+@keyframes strike {
+  0%,
+  30% {
+    transform: scaleX(0);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  50%,
+  100% {
+    transform: none;
+  }
+}
+
+/* ---------- the exam ---------- */
+.climb {
+  display: grid;
+  gap: 14px;
+  view-timeline: --climb block;
+}
+.climb dl {
+  display: contents;
+}
+.climb dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.climb dl > :first-child {
+  order: 3;
+}
+.climb dl > :last-child {
+  justify-self: end;
+  text-align: right;
+}
+.climb dd {
+  margin-left: -0.05em;
+  font-size: clamp(3.25rem, 17vw, 5rem);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+.climb dl > :last-child dd {
+  font-size: clamp(3.75rem, 18.5vw, 12rem);
+}
+.climb dt {
+  margin-top: 8px;
+  font-weight: 500;
+}
+.climb-chart {
+  position: relative;
+  order: 2;
+  height: 230px;
+  margin: 12px 11px 18px;
+}
+.climb-chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.climb-chart path {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 5px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.climb-chart .climb-plan {
+  stroke-dasharray: 0 17;
+  stroke-width: 4px;
+}
+.climb-chart i {
+  position: absolute;
+  left: -11px;
+  bottom: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+.climb-chart i + i {
+  left: auto;
+  bottom: auto;
+  right: -11px;
+  top: -11px;
+  border: 6px solid var(--color-ink);
+  background: #fff;
+}
+.climb .note {
+  order: 4;
+  margin-top: 12px;
+}
+@media (min-width: 761px) {
+  .climb {
+    grid-template-columns: 1fr auto;
+    gap: 20px 36px;
+  }
+  .climb dl > :last-child {
+    grid-area: 1 / 2;
+    align-self: start;
+    text-align: left;
+  }
+  .climb dd {
+    font-size: clamp(5rem, 8vw, 8rem);
+  }
+  .climb-chart {
+    grid-area: 1 / 1;
+    height: clamp(300px, 27vw, 420px);
+    /* The top of the line meets the middle of the big word. */
+    margin: clamp(52px, 6.2vw, 92px) 0 16px 11px;
+  }
+  .climb dl > :first-child,
+  .climb .note {
+    grid-column: 1 / -1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .climb .scrub {
+    animation-name: climb-line;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --climb;
+  }
+  .climb i.scrub {
+    animation-name: climb-top;
+  }
+}
+@keyframes climb-line {
+  0%,
+  14% {
+    clip-path: inset(-12px 101% -12px -12px);
+  }
+  38%,
+  100% {
+    clip-path: inset(-12px -12px -12px -12px);
+  }
+}
+@keyframes climb-top {
+  0%,
+  36% {
+    transform: scale(0);
+    animation-timing-function: var(--spring);
+  }
+  46%,
+  100% {
+    transform: none;
+  }
+}
+
+/* ---------- the three clips ---------- */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .moments li > * {
+    animation-name: pass;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view(inline);
+  }
+}

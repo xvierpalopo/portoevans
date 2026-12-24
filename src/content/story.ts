@@ -9,23 +9,30 @@ export const story = z
     title: both,
     lead: both,
     photo: photo.omit({ caption: true }),
+    /** The three cities in the order he lived in them, at their real coordinates. */
+    route: z.array(z.object({ id: text, name: text, lat: z.number(), lon: z.number(), why: both })).length(3),
     palopo: z.object({ color: hex, text: z.array(both), foodTitle: both, dishes: z.array(z.object({ name: text, text: both })).length(3) }),
     turn: z.object({ title: both, had: z.array(both).length(4), hadLabel: both, missing: z.array(both).length(2), missingLabel: both, text: z.array(both) }),
     exam: z.object({ color: hex, title: both, text: both, marks: z.array(z.object({ value: both, label: both })).length(2), source: both, moments: z.array(moment).length(3) }),
     before: z.object({ title: both, text: both, photo: moment }),
     school: z.object({ color: hex, title: both, text: z.array(both), photos: z.array(photo) }),
-    now: z.object({ title: both, text: z.array(both), photos: z.array(photo).min(1) }),
+    now: z.object({ color: hex, title: both, text: z.array(both), photos: z.array(photo).min(1) }),
   })
   .parse({
     tab: { id: "Cerita Evans Kano", en: "The story of Evans Kano" },
     title: { id: "Dipanggil Palopo", en: "They call me Palopo" },
-    lead: { id: "Dari kota di Sulawesi Selatan, ke Malang, ke jurusan AI di Depok.", en: "From a city in South Sulawesi, to Malang, to an AI degree in Depok." },
+    lead: { id: "Dari Palopo ke Malang, terus ke jurusan AI di Depok.", en: "From Palopo to Malang, then to an AI degree in Depok." },
     photo: { src: "/assets/people/evans.jpg", width: 800, height: 1000, alt: { id: "Evans berkacamata, memakai kaus biru muda dan ransel", en: "Evans in glasses, a pale blue T-shirt and a backpack" } },
+    route: [
+      { id: "palopo", name: "Palopo", lat: -2.99, lon: 120.2, why: { id: "Berangkat dari sini", en: "Where it starts" } },
+      { id: "malang", name: "Malang", lat: -7.97, lon: 112.63, why: { id: "2023, buat SMA", en: "2023, for senior high" } },
+      { id: "depok", name: "Depok", lat: -6.36, lon: 106.83, why: { id: "2026, buat kuliah AI", en: "2026, for the AI degree" } },
+    ],
     palopo: {
       color: "#FFC2CC",
       text: [
         { id: "Saya dari Palopo, kota di Sulawesi Selatan. Tahun 2023 saya pindah ke Malang buat SMA di Kolese Santo Yusup.", en: "I’m from Palopo, a city in South Sulawesi. In 2023 I moved to Malang for senior high at Kolese Santo Yusup." },
-        { id: "Hampir nggak ada yang tahu Palopo itu di mana. Daripada jelasin terus, saya terima aja dipanggil Palopo. Sampai sekarang namanya masih kepakai di GitHub saya, xvierpalopo.", en: "Hardly anyone knew where Palopo was. Instead of explaining it every time, I let people call me Palopo. It’s still in my GitHub name, xvierpalopo." },
+        { id: "Hampir nggak ada yang tahu Palopo itu di mana. Daripada jelasin terus, saya terima aja dipanggil Palopo. Sampai sekarang namanya masih kepakai di GitHub saya, xvierpalopo.", en: "Hardly anyone knew where that was. Rather than keep explaining, I let people call me Palopo. The name still lives in my GitHub handle, xvierpalopo." },
       ],
       foodTitle: { id: "Kalau ke Palopo, makan ini", en: "If you ever go, eat this" },
       dishes: [
@@ -41,23 +48,23 @@ export const story = z
       missingLabel: { id: "Yang nggak pernah saya ambil", en: "What I never took" },
       missing: [{ id: "Matematika Lanjut", en: "Advanced Maths" }, { id: "Fisika", en: "Physics" }],
       text: [
-        { id: "Terus saya pilih Informatika dan AI. Dua pelajaran yang paling dibutuhkan malah yang nggak pernah saya ambil.", en: "Then I decided on Informatics and AI. The two subjects it leans on most were the two I’d never taken." },
+        { id: "Terus saya pilih Informatika dan AI. Dua pelajaran yang paling dibutuhkan malah yang nggak pernah saya ambil.", en: "Then I picked Informatics and AI, which lean hardest on the two subjects I’d never taken." },
         { id: "Jalur rapor jadi nggak realistis. Tinggal satu pintu: UTBK-SNBT.", en: "Getting in on school records stopped being realistic. One door was left: UTBK-SNBT, the national entrance exam." },
       ],
     },
     exam: {
-      color: "#FFD873",
+      color: "#8CCBF7",
       title: { id: "Satu ujian buat masuk", en: "One exam to get in" },
-      text: { id: "Kelas 12 saya les di PROSUS INTEN dan ngejar semuanya dari awal: matematika, bahasa, sampai biologi dari jurnal. Try out demi try out, posisinya naik. Tahun 2026 saya masuk Universitas Indonesia.", en: "In 12th grade I studied at PROSUS INTEN and caught up from scratch: maths, languages, even biology out of a journal. Mock exam after mock exam, the ranking climbed. In 2026 I got into Universitas Indonesia." },
+      text: { id: "Kelas 12 saya les di PROSUS INTEN dan ngejar semuanya dari awal: matematika, bahasa, sampai biologi dari jurnal. Try out demi try out, posisinya naik. Tahun 2026 saya masuk Universitas Indonesia.", en: "In 12th grade I took extra classes at PROSUS INTEN and started everything over: maths, languages, even biology out of a journal. Mock exam after mock exam, the ranking climbed. In 2026 I got into Universitas Indonesia." },
       marks: [
         { value: { id: "Top 5", en: "Top 5" }, label: { id: "di try out ke-6", en: "in mock exam 6" } },
         { value: { id: "Peringkat 1", en: "1st" }, label: { id: "di try out ke-9", en: "in mock exam 9" } },
       ],
       source: { id: "PROSUS INTEN. Pernah dimuat di Instagram Latbang Prosus Inten.", en: "PROSUS INTEN. Posted at the time on the Latbang Prosus Inten Instagram." },
       moments: [
-        { poster: "/assets/story/books.webp", video: "/assets/story/books.mp4", width: 360, height: 640, alt: { id: "Meja toko buku penuh buku persiapan UTBK-SNBT 2026", en: "A bookstore table covered in UTBK-SNBT 2026 preparation books" }, title: { id: "Beli bukunya", en: "Buying the books" }, text: { id: "Tulisan di story-nya: celengan pecah.", en: "The story caption says the piggy bank is broken." } },
+        { poster: "/assets/story/books.webp", video: "/assets/story/books.mp4", width: 360, height: 640, alt: { id: "Meja toko buku penuh buku persiapan UTBK-SNBT 2026", en: "A bookstore table covered in UTBK-SNBT 2026 preparation books" }, title: { id: "Beli bukunya", en: "Buying the books" }, text: { id: "Tulisan di story-nya: celengan pecah.", en: "The caption on the story: piggy bank smashed." } },
         { poster: "/assets/story/h99.webp", video: "/assets/story/h99.mp4", width: 360, height: 640, alt: { id: "Evans menulis di meja belajar", en: "Evans writing at a desk" }, title: { id: "H-99", en: "99 days left" }, text: { id: "Belajar, tapi update-nya tetap diedit pakai lagu.", en: "Studying, with the update still cut to a song." } },
-        { poster: "/assets/story/biology.webp", video: "/assets/story/biology.mp4", width: 360, height: 640, alt: { id: "Evans membaca malam hari, lalu catatan perkecambahan dan halaman jurnal botani", en: "Evans reading at night, then notes on germination and a page from a botany journal" }, title: { id: "Sampai baca jurnal", en: "Down to the journals" }, text: { id: "Satu topik biologi, satu artikel jurnal tentang biji serealia.", en: "One biology topic, one journal article about cereal grains." } },
+        { poster: "/assets/story/biology.webp", video: "/assets/story/biology.mp4", width: 360, height: 640, alt: { id: "Evans membaca malam hari, lalu catatan perkecambahan dan halaman jurnal botani", en: "Evans reading at night, then notes on germination and a page from a botany journal" }, title: { id: "Sampai baca jurnal", en: "Down to the journals" }, text: { id: "Satu topik biologi, satu artikel jurnal soal biji serealia.", en: "One biology topic, one journal article about cereal grains." } },
       ],
     },
     before: {
@@ -69,7 +76,7 @@ export const story = z
       color: "#A9D98B",
       title: { id: "Pegang kamera di OSIS", en: "Behind the camera at school" },
       text: [
-        { id: "Di SMA saya anak Sekbid 3 OSIS, jadi ketua multimedia dan dokumentasi buat Artfest dan MPLS. Teaser Through The Clock datangnya dari situ.", en: "In high school I was in section 3 of the student council and led multimedia and documentation for Artfest and the new students’ orientation. That’s where the Through The Clock teaser came from." },
+        { id: "Di SMA saya anak Sekbid 3 OSIS, jadi ketua multimedia dan dokumentasi buat Artfest dan MPLS. Teaser Through The Clock datangnya dari situ.", en: "On the student council I was in section 3 and led multimedia and documentation for Artfest and new student orientation. The Through The Clock teaser came out of that." },
       ],
       photos: [
         { src: "/assets/people/osis-sekbid-3.webp", width: 960, height: 1280, alt: { id: "Delapan anggota Sekbid 3 berseragam PDH hitam, berpose dengan tangan mencakar", en: "Eight section 3 members in black uniform shirts making claw hands" }, caption: { id: "Sekbid 3, seragam PDH.", en: "Section 3 in uniform." } },
@@ -78,9 +85,10 @@ export const story = z
       ],
     },
     now: {
+      color: "#FFD21F",
       title: { id: "Sekarang", en: "Now" },
       text: [
-        { id: "Saya angkatan pertama S1 Kecerdasan Artifisial di Fasilkom UI. Sambil kuliah saya garap ToolMate versi kedua, yang harus jalan dengan teknisi dan pembayaran beneran.", en: "I’m in the first cohort of the Artificial Intelligence degree at Universitas Indonesia. Alongside it I’m working on the second version of ToolMate, which has to run with real technicians and real payments." },
+        { id: "Saya angkatan pertama S1 Kecerdasan Artifisial di Fasilkom UI. Sambil kuliah saya garap ToolMate versi kedua, yang harus jalan dengan teknisi dan pembayaran beneran.", en: "I’m in the first cohort of the Artificial Intelligence degree at Universitas Indonesia. On the side there’s the second version of ToolMate, the one that has to run with real technicians and real payments." },
         { id: "Target sepuluh tahun: nulis novel bahasa Inggris.", en: "The ten-year goal: write a novel in English." },
       ],
       photos: [

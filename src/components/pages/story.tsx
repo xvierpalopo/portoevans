@@ -1,14 +1,17 @@
 import { Clip, Photo } from "@/components/media";
 import { T } from "@/components/site";
 import { story } from "@/content/story";
+import { Dish } from "./dish";
+import { Climb, Leg, Route } from "./journey";
 import { Page } from "./page";
 import { Wall } from "./wall";
+import "./story.css";
 
 const { palopo, turn, school, exam, before, now, photo } = story;
 
 export const StoryPage = () => (
-  <Page color={palopo.color} tab={story.tab} title={story.title} lead={story.lead}>
-    <section className="band band-top" style={{ background: palopo.color }}>
+  <Page color={palopo.color} tab={story.tab} title={story.title} lead={story.lead} extra={<Route label={story.lead} />}>
+    <section id="palopo" className="band band-top" style={{ background: palopo.color }}>
       <div className="wrap">
         <div className="split split-photo">
           <Photo {...photo} first sizes="(max-width: 760px) 100vw, 400px" />
@@ -25,12 +28,11 @@ export const StoryPage = () => (
         </h2>
         <dl className="dishes">
           {palopo.dishes.map((dish) => (
-            <div key={dish.name}>
-              <dt className="h1">{dish.name}</dt>
+            <Dish key={dish.name} name={dish.name}>
               <dd>
                 <T v={dish.text} />
               </dd>
-            </div>
+            </Dish>
           ))}
         </dl>
       </div>
@@ -49,6 +51,29 @@ export const StoryPage = () => (
           </div>
           <Photo src={before.photo.poster} width={before.photo.width} height={before.photo.height} alt={before.photo.alt} caption={before.photo.title} sizes="(max-width: 760px) 100vw, 400px" />
         </div>
+      </div>
+    </section>
+
+    <Leg index={0} from="#ffffff" to={school.color} />
+
+    <section className="band" style={{ background: school.color }}>
+      <div className="wrap">
+        <div className="intro-row">
+          <h2 className="h1">
+            <T v={school.title} />
+          </h2>
+          {school.text.map((p) => (
+            <p key={p.en} className="lead">
+              <T v={p} />
+            </p>
+          ))}
+        </div>
+        <Wall photos={school.photos} />
+      </div>
+    </section>
+
+    <section className="white">
+      <div className="wrap">
         <h2 className="h1">
           <T v={turn.title} />
         </h2>
@@ -71,8 +96,11 @@ export const StoryPage = () => (
             </p>
             <ul className="h2">
               {turn.missing.map((s) => (
-                <li key={s.en}>
-                  <T v={s} />
+                <li key={s.en} data-scrub="cover">
+                  <s>
+                    <T v={s} />
+                  </s>
+                  <i className="scrub" aria-hidden="true" />
                 </li>
               ))}
             </ul>
@@ -88,22 +116,6 @@ export const StoryPage = () => (
       </div>
     </section>
 
-    <section className="band" style={{ background: school.color }}>
-      <div className="wrap">
-        <div className="intro-row">
-          <h2 className="h1">
-            <T v={school.title} />
-          </h2>
-          {school.text.map((p) => (
-            <p key={p.en} className="lead">
-              <T v={p} />
-            </p>
-          ))}
-        </div>
-        <Wall photos={school.photos} />
-      </div>
-    </section>
-
     <section className="band" style={{ background: exam.color }}>
       <div className="wrap">
         <div className="intro-row">
@@ -114,21 +126,7 @@ export const StoryPage = () => (
             <T v={exam.text} />
           </p>
         </div>
-        <dl className="proof">
-          {exam.marks.map((m) => (
-            <div key={m.label.en}>
-              <dt>
-                <T v={m.label} />
-                <small>
-                  <T v={exam.source} />
-                </small>
-              </dt>
-              <dd className="h1">
-                <T v={m.value} />
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <Climb marks={exam.marks} source={exam.source} />
         <ul className="moments">
           {exam.moments.map((m) => (
             <li key={m.poster}>
@@ -145,7 +143,9 @@ export const StoryPage = () => (
       </div>
     </section>
 
-    <section className="white">
+    <Leg index={1} from={exam.color} to={now.color} />
+
+    <section className="band" style={{ background: now.color }}>
       <div className="wrap">
         <div className="prose prose-big">
           <h2 className="h1">
