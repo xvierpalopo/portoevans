@@ -22,17 +22,15 @@ Buang data lokasi dulu sebelum memasukkan foto: `cwebp -metadata none foto.jpg -
 
 ## Rekaman layar Lumi Lite dan PutaranFile
 
-Taruh videonya di `public/assets/film/`, misalnya `lumi-lite-demo.mp4` dan posternya `lumi-lite-demo.webp`. Lalu tambahkan satu baris `recording` di karya itu dalam `src/content/work.ts`:
+1. Taruh rekamannya di `inbox/rekaman/`. Namanya cukup memuat kata “lumi” atau “putaran”, akhirannya `.mov` atau `.mp4`.
+2. Jalankan `npm run rekaman`.
+3. Halaman karyanya langsung menampilkan rekaman itu di dalam laptop, dengan pilihan “Rekaman” dan “Coba sendiri”.
 
-```ts
-recording: { src: "/assets/film/lumi-lite-demo.mp4", poster: "/assets/film/lumi-lite-demo.webp", width: 1920, height: 1080, alt: { id: "…", en: "…" }, caption: { id: "…", en: "…" } },
-```
-
-Selama baris itu belum ada, halamannya tidak menampilkan apa-apa di sana.
+Potongan, percepatan, dan zoom bisa diatur lewat file `.json` bernama sama di folder itu. Formatnya ditulis di bagian atas `tools/rekaman/build.mjs`. Untuk mencabut rekaman dari situs: `npm run rekaman -- --hapus lumi-lite`.
 
 ### Yang perlu direkam
 
-Taruh rekaman mentahnya di `inbox/rekaman/`. Folder itu tidak ikut ke git.
+Folder `inbox/rekaman/` tidak ikut ke git, jadi rekaman mentahnya aman.
 
 - Rekam layar penuh dengan `Cmd+Shift+5`. Zoom dan pemotongan dikerjakan belakangan, jadi satu kali rekam panjang tidak masalah.
 - Nyalakan mode Fokus supaya notifikasi tidak masuk. Pakai folder dan file contoh, jangan jadwal atau nama asli.

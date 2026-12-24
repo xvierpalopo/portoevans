@@ -42,6 +42,10 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 
 ## Motion and sound
 
+- The site is one camera. Going into a project flies into the screen that was tapped (`into`), coming back pulls out of it (`out`), and moving between pages slides sideways like switching apps (`left`, `right`). `Go` in `site.tsx` picks the direction, the movement lives in `pages.css`.
+- On the front page every project starts inside a device with the visitor’s own screen proportions, and the camera moves in until the frame has left the view: `src/components/dive.tsx`. The section is the real thing the whole way, never a picture of it.
+- Whatever a link should fly into carries `data-screen`.
+- Scroll-linked movement is CSS on a scroll timeline, holding still is `position: sticky`. Never move the page for the visitor. Browsers without timelines get the same keyframes through `scrub.tsx`.
 - One physics model for every object: springs, throws, collisions with the head. Objects always come home.
 - Glass bends the finished picture behind it, headline included. That is why the headline is copied into the scene glyph by glyph while the real `h1` stays in the page.
 - `transform` and `opacity` for the DOM. Entrance easing `cubic-bezier(.22,1,.36,1)`.
@@ -70,7 +74,7 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 ## Media
 
 - No AI-generated video or photos anywhere on the site. Evans removed the Google Flow clips on 25 December 2026. An empty slot gets a real photo or type, never a generated stand-in.
-- Screen recordings of Lumi Lite and PutaranFile are Evans’ own. The slot is `recording` in `src/content/work.ts`; it stays invisible until it is filled.
+- Screen recordings of Lumi Lite and PutaranFile are Evans’ own. Dropping one into `inbox/rekaman/` and running `npm run rekaman` puts it in the laptop on its project page. Without one nothing is missing.
 - Raw material stays out of git: `referensimotionsites/`, `references/`, `inbox/`, `public/assets/inbox/`, `public/assets/staging/`.
 - Files in `inbox/perlu-info/` named `PRIVAT` never go on the site.
 - Demo recordings use dummy folders and sample data only. A replica or a simulation says so in the note under it.
@@ -84,6 +88,7 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 - The engine owns every Three.js object and exposes `mount → { destroy }`. React does not touch meshes.
 - `src/components/pages/` holds one component per page, used by both languages. `src/components/demos/` holds what people can play with.
 - `src/components/head/`: `scene.ts` (loop, physics, reactions), `things.ts` (the eight objects), `glass.ts` (studio light and refraction), `art.ts` (vector layers), `stage.tsx` (words and buttons).
+- Page styles sit next to their page in `src/components/pages/*.css`. What every page shares stays in `src/app/pages.css`.
 - `tools/cast/build.mjs` splits the mascot vectors into `public/assets/cast/*.json`. It measures and removes, it never redraws.
 - No GLB files.
 - Work happens on `redesign-v2`. `main` is live and changes only after Evans approves.

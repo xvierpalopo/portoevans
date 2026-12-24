@@ -36,6 +36,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the public address so the sitemap and social image
 - `src/components/demos/` holds the demos. Recreations and simulations are labelled as such.
 - `src/lib/sound.ts` runs the music and the small effects behind one button. It is off until you tap it.
 - `tools/cast/build.mjs` splits the mascot files into layers. It never redraws them.
-- `tools/bed/build.mjs` writes the background music, a 57.6 second loop made from scratch, so there is no licence to clear.
+- `tools/bed/build.mjs` writes the background music from scratch, so there is no licence to clear. The melody over it is played live and never repeats exactly.
+- `src/components/dive.tsx` puts each project inside a device on the front page and moves the camera into it as you scroll.
 
 The mascots come from my own projects: vanvan and the dugong from Bahasa Dugong, Handy from ToolMate, which I built with Jessica Mayta, Grivinie Gwynneth and Farabi Azzam.
