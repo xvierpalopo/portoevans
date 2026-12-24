@@ -41,10 +41,10 @@ export const finals = z
       length: 8034,
       video: "Ys9xUwJxjKY",
       moments: [
-        { at: 3916, label: { id: "Empat marksman diban", en: "Four marksmen banned" }, note: { id: "Spartan nge-ban empat marksman di satu draft. Komentatornya nanya, apa mereka takut sama gold laner kami. Gold laner-nya saya.", en: "Spartan bans four marksmen in one draft. The caster asks if they’re worried about our gold laner, which was me." } },
+        { at: 3916, label: { id: "Empat marksman diban", en: "Four marksmen banned" }, note: { id: "Spartan nge-ban empat marksman di satu draft. Komentatornya nanya, apa mereka takut sama gold laner kami. Gold laner-nya saya.", en: "Spartan bans four marksmen in one draft. The caster asks if they’re scared of our gold laner. That was me." } },
         { at: 5663, label: { id: "Dibalik di menit 27", en: "Turned around at minute 27" }, note: { id: "Kami pegang empat Lord dan unggul gold di menit 24. Tiga menit kemudian semuanya dibalik Spartan.", en: "We held four Lords and the gold lead at minute 24. Spartan turned it all around three minutes later." } },
         { at: 6095, label: { id: "Game kedua", en: "Game two" }, note: { id: "Draftnya langsung dibuka pakai ban Brody. Total dari dua tim, lima marksman hilang.", en: "The draft opens on a Brody ban. Counting both teams, five marksmen are gone." } },
-        { at: 7879, label: { id: "Kalah", en: "The loss" }, note: { id: "Spartan menutup seri 2–0.", en: "Spartan closes the series 2–0." } },
+        { at: 7879, label: { id: "Kalah", en: "The loss" }, note: { id: "Spartan tutup seri 2–0.", en: "Spartan closes the series 2–0." } },
       ],
     },
     {
@@ -54,23 +54,25 @@ export const finals = z
       team: "Natraps",
       opponent: "Geist",
       score: "3–0",
-      summary: { id: "Saya masuk ke tim yang dulu ngalahin saya. Kami daftar pakai nama Natraps, Spartan dibaca terbalik.", en: "I joined the team that beat me. We entered as Natraps, which is Spartan in reverse." },
+      summary: { id: "Saya masuk ke tim yang dulu ngalahin saya. Kami daftar pakai nama Natraps, Spartan dibaca terbalik.", en: "I joined the team that beat me. We signed up as Natraps, Spartan spelled backwards." },
       length: 2013,
       video: "_Jmmvy2YzdI",
       moments: [
         { at: 192, label: { id: "Match point", en: "Match point" }, note: { id: "Masuk game ketiga, kami sudah unggul dua game dari Geist.", en: "Game three loads with us two games up on Geist." } },
         { at: 391, label: { id: "Gold lane tanpa marksman", en: "A gold lane with no marksman" }, note: { id: "Saya pakai Guinevere. Komentatornya sadar lawan juga ambil jalan yang sama.", en: "I played Guinevere. The caster notices the other side went the same way." } },
-        { at: 1365, label: { id: "Juara 3–0", en: "Champions, 3–0" }, note: { id: "Game terakhir selesai 12 kill lawan 3, dan Spartan merebut lagi gelar yang lepas di 2024.", en: "The last game ends 12 kills to 3, and Spartan takes back the title it lost in 2024." } },
+        { at: 1365, label: { id: "Juara 3–0", en: "Champions, 3–0" }, note: { id: "Game terakhir selesai 12 kill lawan 3. Gelar yang lepas di 2024 balik lagi ke Spartan.", en: "The last game ends 12 kills to 3, and Spartan takes back the title it lost in 2024." } },
       ],
     },
   ]);
 
 export const esports = z
-  .object({ tab: both, title: both, lead: both, play: both, from: both, youtube: both, others: both, brains: both })
+  .object({ tab: both, title: both, lead: both, lost: both, won: both, play: both, from: both, youtube: both, others: both, brains: both })
   .parse({
     tab: { id: "Esports dan lomba, Evans Kano", en: "Esports and competitions, Evans Kano" },
     title: { id: "Kalah dari Spartan, lalu juara bareng mereka", en: "Lost to Spartan, then won with them" },
     lead: { id: "Dua final Mobile Legends di Kosayu Olympic League (KOL), alias POR, Pekan Olahraga SMA Kolese Santo Yusup, sekolah saya di Malang. Jaraknya dua tahun, dan dua-duanya saya main gold lane.", en: "Two Mobile Legends finals, two years apart, in the Kosayu Olympic League (KOL). That’s the sports week of SMA Kolese Santo Yusup, my senior high school in Malang. I played gold lane in both." },
+    lost: { id: "2023. Saya kalah dari tim ini di final.", en: "2023. I lost the final to this team." },
+    won: { id: "2025. Saya masuk timnya. Namanya dibalik, hasilnya juga.", en: "2025. I joined them. The name got reversed, and so did the result." },
     play: { id: "Putar", en: "Play" },
     from: { id: "mulai", en: "from" },
     youtube: { id: "Buka siarannya di YouTube", en: "Open the broadcast on YouTube" },
@@ -149,7 +151,7 @@ export const results = z
       when: same("2025"),
       rank: ranks.firstTeam,
       event: "DBL Dance Competition",
-      what: { id: "Tim dance sekolah, saya ikut bikin propertinya", en: "The school dance team, I helped build the props" },
+      what: { id: "Tim dance sekolah, saya ikut bikin propertinya", en: "The school dance team. I helped build the props" },
       detail: { id: "Seri East Java–South di Malang. Yang juara tim dance SMA Kolese Santo Yusup.", en: "The East Java–South series in Malang, won by the SMA Kolese Santo Yusup dance team." },
       kind: "other",
     },
@@ -178,7 +180,7 @@ export const results = z
       when: { id: "September 2024", en: "September 2024" },
       rank: ranks.third,
       event: "Binusian Gaming Youth Cup",
-      what: { id: "Mobile Legends se-Jawa Timur, BINUS Malang", en: "Mobile Legends, all of East Java, BINUS Malang" },
+      what: { id: "Mobile Legends se-Jawa Timur, BINUS Malang", en: "Mobile Legends, East Java-wide, BINUS Malang" },
       detail: { id: "24 tim. Kami main sebagai Escapers.", en: "24 teams. We played as Escapers." },
       kind: "esports",
       photos: [{ src: "/assets/people/escapers-2024.webp", width: 1350, height: 1800, alt: { id: "Enam pemain Escapers dengan jersey hitam di lobi BINUS Malang", en: "Six Escapers players in black jerseys in the BINUS Malang lobby" }, caption: { id: "Escapers di BINUS Malang, 28 September 2024.", en: "Escapers at BINUS Malang, 28 September 2024." } }],
