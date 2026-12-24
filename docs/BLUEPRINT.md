@@ -27,13 +27,12 @@ Pengunjung utama: orang umum dari Instagram. Dua bahasa, Indonesia dan Inggris.
   - DDP 1 4/5. Kewalahan setelah OOP.
   - Struktur Linear 2/5. Paling seru, intuisi AI-nya terasa.
 - **Artfest:** Evans kameramen dan editor. Sony A7 generasi pertama, After Effects, DaVinci Resolve.
-- **Lomba:** Binusian Gaming Youth Cup, September 2024, juara 3. Kosayu Olympic League: runner-up 2023, juara 3–0 tahun 2025. IRGL 2025 juara 2 bersama teman satu sekolah. Schematics NLC 2024, ITS, finalis. Tulis juga bahwa masih banyak lomba lain yang tidak dicantumkan.
+- **Lomba:** daftar lengkapnya di `results`, `src/content/esports.ts`. Tulis juga bahwa masih banyak lomba lain yang tidak dicantumkan.
 - **Video JJ:** dikeluarkan.
 
 ## Perlu dipastikan Evans
 
-- Juara 3 di foto Instagram (papan “Binusian Gaming Tournament”) menurut Evans terjadi waktu kelas 1 SMA, jadi berbeda dari Youth Cup September 2024. Stivofest di UB waktu kelas 3 SMA. Tahun persisnya belum ditulis di situs.
-- Foto tim dari Instagram itu berasal dari Stivofest. Belum ada foto Kosayu Olympic League.
+Daftar terbarunya di `docs/HANDOFF.md`.
 
 ## Aset
 
@@ -44,17 +43,20 @@ Pengunjung utama: orang umum dari Instagram. Dua bahasa, Indonesia dan Inggris.
 | Cincin kaca, pil liquid glass, kursi bioskop | Three.js dan shader | Layar pertama |
 | Pin piala dan pin Palopo | Kanvas dan peta normal, tanpa model 3D | Layar pertama |
 | Bingkai Artfest | Potongan teaser asli | Layar pertama |
-| Meja kapurung, pacco, dangkot (16:9 dan 9:16) | Google Flow | Cerita, Palopo |
-| Pesisir Palopo miniatur, senja (16:9 dan 9:16) | Google Flow | Cerita, pembuka |
-| Meja belajar UTBK miniatur (16:9 dan 9:16) | Google Flow | Cerita, UTBK |
-| Panggung turnamen miniatur (16:9) | Google Flow | Esports |
-| Gelembung kertas (16:9) | Google Flow | CustomFlow |
 
 ## Tambahan 23 Desember 2026
 
-- Layar pertama disetujui. Delapan klip Flow selesai: 11 kali buat, 231 kredit dari batas 336. Pesisir, makanan, dan gelembung kertas versi 16:9 diulang sekali karena lampu studio ikut terlihat.
-- Foto kapurung di demo PutaranFile diambil dari klip Flow. Latarnya dihapus dengan mesin PutaranFile yang asli.
+- Layar pertama disetujui.
 - Skor kursi di demo titiket.com dihitung dengan `RegularStudio` dan `PovEngine` dari repositori `ddp1-g-kel14`, penonton 170 cm.
 - Rak SnapBar dirender dari `ShelfView.swift` yang asli dengan tiga screenshot contoh. Folder screenshot Evans tidak dibaca.
 - Perbandingan jurusan memakai Buku Panduan Kurikulum Prodiska 2026 dan Buku Panduan Kurikulum 2024 S1 Ilmu Komputer. Angka 43 dan 4 sks dihitung di `src/content/degree.ts` dari mata kuliah wajib yang ditandai `ai`.
 - Schematics NLC 2024: finalis, tetap ditampilkan karena Evans sendiri yang menyebutkannya dan mengirim fotonya.
+
+## Tambahan 25 Desember 2026
+
+- Semua klip Google Flow dicabut atas permintaan Evans. Slotnya diisi foto asli, atau huruf besar kalau fotonya belum ada (tiga makanan Palopo).
+- Gambar di demo PutaranFile sekarang vanvan, digambar Evans sendiri. Latarnya dihapus dengan mesin PutaranFile 0.4.0 yang terpasang di laptop.
+- Final KOL 2023 dan 2025 disiarkan 8 Desember 2023 dan 4 Desember 2025 di kanal YouTube sekolah. Foto IRGL bertanggal 1 November 2025.
+- Jawaban Evans: MEDSPIN 2025 semifinalis bareng Alula dan Carlene. DBL Dance 2025. Binusian Gaming Tournament 2024; poster 23–24 Oktober 2025 di klipnya adalah edisi lain. Canon 60D kamera lamanya.
+- Empat foto panggung MPLS (16 Juli 2025) bukan jepretan Evans, jadi tidak dipakai. Sony A7 III ikut dicabut dari halaman alat, karena satu-satunya dasarnya data kamera foto itu.
+- PutaranFile v0.4.0 hanya berisi file Mac. Halaman rilis Lumi Lite juga berisi zip Windows, jadi tombolnya langsung ke file `.dmg`.

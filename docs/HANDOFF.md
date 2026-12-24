@@ -1,6 +1,6 @@
 # Handoff
 
-Status 23 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa. `main` masih versi lama dan tidak disentuh sampai Evans menyetujui.
+Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, tanpa klip AI, dengan foto asli dan daftar lomba yang sudah dirapikan. `main` masih versi lama dan tidak disentuh sampai Evans menyetujui.
 
 - Preview: https://portoevans-git-redesign-v2-palopos.vercel.app (perlu login Vercel)
 - Keputusan dan fakta: `docs/BLUEPRINT.md`. Aturan desain: `CLAUDE.md`. Cara menukar foto: `docs/MEDIA_SWAP_GUIDE.md`.
@@ -28,11 +28,14 @@ Status 23 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa. `m
 - Dua root layout, satu per bahasa. Karena itu 404 ada di `global-not-found.tsx`.
 - Kelas CSS `ring` milik Tailwind. Demo cincin memakai `donut`.
 - Server pengembangan harus dibuka lewat `localhost`. Lewat `127.0.0.1` skripnya diblokir dan demo tidak merespons.
+- Musiknya dibuat `tools/bed/build.mjs` dan baru diunduh setelah tombol suara ditekan. Musik mengalah kalau film diputar dengan suara.
+- `src/components/arrivals.tsx` menyembunyikan blok di bawah layar sampai digulir. Tangkapan layar satu halaman penuh harus digulir dulu, atau pakai reduced motion.
 - Uji WebKit tidak bisa menilai kelancaran saat Mac terkunci.
 
 ## Yang masih ditunggu dari Evans
 
-1. Foto Kosayu Olympic League 2025 bareng Spartan.
-2. Tahun Binusian Gaming Tournament waktu kelas 1 SMA. Di situs tertulis tanpa tahun.
-3. Persetujuan untuk memindahkan `redesign-v2` ke `main`.
-4. Rekaman layar asli Lumi Lite dan PutaranFile, kalau diinginkan. Mac terkunci saat pengerjaan, jadi Lumi memakai tiruan interaktif dan PutaranFile memakai film promonya.
+1. Nama baru untuk file di `inbox/perlu-info/`. Daftarnya ada di `_DAFTAR.md` di folder itu, hanya di laptop. File `PRIVAT` tidak untuk situs.
+2. Rekaman layar Lumi Lite dan PutaranFile. Slotnya sudah siap, caranya di `docs/MEDIA_SWAP_GUIDE.md`.
+3. Keputusan soal musik setelah didengar di iPhone: pakai yang ini atau lagu sendiri.
+4. Foto kapurung, pacco, dan dangkot, serta foto kota Palopo.
+5. Persetujuan untuk memindahkan `redesign-v2` ke `main`.

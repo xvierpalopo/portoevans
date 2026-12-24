@@ -9,12 +9,23 @@ Buang data lokasi dulu sebelum memasukkan foto: `cwebp -metadata none foto.jpg -
 | `people/evans.jpg` | Foto profil, tampil utuh | `src/content/story.ts` |
 | `people/stivofest-2025.webp` | Juara Stivofest 2025 | `src/content/esports.ts` |
 | `people/escapers-2024.webp` | Escapers, Binusian Gaming Youth Cup | `src/content/esports.ts` |
-| `people/binusian-tournament.webp` | Papan juara 3, kelas 1 SMA | `src/content/esports.ts` |
+| `people/binusian-tournament.webp` | Papan juara 3 Binusian Gaming Tournament | `src/content/esports.ts` |
 | `people/irgl-2025.webp`, `people/nlc-2024.webp` | IRGL dan Schematics NLC | `src/content/esports.ts` |
 | `photos/trophies.webp` | Piala matematika | `src/content/story.ts` |
 | `photos/shanghai-skyline.webp` | Foto di demo peniruwarna | `src/content/demos.ts` |
 | `film/` | Through The Clock dan film PutaranFile | `src/content/work.ts` |
 | `story/` | Tiga video UTBK | `src/content/story.ts` |
-| `flow/` | Klip Google Flow, keterangannya muncul otomatis | `src/content/story.ts`, `work.ts`, `esports.ts` |
+| `people/stack-2026-team.webp`, `people/chemurgy-2025-team.webp`, `photos/chemurgy-2025-poster.webp` | STACK dan Chemurgy | `src/content/esports.ts` |
+| `photos/artfest-2025-stage.webp`, `people/artfest-2025-*.webp` | Artfest 2025 | `src/content/work.ts` |
+| `people/osis-*.webp` | OSIS | `src/content/story.ts` |
+| `people/rektorat-ui-2026.webp`, `people/pmb-ui-2026.webp`, `people/oh-fasilkom-2026-staff.webp` | UI | `src/content/story.ts` |
 
-Berkas asli delapan klip Flow ada di `public/assets/staging/flow-v2/`, hanya di laptop.
+## Rekaman layar Lumi Lite dan PutaranFile
+
+Taruh videonya di `public/assets/film/`, misalnya `lumi-lite-demo.mp4` dan posternya `lumi-lite-demo.webp`. Lalu tambahkan satu baris `recording` di karya itu dalam `src/content/work.ts`:
+
+```ts
+recording: { src: "/assets/film/lumi-lite-demo.mp4", poster: "/assets/film/lumi-lite-demo.webp", width: 1920, height: 1080, alt: { id: "…", en: "…" }, caption: { id: "…", en: "…" } },
+```
+
+Selama baris itu belum ada, halamannya tidak menampilkan apa-apa di sana.

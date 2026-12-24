@@ -15,6 +15,7 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 - Three.js and shaders are for things that are geometric or optical and can look expensive: the PutaranFile glass ring, the Lumi Lite liquid glass pill, the titiket seats.
 - Everything else is a sharp 2.5D artefact: original vectors inside clear acrylic, thin enamel pins, or real footage in a frame.
 - Photos of Evans are shown whole, in a clean frame, at a size their resolution allows. No background removal, no retouching, no AI expressions.
+- Photos taken by someone else never stand next to words about Evans’ own camera work. If he didn’t take it and it isn’t about him, it stays off the site.
 - Photos of friends are published only when Evans supplied them for the site. Strip all metadata first, GPS above all.
 
 ## Colour
@@ -35,6 +36,7 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 - The page scrolls from anywhere on the first screen. Only a finger exactly on an object holds it still.
 - Under the first screen come flat full-width bands, one colour per project, with white bands for reading.
 - Every project opens inside this site first. Links to other sites are the second button.
+- Only PutaranFile and Lumi Lite, both for Mac, have a download button. Everything else that installs says in plain words that it isn’t out yet (`soon` in `work.ts`). The build fails when another project gets a download link. Web apps keep their button.
 - Media keeps its own proportions and is never cropped to fit a box.
 - Targets are 44px or taller. Horizontal drags use `touch-action: pan-y` so the page still scrolls.
 
@@ -56,6 +58,8 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 
 - Plain, confident, short. Say what was built and what it does. Dry is fine, forced jokes are not.
 - Every number has a source in a repository, a syllabus or a broadcast. No source, no number.
+- Results live in one list, `results` in `src/content/esports.ts`, newest first, dated by month and year or by year. Ranks come from `ranks`: Juara 1, Juara 2, Juara 3, Top 10, Finalis, Semifinalis. Never “Runner-up” in Indonesian.
+- Kosayu Olympic League (KOL) is POR, the sports week of SMA Kolese Santo Yusup.
 - Credit teammates by name for work they did.
 - Evans is from Palopo, South Sulawesi. Malang is where the senior high was.
 - Instagram is `@evanskano` only. Never mention another account.
@@ -64,8 +68,10 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 
 ## Media
 
-- Screenshots, recordings and photos by Evans are evidence. Generated clips are atmosphere and say so in a caption. Never present one as the other.
-- Raw material stays out of git: `referensimotionsites/`, `references/`, `public/assets/inbox/`, `public/assets/staging/`.
+- No AI-generated video or photos anywhere on the site. Evans removed the Google Flow clips on 25 December 2026. An empty slot gets a real photo or type, never a generated stand-in.
+- Screen recordings of Lumi Lite and PutaranFile are Evans’ own. The slot is `recording` in `src/content/work.ts`; it stays invisible until it is filled.
+- Raw material stays out of git: `referensimotionsites/`, `references/`, `inbox/`, `public/assets/inbox/`, `public/assets/staging/`.
+- Files in `inbox/perlu-info/` named `PRIVAT` never go on the site.
 - Demo recordings use dummy folders and sample data only. A replica or a simulation says so in the note under it.
 - Every `<video>` has `muted`, `playsInline`, a poster and `preload="metadata"`.
 - YouTube goes through `src/lib/youtube.ts`: one fresh no-cookie iframe per tap.
