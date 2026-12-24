@@ -53,6 +53,7 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 
 - Indonesian at `/`, English at `/en`. Addresses live in `src/lib/routes.ts`. Switching never reloads the page. Every visible string exists in both, written for each language rather than translated word by word.
 - Run the `manusiakan` pass on anything visible.
+- Indonesian is relaxed but spelled properly. On the front page, Cerita, Esports and Alat, “nggak”, “buat”, “pakai”, “aja” and “bareng” are fine. Project pages keep “tidak”. No chat abbreviations, no swearing, no emoji, no comment-section voice. `warganetizer` in filtered mode helps find stiff lines; its rules about dropping capitals and full stops don’t apply here.
 
 ## Copy and privacy
 

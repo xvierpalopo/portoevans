@@ -29,3 +29,13 @@ recording: { src: "/assets/film/lumi-lite-demo.mp4", poster: "/assets/film/lumi-
 ```
 
 Selama baris itu belum ada, halamannya tidak menampilkan apa-apa di sana.
+
+### Yang perlu direkam
+
+Taruh rekaman mentahnya di `inbox/rekaman/`. Folder itu tidak ikut ke git.
+
+- Rekam layar penuh dengan `Cmd+Shift+5`. Zoom dan pemotongan dikerjakan belakangan, jadi satu kali rekam panjang tidak masalah.
+- Nyalakan mode Fokus supaya notifikasi tidak masuk. Pakai folder dan file contoh, jangan jadwal atau nama asli.
+- Lumi Lite: sepasang mata saat diam, kursor datang dan panel terbuka, jadwal hari ini, peringatan hujan, kursor pergi dan panel melipat, lalu ditarik ke sisi layar lain.
+- PutaranFile: tahan Option sambil menyeret foto, cincin muncul, lepas di hapus latar, hasilnya muncul di sebelah file asli. Ulangi dengan mengecilkan video.
+- Beri jeda dua detik di awal dan akhir tiap aksi.

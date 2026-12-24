@@ -34,14 +34,14 @@ export const home = z
     wins: {
       title: { id: "Menang, kalah, ikut lagi", en: "Won some, lost some, signed up again" },
       text: { id: "Dari yang terbaru. Kosayu Olympic League (KOL) itu POR, Pekan Olahraga SMA Kolese Santo Yusup.", en: "Newest first. Kosayu Olympic League (KOL) is the sports week at SMA Kolese Santo Yusup, my senior high school." },
-      more: { id: "Masih banyak lomba lain yang saya ikuti dan tidak saya tulis di sini.", en: "There are plenty more competitions I entered and didn’t list here." },
+      more: { id: "Masih banyak lomba lain yang saya ikuti tapi nggak ditulis di sini.", en: "There are plenty more competitions I entered and didn’t list here." },
       link: { id: "Cerita esports lengkapnya", en: "The full esports story" },
     },
     story: {
       title: { id: "Dipanggil Palopo", en: "They call me Palopo" },
       text: [
-        { id: "Saya dari Palopo, Sulawesi Selatan. Waktu pindah ke Malang untuk SMA, hampir tidak ada yang tahu kota itu, jadi teman-teman memanggil saya Palopo saja.", en: "I come from Palopo, a city in South Sulawesi. When I moved to Malang for senior high, hardly anyone had heard of it, so my friends just called me Palopo." },
-        { id: "Di SMA saya ambil Biologi, Kimia, Ekonomi, dan Informatika. Setelah itu banting arah ke AI, tanpa bekal Matematika Lanjut atau Fisika.", en: "In high school I took Biology, Chemistry, Economics and Informatics. Then I changed course to AI, without Advanced Maths or Physics to lean on." },
+        { id: "Saya dari Palopo, Sulawesi Selatan. Waktu pindah ke Malang buat SMA, hampir nggak ada yang tahu kota itu, jadi sama teman-teman saya dipanggil Palopo aja.", en: "I come from Palopo, a city in South Sulawesi. When I moved to Malang for senior high, hardly anyone had heard of it, so my friends just called me Palopo." },
+        { id: "Di SMA saya ambil Biologi, Kimia, Ekonomi, dan Informatika. Habis itu banting arah ke AI, tanpa bekal Matematika Lanjut atau Fisika.", en: "In high school I took Biology, Chemistry, Economics and Informatics. Then I changed course to AI, without Advanced Maths or Physics to lean on." },
       ],
       link: { id: "Baca cerita lengkapnya", en: "Read the whole story" },
     },

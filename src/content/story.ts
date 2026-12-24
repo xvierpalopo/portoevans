@@ -24,31 +24,31 @@ export const story = z
     palopo: {
       color: "#FFC2CC",
       text: [
-        { id: "Saya dari Palopo, kota di Sulawesi Selatan. Tahun 2023 saya pindah ke Malang untuk SMA di Kolese Santo Yusup.", en: "I’m from Palopo, a city in South Sulawesi. In 2023 I moved to Malang for senior high at Kolese Santo Yusup." },
-        { id: "Hampir tidak ada yang tahu Palopo itu di mana. Daripada menjelaskan terus, saya terima saja dipanggil Palopo. Sampai sekarang nama itu ada di akun GitHub saya, xvierpalopo.", en: "Hardly anyone knew where Palopo was. Instead of explaining it every time, I let people call me Palopo. It’s still in my GitHub name, xvierpalopo." },
+        { id: "Saya dari Palopo, kota di Sulawesi Selatan. Tahun 2023 saya pindah ke Malang buat SMA di Kolese Santo Yusup.", en: "I’m from Palopo, a city in South Sulawesi. In 2023 I moved to Malang for senior high at Kolese Santo Yusup." },
+        { id: "Hampir nggak ada yang tahu Palopo itu di mana. Daripada jelasin terus, saya terima aja dipanggil Palopo. Sampai sekarang namanya masih kepakai di GitHub saya, xvierpalopo.", en: "Hardly anyone knew where Palopo was. Instead of explaining it every time, I let people call me Palopo. It’s still in my GitHub name, xvierpalopo." },
       ],
       foodTitle: { id: "Kalau ke Palopo, makan ini", en: "If you ever go, eat this" },
       dishes: [
-        { name: "Kapurung", text: { id: "Bola sagu dalam kuah berisi sayur dan ikan atau udang.", en: "Sago dumplings in a broth with vegetables and fish or prawns." } },
-        { name: "Pacco", text: { id: "Ikan mentah yang dimatangkan dengan asam jeruk.", en: "Raw fish cured in citrus." } },
-        { name: "Dangkot", text: { id: "Daging bebek atau ayam yang dimasak pedas sampai kering.", en: "Duck or chicken cooked down until dry and very spicy." } },
+        { name: "Kapurung", text: { id: "Bola sagu di kuah sayur, pakai ikan atau udang.", en: "Sago dumplings in a broth with vegetables and fish or prawns." } },
+        { name: "Pacco", text: { id: "Ikan mentah, matangnya pakai asam jeruk.", en: "Raw fish cured in citrus." } },
+        { name: "Dangkot", text: { id: "Bebek atau ayam, dimasak pedas sampai kering.", en: "Duck or chicken cooked down until dry and very spicy." } },
       ],
     },
     turn: {
       title: { id: "Banting arah", en: "Changing course" },
       hadLabel: { id: "Yang saya ambil di SMA", en: "What I took in high school" },
       had: [{ id: "Biologi", en: "Biology" }, { id: "Kimia", en: "Chemistry" }, { id: "Ekonomi", en: "Economics" }, { id: "Informatika", en: "Informatics" }],
-      missingLabel: { id: "Yang tidak pernah saya ambil", en: "What I never took" },
+      missingLabel: { id: "Yang nggak pernah saya ambil", en: "What I never took" },
       missing: [{ id: "Matematika Lanjut", en: "Advanced Maths" }, { id: "Fisika", en: "Physics" }],
       text: [
-        { id: "Lalu saya memutuskan masuk Informatika dan AI. Dua pelajaran yang paling dibutuhkan justru yang tidak pernah saya ambil.", en: "Then I decided on Informatics and AI. The two subjects it leans on most were the two I’d never taken." },
-        { id: "Jalur rapor jadi tidak realistis. Tinggal satu pintu: UTBK-SNBT.", en: "Getting in on school records stopped being realistic. One door was left: UTBK-SNBT, the national entrance exam." },
+        { id: "Terus saya pilih Informatika dan AI. Dua pelajaran yang paling dibutuhkan malah yang nggak pernah saya ambil.", en: "Then I decided on Informatics and AI. The two subjects it leans on most were the two I’d never taken." },
+        { id: "Jalur rapor jadi nggak realistis. Tinggal satu pintu: UTBK-SNBT.", en: "Getting in on school records stopped being realistic. One door was left: UTBK-SNBT, the national entrance exam." },
       ],
     },
     exam: {
       color: "#FFD873",
       title: { id: "Satu ujian buat masuk", en: "One exam to get in" },
-      text: { id: "Kelas 12 saya les di PROSUS INTEN dan mengejar semuanya dari awal: matematika, bahasa, sampai biologi dari jurnal. Try out demi try out, posisinya naik. Tahun 2026 saya masuk Universitas Indonesia.", en: "In 12th grade I studied at PROSUS INTEN and caught up from scratch: maths, languages, even biology out of a journal. Mock exam after mock exam, the ranking climbed. In 2026 I got into Universitas Indonesia." },
+      text: { id: "Kelas 12 saya les di PROSUS INTEN dan ngejar semuanya dari awal: matematika, bahasa, sampai biologi dari jurnal. Try out demi try out, posisinya naik. Tahun 2026 saya masuk Universitas Indonesia.", en: "In 12th grade I studied at PROSUS INTEN and caught up from scratch: maths, languages, even biology out of a journal. Mock exam after mock exam, the ranking climbed. In 2026 I got into Universitas Indonesia." },
       marks: [
         { value: { id: "Top 5", en: "Top 5" }, label: { id: "di try out ke-6", en: "in mock exam 6" } },
         { value: { id: "Peringkat 1", en: "1st" }, label: { id: "di try out ke-9", en: "in mock exam 9" } },
@@ -62,14 +62,14 @@ export const story = z
     },
     before: {
       title: { id: "Awalnya matematika", en: "It started with maths" },
-      text: { id: "Sebelum aplikasi dan video, saya ikut lomba matematika, termasuk Math Action 2021 dan 2022. Ini tumpukan pialanya di Juni 2023, tepat sebelum SMA.", en: "Before the apps and the videos there were maths competitions, including Math Action in 2021 and 2022. This is the pile in June 2023, just before high school." },
+      text: { id: "Sebelum bikin aplikasi dan video, saya ikut lomba matematika, termasuk Math Action 2021 dan 2022. Ini tumpukan pialanya di Juni 2023, pas sebelum masuk SMA.", en: "Before the apps and the videos there were maths competitions, including Math Action in 2021 and 2022. This is the pile in June 2023, just before high school." },
       photo: { poster: "/assets/photos/trophies.webp", width: 1092, height: 1092, alt: { id: "Tumpukan piala, medali, dan kartu peserta lomba matematika", en: "A pile of trophies, medals and badges from maths competitions" }, title: { id: "Juni 2023", en: "June 2023" }, text: { id: "Foto sendiri.", en: "My own photo." } },
     },
     school: {
       color: "#A9D98B",
       title: { id: "Pegang kamera di OSIS", en: "Behind the camera at school" },
       text: [
-        { id: "Di SMA saya ada di Sekbid 3 OSIS dan memimpin multimedia dan dokumentasi untuk Artfest dan MPLS. Teaser Through The Clock datang dari situ.", en: "In high school I was in section 3 of the student council and led multimedia and documentation for Artfest and the new students’ orientation. That’s where the Through The Clock teaser came from." },
+        { id: "Di SMA saya anak Sekbid 3 OSIS, jadi ketua multimedia dan dokumentasi buat Artfest dan MPLS. Teaser Through The Clock datangnya dari situ.", en: "In high school I was in section 3 of the student council and led multimedia and documentation for Artfest and the new students’ orientation. That’s where the Through The Clock teaser came from." },
       ],
       photos: [
         { src: "/assets/people/osis-sekbid-3.webp", width: 960, height: 1280, alt: { id: "Delapan anggota Sekbid 3 berseragam PDH hitam, berpose dengan tangan mencakar", en: "Eight section 3 members in black uniform shirts making claw hands" }, caption: { id: "Sekbid 3, seragam PDH.", en: "Section 3 in uniform." } },
@@ -80,8 +80,8 @@ export const story = z
     now: {
       title: { id: "Sekarang", en: "Now" },
       text: [
-        { id: "Saya angkatan pertama S1 Kecerdasan Artifisial di Fasilkom UI. Sambil kuliah saya mengerjakan ToolMate versi kedua, yang harus jalan dengan teknisi dan pembayaran sungguhan.", en: "I’m in the first cohort of the Artificial Intelligence degree at Universitas Indonesia. Alongside it I’m working on the second version of ToolMate, which has to run with real technicians and real payments." },
-        { id: "Target sepuluh tahun: menulis novel berbahasa Inggris.", en: "The ten-year goal: write a novel in English." },
+        { id: "Saya angkatan pertama S1 Kecerdasan Artifisial di Fasilkom UI. Sambil kuliah saya garap ToolMate versi kedua, yang harus jalan dengan teknisi dan pembayaran beneran.", en: "I’m in the first cohort of the Artificial Intelligence degree at Universitas Indonesia. Alongside it I’m working on the second version of ToolMate, which has to run with real technicians and real payments." },
+        { id: "Target sepuluh tahun: nulis novel bahasa Inggris.", en: "The ten-year goal: write a novel in English." },
       ],
       photos: [
         { src: "/assets/people/rektorat-ui-2026.webp", width: 720, height: 1280, alt: { id: "Berjaket kuning UI di depan gedung Rektorat", en: "In the yellow UI jacket in front of the Rektorat building" }, caption: { id: "Rektorat UI, Depok.", en: "The Rektorat, UI Depok." } },

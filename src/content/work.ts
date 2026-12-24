@@ -59,7 +59,7 @@ export const works = z.array(downloadable).length(9).parse([
     soon: { id: "Versi Windows segera hadir", en: "Windows version coming soon" },
     cover: { src: "/assets/work/putaranfile-donut.webp", width: 1520, height: 1000, alt: { id: "Cincin kaca PutaranFile terbuka di atas beberapa file di desktop", en: "The PutaranFile glass ring open over a few files on the desktop" } },
     why: [
-      { id: "Situs hapus latar yang benar-benar gratis sudah hampir habis, dan yang tersisa mengembalikan gambar yang diperkecil. Fitur bawaan macOS hasilnya kasar dan tidak bisa untuk video.", en: "Truly free background removers have almost disappeared, and the ones left hand back a shrunken image. The one built into macOS is rough and can’t do video." },
+      { id: "Situs hapus latar yang benar-benar gratis sudah hampir habis, dan yang tersisa mengembalikan gambar yang sudah dikecilkan. Bawaan macOS hasilnya kasar dan tidak bisa buat video.", en: "Truly free background removers have almost disappeared, and the ones left hand back a shrunken image. The one built into macOS is rough and can’t do video." },
       { id: "PutaranFile mengerjakan semuanya tanpa internet. Tahan Option, seret file, cincin kaca muncul di kursor. Lepas di salah satu irisannya untuk menghapus latar, mengecilkan ukuran, atau mengubah format.", en: "PutaranFile does all of it offline. Hold Option, drag a file, and a glass ring opens at the cursor. Drop it on a slice to remove the background, shrink it or convert it." },
     ],
     steps: [
@@ -76,7 +76,7 @@ export const works = z.array(downloadable).length(9).parse([
     figures: [
       { src: "/assets/work/putaranfile-control.webp", width: 1600, height: 1098, alt: { id: "Jendela Control Center dengan pengaturan cincin dan pratinjau", en: "Control Center window with ring settings and a preview" }, caption: { id: "Control Center, tempat memilih dan mengurutkan irisan.", en: "Control Center, where you choose and order the slices." } },
     ],
-    lesson: { id: "Python, FFmpeg, dan model fotonya ikut di dalam aplikasi. Orang tidak akan memasang Homebrew cuma untuk mengecilkan foto.", en: "Python, FFmpeg and the photo model ship inside the app. Nobody installs Homebrew just to shrink a photo." },
+    lesson: { id: "Python, FFmpeg, dan model fotonya ikut di dalam aplikasi. Orang tidak akan pasang Homebrew cuma buat mengecilkan foto.", en: "Python, FFmpeg and the photo model ship inside the app. Nobody installs Homebrew just to shrink a photo." },
     limits: { id: "Aplikasinya belum punya tanda tangan berbayar, jadi macOS dan Windows memberi peringatan saat pertama dibuka. Versi Windows tertinggal satu rilis dan belum diuji dengan GPU sungguhan.", en: "The builds aren’t signed with a paid certificate, so macOS and Windows warn you on first launch. Windows is one release behind and hasn’t been tested on a real GPU." },
   },
   {
@@ -120,7 +120,7 @@ export const works = z.array(downloadable).length(9).parse([
     name: same("ToolMate"),
     kind: { id: "AI untuk perbaikan rumah", en: "AI for home repairs" },
     color: "#FF8B78",
-    line: { id: "Foto AC bocornya, tahu dulu bahaya atau tidak.", en: "Photograph the leak, find out if it’s dangerous." },
+    line: { id: "Foto AC bocornya, cek dulu bahaya atau tidak.", en: "Photograph the leak, find out if it’s dangerous." },
     role: { id: "Full-stack dan antarmuka", en: "Full-stack and interface" },
     status: { id: "Top 10 STACK 2026, GDGoC ITB", en: "Top 10 at STACK 2026, GDGoC ITB" },
     team: { id: "Tim Bibit Sawit: Jessica Mayta (ketua proyek, data), Grivinie Gwynneth (produk dan visual), Farabi Azzam (AI dan uji bahaya), dan saya.", en: "Team Bibit Sawit: Jessica Mayta (project lead, data), Grivinie Gwynneth (product and visuals), Farabi Azzam (AI and hazard testing), and me." },
@@ -131,7 +131,7 @@ export const works = z.array(downloadable).length(9).parse([
     ],
     cover: { src: "/assets/media/toolmate.jpg", video: "/assets/media/toolmate.mp4", width: 1280, height: 804, alt: { id: "Tiga layar ToolMate: memotret AC bocor, laporan keamanan, dan teknisi terdekat", en: "Three ToolMate screens: photographing a leaking AC, the safety report, and nearby technicians" } },
     why: [
-      { id: "Biasanya kita mencari tukang lewat tetangga dan baru tahu harganya di depan pintu. ToolMate mempertemukan pemilik rumah dengan teknisi AC, pipa, dan listrik, tetapi memeriksa bahayanya dulu.", en: "In Indonesia you usually find a repair person through a neighbour and learn the price at the door. ToolMate connects homeowners with AC, plumbing and electrical technicians, and checks for danger first." },
+      { id: "Biasanya kita cari tukang lewat tetangga dan baru tahu harganya di depan pintu. ToolMate mempertemukan pemilik rumah dengan teknisi AC, pipa, dan listrik, tapi bahayanya dicek dulu.", en: "In Indonesia you usually find a repair person through a neighbour and learn the price at the door. ToolMate connects homeowners with AC, plumbing and electrical technicians, and checks for danger first." },
       { id: "Bagian saya: aplikasi Next.js, API, basis data Supabase, dan pengujian aturan keamanannya.", en: "My part: the Next.js app, the API, the Supabase database and the tests for the safety rules." },
     ],
     steps: [
@@ -148,7 +148,7 @@ export const works = z.array(downloadable).length(9).parse([
     figures: [],
     photos: [stack],
     lesson: { id: "Biarkan AI memberi pendapat, lalu kode biasa yang mengambil keputusan. Aturan selalu berperilaku sama, jadi bisa diuji.", en: "Let the AI give an opinion and let plain code make the decision. Rules behave the same way every time, so they can be tested." },
-    limits: { id: "Uji bahayanya baru 29 foto, cukup untuk memilih ambang tetapi belum untuk menjanjikan apa-apa. Pembayarannya masih simulasi.", en: "The hazard test has 29 photos, enough to pick a threshold and too few to promise anything. Payments are still simulated." },
+    limits: { id: "Uji bahayanya baru 29 foto, cukup buat memilih ambang, tapi belum buat menjanjikan apa-apa. Pembayarannya masih simulasi.", en: "The hazard test has 29 photos, enough to pick a threshold and too few to promise anything. Payments are still simulated." },
   },
   {
     slug: "lumi-lite",
@@ -183,7 +183,7 @@ export const works = z.array(downloadable).length(9).parse([
     ],
     figures: [],
     lesson: { id: "Aplikasi yang terbuka seharian harus tahu diri. Matanya melirik sekali, lalu diam, dan itu sudah cukup lucu.", en: "An app that stays open all day has to stay quiet. The eyes glance once, then sit still, and that’s enough personality." },
-    limits: { id: "Versi Windows lolos uji otomatis tetapi belum pernah dijalankan di laptop Windows sungguhan. Sinkronisasi UGM dan ITB masih beta.", en: "The Windows version passes its automated tests but hasn’t run on a real Windows laptop yet. UGM and ITB sync is still in beta." },
+    limits: { id: "Versi Windows lolos uji otomatis, tapi belum pernah dijalankan di laptop Windows sungguhan. Sinkronisasi UGM dan ITB masih beta.", en: "The Windows version passes its automated tests but hasn’t run on a real Windows laptop yet. UGM and ITB sync is still in beta." },
   },
   {
     slug: "titiket",
@@ -201,7 +201,7 @@ export const works = z.array(downloadable).length(9).parse([
     ],
     cover: { src: "/assets/media/titiket.jpg", video: "/assets/media/titiket.mp4", width: 1280, height: 804, alt: { id: "Denah kursi stadion GBK di sebelah pemandangan 3D dari kursi yang dipilih", en: "Seat map of the GBK stadium beside a 3D view from the selected seat" } },
     why: [
-      { id: "Tugasnya cuma membuat proyek Python. Denah kursi selalu datar, jadi orang membeli tiket tanpa tahu apa yang akan terlihat dari sana.", en: "The brief was simply a Python project. Seat maps are flat, so people buy a ticket without knowing what they’ll see from it." },
+      { id: "Tugasnya cuma bikin proyek Python. Denah kursi selalu datar, jadi orang beli tiket tanpa tahu bakal lihat apa dari sana.", en: "The brief was simply a Python project. Seat maps are flat, so people buy a ticket without knowing what they’ll see from it." },
       { id: "titiket.com menaruh kamera di kursimu, di bioskop atau stadion GBK, lalu menilai pemandangannya: seberapa banyak panggung yang terlihat, seberapa mendongak lehermu, dan apa yang menghalangi.", en: "titiket.com places a camera at your seat, in a cinema or the GBK stadium, then scores the view: how much stage you see, how far your neck tilts, and what’s in the way." },
     ],
     steps: [
@@ -235,11 +235,11 @@ export const works = z.array(downloadable).length(9).parse([
     links: [{ label: { id: "Buka di YouTube", en: "Open on YouTube" }, href: "https://www.youtube.com/watch?v=bYup-YE8e2g" }],
     cover: { src: "/assets/film/artfest.webp", video: "/assets/film/artfest.mp4", width: 1280, height: 720, alt: { id: "Seorang pria berjas hitam panjang berjalan di hutan berkabut", en: "A man in a long black coat walking through a misty forest" } },
     why: [
-      { id: "Artfest adalah acara seni tahunan di SMA saya. Tema 2025 bernama Through The Clock, dan teaser ini yang mengumumkannya.", en: "Artfest is the yearly arts festival at my senior high school. The 2025 theme was Through The Clock, and this teaser announced it." },
+      { id: "Artfest itu acara seni tahunan di SMA saya. Tema 2025 namanya Through The Clock, dan teaser ini yang mengumumkannya.", en: "Artfest is the yearly arts festival at my senior high school. The 2025 theme was Through The Clock, and this teaser announced it." },
       { id: "Ceritanya sederhana: seseorang menemukan jam saku di hutan, membukanya, lalu terlempar ke acaranya.", en: "The story is simple: someone finds a pocket watch in a forest, opens it, and is thrown into the festival." },
     ],
     steps: [
-      { name: { id: "Rekam", en: "Film" }, text: { id: "Direkam dengan Sony A7 generasi pertama. Sekarang saya memakai Sony A7C II.", en: "Shot on a first-generation Sony A7. I use a Sony A7C II now." } },
+      { name: { id: "Rekam", en: "Film" }, text: { id: "Direkam dengan Sony A7 generasi pertama. Sekarang saya pakai Sony A7C II.", en: "Shot on a first-generation Sony A7. I use a Sony A7C II now." } },
       { name: { id: "Efek", en: "Effects" }, text: { id: "Cahaya jam dan gambar yang pecah dikerjakan di After Effects.", en: "The glowing watch and the glitches were done in After Effects." } },
       { name: { id: "Warna", en: "Colour" }, text: { id: "Hijau hutannya disetel di DaVinci Resolve.", en: "The forest greens were graded in DaVinci Resolve." } },
     ],
@@ -320,7 +320,7 @@ export const works = z.array(downloadable).length(9).parse([
     stack: ["Claude Code", "Antigravity", "Markdown", "MCP", "XERJ"],
     links: [{ label: { id: "Lihat di GitHub", en: "See them on GitHub" }, href: GH }],
     why: [
-      { id: "Saya menjalankan beberapa AI sekaligus, dan semuanya butuh aturan kerja yang sama. Skill adalah folder berisi petunjuk yang hanya dibaca saat tugasnya cocok.", en: "I run several coding agents at once, and each one needs the same working rules. A skill is a folder of instructions an agent reads only when the task calls for it." },
+      { id: "Saya pakai beberapa AI sekaligus, dan semuanya butuh aturan kerja yang sama. Skill adalah folder berisi petunjuk yang hanya dibaca saat tugasnya cocok.", en: "I run several coding agents at once, and each one needs the same working rules. A skill is a folder of instructions an agent reads only when the task calls for it." },
       { id: "Namanya sengaja Indonesia semua. Situs ini juga dikerjakan dengan keenamnya.", en: "The names are Indonesian on purpose. This site was made with all six." },
     ],
     steps: [
