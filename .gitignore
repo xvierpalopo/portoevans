@@ -1,6 +1,12 @@
-# local-only material
+# local-only material. The second line covers foto foto/, Porto Web/ and Porto Web.zip
 /references/
 /referensimotionsites/
+/inbox/
+*.zip
+*.dng
+*.DNG
+*.heic
+*.HEIC
 /public/assets/staging/
 /public/assets/inbox/
 
