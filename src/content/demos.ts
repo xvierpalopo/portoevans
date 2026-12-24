@@ -7,8 +7,8 @@ const pic = z.object({ src: asset, alt: both });
 export const ring = z
   .object({ note: both, start: both, pick: both, drop: both, failed: both, sizes: both, save: both, again: both, close: both, open: both, cut: both, small: both })
   .parse({
-    note: { id: "Fotonya buatan Google Flow. Latarnya dihapus lebih dulu dengan PutaranFile yang asli; irisan lainnya dikerjakan browser kamu sekarang.", en: "The photo was made in Google Flow. Its background was removed beforehand with the real PutaranFile; the other slices run in your browser right now." },
-    start: { id: "Seret fotonya", en: "Drag the photo" },
+    note: { id: "Vanvan saya gambar sendiri. Latarnya dihapus lebih dulu dengan PutaranFile yang asli; irisan lainnya dikerjakan browser kamu sekarang.", en: "I drew Vanvan myself. The background was removed beforehand with the real PutaranFile; the other slices run in your browser right now." },
+    start: { id: "Seret gambarnya", en: "Drag the picture" },
     pick: { id: "Pilih satu irisan", en: "Pick a slice" },
     drop: { id: "Lepas untuk {n}", en: "Let go for {n}" },
     failed: { id: "Gagal. Coba irisan lain.", en: "That didn’t work. Try another slice." },
@@ -16,7 +16,7 @@ export const ring = z
     save: { id: "Simpan", en: "Save" },
     again: { id: "Ulangi", en: "Again" },
     close: { id: "Tutup cincin", en: "Close the ring" },
-    open: { id: "kapurung.jpg, buka cincin", en: "kapurung.jpg, open the ring" },
+    open: { id: "vanvan.jpg, buka cincin", en: "vanvan.jpg, open the ring" },
     cut: { id: "Hapus latar", en: "Remove BG" },
     small: { id: "Kecilkan", en: "Shrink" },
   });

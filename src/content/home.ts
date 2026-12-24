@@ -19,7 +19,7 @@ export const home = z
       all: { id: "Lihat semua karya", en: "See all the work" },
     },
     picks: [
-      { slug: "putaranfile", hint: { id: "Seret fotonya, lepas di salah satu irisan.", en: "Drag the photo and drop it on a slice." } },
+      { slug: "putaranfile", hint: { id: "Seret gambarnya, lepas di salah satu irisan.", en: "Drag the picture and drop it on a slice." } },
       { slug: "bahasa-dugong", hint: { id: "Geser jarimu di sepanjang liriknya.", en: "Slide your finger along the lyric." } },
       { slug: "toolmate", hint: { id: "Ketuk layarnya untuk lanjut.", en: "Tap the screen to move on." } },
       { slug: "lumi-lite", hint: { id: "Ketuk sepasang mata di atas layar.", en: "Tap the pair of eyes at the top of the screen." } },
@@ -33,7 +33,7 @@ export const home = z
     },
     wins: {
       title: { id: "Menang, kalah, ikut lagi", en: "Won some, lost some, signed up again" },
-      text: { id: "Dari reli informatika sampai final Mobile Legends.", en: "From informatics rallies to Mobile Legends finals." },
+      text: { id: "Dari yang terbaru. Kosayu Olympic League (KOL) itu POR, Pekan Olahraga SMA Kolese Santo Yusup.", en: "Newest first. Kosayu Olympic League (KOL) is the sports week at SMA Kolese Santo Yusup, my senior high school." },
       more: { id: "Masih banyak lomba lain yang saya ikuti dan tidak saya tulis di sini.", en: "There are plenty more competitions I entered and didn’t list here." },
       link: { id: "Cerita esports lengkapnya", en: "The full esports story" },
     },

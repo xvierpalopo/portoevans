@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { asset, both, hex, https, same, text } from "./both";
+import { asset, both, hex, https, photo, same, text } from "./both";
+import { stack } from "./esports";
 
 const GH = "https://github.com/xvierpalopo";
 
@@ -13,13 +14,19 @@ const workSchema = z.object({
   status: both,
   team: both.optional(),
   stack: z.array(text).min(2),
-  links: z.array(z.object({ label: both, href: https })),
-  /** Real screens first. "made" is atmosphere from Google Flow and gets a caption that says so. */
-  cover: z.object({ src: asset, video: asset.optional(), width: z.number(), height: z.number(), alt: both, made: z.boolean().optional() }).optional(),
+  links: z.array(z.object({ label: both, href: https, download: z.boolean().optional() })),
+  /** Plain words where a download button would be, for anything that isn’t out yet. */
+  soon: both.optional(),
+  /** Real screens only. */
+  cover: z.object({ src: asset, video: asset.optional(), width: z.number(), height: z.number(), alt: both }).optional(),
+  /** Evans’ own screen recording of the app. The page shows it above the cover as soon as this is filled in. */
+  recording: z.object({ src: asset, poster: asset, width: z.number(), height: z.number(), alt: both, caption: both }).optional(),
   why: z.array(both).min(1),
   steps: z.array(z.object({ name: both, text: both })).min(3).max(6),
   proof: z.array(z.object({ value: both, label: both, source: both })),
-  figures: z.array(z.object({ src: asset, width: z.number(), height: z.number(), alt: both, caption: both })),
+  figures: z.array(photo),
+  /** From the day itself. */
+  photos: z.array(photo).default([]),
   lesson: both.optional(),
   limits: both.optional(),
 });
@@ -27,7 +34,15 @@ export type Work = z.infer<typeof workSchema>;
 
 const REPO = { id: "Repositori", en: "Repository" };
 
-export const works = z.array(workSchema).length(9).parse([
+/** Only these two have a build Evans calls stable, both for the Mac. */
+const DOWNLOADS = ["putaranfile", "lumi-lite"];
+/** A release page, or a file a computer would install. */
+const offersFile = (href: string) => /\/releases\b|\.(dmg|zip|exe|msi|pkg)$/i.test(href);
+const downloadable = workSchema.refine((w) => w.links.every((l) => (l.download || offersFile(l.href) ? l.download === true && DOWNLOADS.includes(w.slug) : true)), {
+  message: "Only PutaranFile and Lumi Lite for Mac may have a download button",
+});
+
+export const works = z.array(downloadable).length(9).parse([
   {
     slug: "putaranfile",
     name: same("PutaranFile"),
@@ -35,12 +50,13 @@ export const works = z.array(workSchema).length(9).parse([
     color: "#B9A2FF",
     line: { id: "Seret file ke cincinnya, beres.", en: "Drop a file on the ring and it’s done." },
     role: { id: "Desain, kode, film promo", en: "Design, code, promo film" },
-    status: { id: "v0.4.0 di macOS, beta di Windows", en: "v0.4.0 on macOS, beta on Windows" },
+    status: { id: "v0.4.0 untuk Mac", en: "v0.4.0 for Mac" },
     stack: ["Swift", "SwiftUI", "WPF", "BiRefNet", "MatAnyone", "FFmpeg", "Remotion"],
     links: [
-      { label: { id: "Unduh gratis", en: "Download it free" }, href: `${GH}/putaranfile/releases/latest` },
+      { label: { id: "Unduh untuk Mac", en: "Download for Mac" }, href: `${GH}/putaranfile/releases/latest`, download: true },
       { label: { id: "Lihat kodenya", en: "See the code" }, href: `${GH}/putaranfile` },
     ],
+    soon: { id: "Versi Windows segera hadir", en: "Windows version coming soon" },
     cover: { src: "/assets/work/putaranfile-donut.webp", width: 1520, height: 1000, alt: { id: "Cincin kaca PutaranFile terbuka di atas beberapa file di desktop", en: "The PutaranFile glass ring open over a few files on the desktop" } },
     why: [
       { id: "Situs hapus latar yang benar-benar gratis sudah hampir habis, dan yang tersisa mengembalikan gambar yang diperkecil. Fitur bawaan macOS hasilnya kasar dan tidak bisa untuk video.", en: "Truly free background removers have almost disappeared, and the ones left hand back a shrunken image. The one built into macOS is rough and can’t do video." },
@@ -106,7 +122,7 @@ export const works = z.array(workSchema).length(9).parse([
     color: "#FF8B78",
     line: { id: "Foto AC bocornya, tahu dulu bahaya atau tidak.", en: "Photograph the leak, find out if it’s dangerous." },
     role: { id: "Full-stack dan antarmuka", en: "Full-stack and interface" },
-    status: { id: "10 besar STACK 2026, GDGoC ITB", en: "Top 10 at STACK 2026, GDGoC ITB" },
+    status: { id: "Top 10 STACK 2026, GDGoC ITB", en: "Top 10 at STACK 2026, GDGoC ITB" },
     team: { id: "Tim Bibit Sawit: Jessica Mayta (ketua proyek, data), Grivinie Gwynneth (produk dan visual), Farabi Azzam (AI dan uji bahaya), dan saya.", en: "Team Bibit Sawit: Jessica Mayta (project lead, data), Grivinie Gwynneth (product and visuals), Farabi Azzam (AI and hazard testing), and me." },
     stack: ["Next.js", "TypeScript", "Supabase", "PostGIS", "Gemini API", "Midtrans", "Leaflet"],
     links: [
@@ -130,6 +146,7 @@ export const works = z.array(workSchema).length(9).parse([
       { value: { id: "3 jadi 1", en: "3 to 1" }, label: { id: "alarm palsu setelah ambangnya disetel", en: "drop in false alarms after tuning" }, source: { id: "Uji yang sama", en: "Same test" } },
     ],
     figures: [],
+    photos: [stack],
     lesson: { id: "Biarkan AI memberi pendapat, lalu kode biasa yang mengambil keputusan. Aturan selalu berperilaku sama, jadi bisa diuji.", en: "Let the AI give an opinion and let plain code make the decision. Rules behave the same way every time, so they can be tested." },
     limits: { id: "Uji bahayanya baru 29 foto, cukup untuk memilih ambang tetapi belum untuk menjanjikan apa-apa. Pembayarannya masih simulasi.", en: "The hazard test has 29 photos, enough to pick a threshold and too few to promise anything. Payments are still simulated." },
   },
@@ -140,12 +157,14 @@ export const works = z.array(workSchema).length(9).parse([
     color: "#6FE39A",
     line: { id: "Jadwal kuliah yang ngumpet di atas layar laptop.", en: "Your class schedule, hiding at the top of your laptop." },
     role: { id: "Desain dan kode", en: "Design and code" },
-    status: { id: "Beta v0.1.0", en: "v0.1.0 beta" },
+    status: { id: "Beta v0.1.0 untuk Mac", en: "v0.1.0 beta for Mac" },
     stack: ["Swift", "SwiftUI", "AppKit", "C#", ".NET 9", "WinUI 3"],
     links: [
-      { label: { id: "Unduh beta", en: "Get the beta" }, href: `${GH}/LumiLite/releases/tag/v0.1.0-beta` },
+      // Straight to the Mac file: the release page lists the Windows builds too.
+      { label: { id: "Unduh untuk Mac", en: "Download for Mac" }, href: `${GH}/LumiLite/releases/download/v0.1.0-beta/LumiLite-macOS-arm64.dmg`, download: true },
       { label: { id: "Lihat kodenya", en: "See the code" }, href: `${GH}/LumiLite` },
     ],
+    soon: { id: "Versi Windows segera hadir", en: "Windows version coming soon" },
     cover: { src: "/assets/work/lumi-lite-panel.webp", width: 1600, height: 900, alt: { id: "Panel Lumi Lite terbuka dari notch MacBook dengan jadwal kelas dan peringatan hujan", en: "Lumi Lite open from the MacBook notch with today’s classes and a rain alert" } },
     why: [
       { id: "Jadwal saya ada di satu situs kampus, tugas di situs lain, dan hujan Depok tidak peduli dua-duanya. Lumi Lite menaruh ketiganya di balik notch.", en: "My schedule lives on one campus site, my assignments on another, and the rain in Depok ignores both. Lumi Lite puts all three behind the notch." },
@@ -226,6 +245,11 @@ export const works = z.array(workSchema).length(9).parse([
     ],
     proof: [{ value: same("1:38"), label: { id: "durasi filmnya", en: "length of the film" }, source: same("YouTube") }],
     figures: [],
+    photos: [
+      { src: "/assets/photos/artfest-2025-stage.webp", width: 1179, height: 2096, alt: { id: "Panggung Artfest 2025 dengan lampu sorot menyala, sebelum penonton masuk", en: "The Artfest 2025 stage with its lights on, before the audience came in" }, caption: { id: "Panggungnya, 25 April 2025.", en: "The stage, 25 April 2025." } },
+      { src: "/assets/people/artfest-2025-stage-selfie.webp", width: 1350, height: 1800, alt: { id: "Swafoto tim Artfest di depan layar Through The Clock", en: "Artfest crew selfie in front of the Through The Clock screen" }, caption: { id: "Judul yang sama di layar panggung, 26 April 2025.", en: "The same title on the stage screen, 26 April 2025." } },
+      { src: "/assets/people/artfest-2025-crew.webp", width: 1350, height: 1800, alt: { id: "Lima orang berkaus Artfest 2025 bersandar di pagar panggung", en: "Five people in Artfest 2025 shirts leaning on a stage barrier" }, caption: { id: "Di balik pagar, malam yang sama.", en: "Behind the barrier, the same night." } },
+    ],
   },
   {
     slug: "peniruwarna",
@@ -237,6 +261,7 @@ export const works = z.array(workSchema).length(9).parse([
     status: { id: "Jalan di After Effects 2025, Mac Apple Silicon", en: "Works in After Effects 2025 on Apple Silicon" },
     stack: ["Python", "ExtendScript", "After Effects CEP", "3D LUT", "Node.js"],
     links: [{ label: { id: "Lihat kodenya", en: "See the code" }, href: `${GH}/peniruwarna` }],
+    soon: { id: "Panelnya belum dirilis publik", en: "The panel isn’t publicly released yet" },
     why: [
       { id: "Meniru warna film secara manual di After Effects isinya kebanyakan menebak kurva.", en: "Matching a film’s colours by hand in After Effects is mostly guessing at curves." },
       { id: "Panel ini mengerjakan tebakan pertamanya. Pilih gambar acuan, taruh penanda waktu di adegan yang mewakili, lalu lima layer penyesuaian muncul di atas klip.", en: "This panel makes the first guess. Choose a reference, park the playhead on a frame that represents the scene, and five adjustment layers appear above your clip." },
@@ -265,7 +290,7 @@ export const works = z.array(workSchema).length(9).parse([
     status: { id: "Prototipe dan alat pribadi", en: "Prototype and personal tool" },
     stack: ["Next.js", "Supabase", "Gemini API", "WhatsApp Cloud API", "Swift", "SwiftUI"],
     links: [],
-    cover: { src: "/assets/flow/bubbles.webp", video: "/assets/flow/bubbles.mp4", width: 1280, height: 720, alt: { id: "Gelembung chat dari kertas lipat masuk ke tiga baki", en: "Folded paper speech bubbles sorting themselves into three trays" }, made: true },
+    soon: { id: "Dua-duanya belum dirilis publik", en: "Neither is publicly released yet" },
     why: [
       { id: "CustomFlow adalah agen WhatsApp untuk penjual barang custom. Dia menjawab pertanyaan, menawar dalam batas tertentu, mengirim tagihan, lalu menunggu manusia menyetujui uang mukanya.", en: "CustomFlow is a WhatsApp agent for people who sell custom goods. It answers questions, negotiates within limits, sends the invoice, then waits for a human to approve the deposit." },
       { id: "SnapBar tinggal di menu bar Mac. Screenshot baru langsung tersalin dan muncul di rak kecil. Yang umurnya lebih dari lima hari pindah ke Sampah.", en: "SnapBar lives in the Mac menu bar. A new screenshot is copied straight away and shows up on a small shelf. Anything older than five days moves to the Trash." },

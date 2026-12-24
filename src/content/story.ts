@@ -1,7 +1,6 @@
 import { z } from "zod";
-import { asset, both, hex, text } from "./both";
+import { asset, both, hex, photo, text } from "./both";
 
-const clip = z.object({ poster: asset, video: asset, tall: asset, tallVideo: asset, alt: both });
 const moment = z.object({ poster: asset, video: asset.optional(), width: z.number(), height: z.number(), alt: both, title: both, text: both });
 
 export const story = z
@@ -9,12 +8,13 @@ export const story = z
     tab: both,
     title: both,
     lead: both,
-    photo: z.object({ src: asset, width: z.number(), height: z.number(), alt: both }),
-    palopo: z.object({ color: hex, clip, text: z.array(both), foodTitle: both, food: clip, dishes: z.array(z.object({ name: text, text: both })).length(3) }),
+    photo: photo.omit({ caption: true }),
+    palopo: z.object({ color: hex, text: z.array(both), foodTitle: both, dishes: z.array(z.object({ name: text, text: both })).length(3) }),
     turn: z.object({ title: both, had: z.array(both).length(4), hadLabel: both, missing: z.array(both).length(2), missingLabel: both, text: z.array(both) }),
-    exam: z.object({ color: hex, title: both, clip, text: both, marks: z.array(z.object({ value: both, label: both })).length(2), source: both, moments: z.array(moment).length(3) }),
+    exam: z.object({ color: hex, title: both, text: both, marks: z.array(z.object({ value: both, label: both })).length(2), source: both, moments: z.array(moment).length(3) }),
     before: z.object({ title: both, text: both, photo: moment }),
-    now: z.object({ title: both, text: z.array(both) }),
+    school: z.object({ color: hex, title: both, text: z.array(both), photos: z.array(photo) }),
+    now: z.object({ title: both, text: z.array(both), photos: z.array(photo).min(1) }),
   })
   .parse({
     tab: { id: "Cerita Evans Kano", en: "The story of Evans Kano" },
@@ -23,13 +23,11 @@ export const story = z
     photo: { src: "/assets/people/evans.jpg", width: 800, height: 1000, alt: { id: "Evans berkacamata, memakai kaus biru muda dan ransel", en: "Evans in glasses, a pale blue T-shirt and a backpack" } },
     palopo: {
       color: "#FFC2CC",
-      clip: { poster: "/assets/flow/harbour.webp", video: "/assets/flow/harbour.mp4", tall: "/assets/flow/harbour-tall.webp", tallVideo: "/assets/flow/harbour-tall.mp4", alt: { id: "Miniatur kota pelabuhan kecil dengan dermaga kayu, lampu rumahnya menyala satu per satu", en: "A miniature harbour town with a wooden jetty, its house lights coming on one by one" } },
       text: [
         { id: "Saya dari Palopo, kota di Sulawesi Selatan. Tahun 2023 saya pindah ke Malang untuk SMA di Kolese Santo Yusup.", en: "I’m from Palopo, a city in South Sulawesi. In 2023 I moved to Malang for senior high at Kolese Santo Yusup." },
         { id: "Hampir tidak ada yang tahu Palopo itu di mana. Daripada menjelaskan terus, saya terima saja dipanggil Palopo. Sampai sekarang nama itu ada di akun GitHub saya, xvierpalopo.", en: "Hardly anyone knew where Palopo was. Instead of explaining it every time, I let people call me Palopo. It’s still in my GitHub name, xvierpalopo." },
       ],
       foodTitle: { id: "Kalau ke Palopo, makan ini", en: "If you ever go, eat this" },
-      food: { poster: "/assets/flow/food.webp", video: "/assets/flow/food.mp4", tall: "/assets/flow/food-tall.webp", tallVideo: "/assets/flow/food-tall.mp4", alt: { id: "Miniatur meja kayu dengan semangkuk kapurung, sepiring pacco, dan dangkot", en: "A miniature wooden table with a bowl of kapurung, a plate of pacco, and dangkot" } },
       dishes: [
         { name: "Kapurung", text: { id: "Bola sagu dalam kuah berisi sayur dan ikan atau udang.", en: "Sago dumplings in a broth with vegetables and fish or prawns." } },
         { name: "Pacco", text: { id: "Ikan mentah yang dimatangkan dengan asam jeruk.", en: "Raw fish cured in citrus." } },
@@ -50,7 +48,6 @@ export const story = z
     exam: {
       color: "#FFD873",
       title: { id: "Satu ujian buat masuk", en: "One exam to get in" },
-      clip: { poster: "/assets/flow/desk.webp", video: "/assets/flow/desk.mp4", tall: "/assets/flow/desk-tall.webp", tallVideo: "/assets/flow/desk-tall.mp4", alt: { id: "Miniatur meja belajar malam hari, lampunya menyala dan lembar kalender beterbangan", en: "A miniature study desk at night; the lamp clicks on and calendar pages fly off" } },
       text: { id: "Kelas 12 saya les di PROSUS INTEN dan mengejar semuanya dari awal: matematika, bahasa, sampai biologi dari jurnal. Try out demi try out, posisinya naik. Tahun 2026 saya masuk Universitas Indonesia.", en: "In 12th grade I studied at PROSUS INTEN and caught up from scratch: maths, languages, even biology out of a journal. Mock exam after mock exam, the ranking climbed. In 2026 I got into Universitas Indonesia." },
       marks: [
         { value: { id: "Top 5", en: "Top 5" }, label: { id: "di try out ke-6", en: "in mock exam 6" } },
@@ -68,11 +65,28 @@ export const story = z
       text: { id: "Sebelum aplikasi dan video, saya ikut lomba matematika, termasuk Math Action 2021 dan 2022. Ini tumpukan pialanya di Juni 2023, tepat sebelum SMA.", en: "Before the apps and the videos there were maths competitions, including Math Action in 2021 and 2022. This is the pile in June 2023, just before high school." },
       photo: { poster: "/assets/photos/trophies.webp", width: 1092, height: 1092, alt: { id: "Tumpukan piala, medali, dan kartu peserta lomba matematika", en: "A pile of trophies, medals and badges from maths competitions" }, title: { id: "Juni 2023", en: "June 2023" }, text: { id: "Foto sendiri.", en: "My own photo." } },
     },
+    school: {
+      color: "#A9D98B",
+      title: { id: "Pegang kamera di OSIS", en: "Behind the camera at school" },
+      text: [
+        { id: "Di SMA saya ada di Sekbid 3 OSIS dan memimpin multimedia dan dokumentasi untuk Artfest dan MPLS. Teaser Through The Clock datang dari situ.", en: "In high school I was in section 3 of the student council and led multimedia and documentation for Artfest and the new students’ orientation. That’s where the Through The Clock teaser came from." },
+      ],
+      photos: [
+        { src: "/assets/people/osis-sekbid-3.webp", width: 960, height: 1280, alt: { id: "Delapan anggota Sekbid 3 berseragam PDH hitam, berpose dengan tangan mencakar", en: "Eight section 3 members in black uniform shirts making claw hands" }, caption: { id: "Sekbid 3, seragam PDH.", en: "Section 3 in uniform." } },
+        { src: "/assets/people/osis-penyegaran-2025.webp", width: 1800, height: 1350, alt: { id: "Sekbid 3 OSIS duduk bersama di depan spanduk Penyegaran 2025", en: "Student council section 3 sitting together in front of the Penyegaran 2025 banner" }, caption: { id: "Penyegaran OSIS, 23 Maret 2025.", en: "The student council retreat, 23 March 2025." } },
+        { src: "/assets/people/osis-sekbid-3-gala.webp", width: 1280, height: 720, alt: { id: "Delapan anggota Sekbid 3 berpakaian formal di malam gala", en: "Eight section 3 members in formal wear at the gala" }, caption: { id: "Sekbid 3 di malam gala.", en: "Section 3 at the gala." } },
+      ],
+    },
     now: {
       title: { id: "Sekarang", en: "Now" },
       text: [
         { id: "Saya angkatan pertama S1 Kecerdasan Artifisial di Fasilkom UI. Sambil kuliah saya mengerjakan ToolMate versi kedua, yang harus jalan dengan teknisi dan pembayaran sungguhan.", en: "I’m in the first cohort of the Artificial Intelligence degree at Universitas Indonesia. Alongside it I’m working on the second version of ToolMate, which has to run with real technicians and real payments." },
         { id: "Target sepuluh tahun: menulis novel berbahasa Inggris.", en: "The ten-year goal: write a novel in English." },
+      ],
+      photos: [
+        { src: "/assets/people/rektorat-ui-2026.webp", width: 720, height: 1280, alt: { id: "Berjaket kuning UI di depan gedung Rektorat", en: "In the yellow UI jacket in front of the Rektorat building" }, caption: { id: "Rektorat UI, Depok.", en: "The Rektorat, UI Depok." } },
+        { src: "/assets/people/pmb-ui-2026.webp", width: 1800, height: 1350, alt: { id: "Mahasiswa baru berkemeja putih memegang buku Mantappu Jiwa yang sudah ditandatangani", en: "New students in white shirts holding a signed copy of Mantappu Jiwa" }, caption: { id: "PMB UI. Bukunya ditandatangani Jerome Polin.", en: "New student days at UI. Jerome Polin signed the book." } },
+        { src: "/assets/people/oh-fasilkom-2026-staff.webp", width: 1350, height: 1800, alt: { id: "Empat belas staf OH Fasilkom UI 2026 di depan layar Welcoming Staff", en: "Fourteen OH Fasilkom UI 2026 staff in front of the Welcoming Staff screen" }, caption: { id: "Welcoming Staff, OH Fasilkom UI 2026.", en: "Welcoming Staff, OH Fasilkom UI 2026." } },
       ],
     },
   });

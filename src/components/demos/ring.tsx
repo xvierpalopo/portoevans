@@ -7,7 +7,7 @@ import type { ring } from "@/content/demos";
 import { jpegToPdf } from "@/lib/pdf";
 import { tick, useMedia } from "@/lib/use-media";
 
-const SOURCE = { jpg: "/assets/demo/kapurung.jpg", cut: "/assets/demo/kapurung-cut.webp", webp: "/assets/demo/kapurung.webp", width: 1280, height: 720 };
+const SOURCE = { jpg: "/assets/demo/vanvan.jpg", cut: "/assets/demo/vanvan-cut.webp", webp: "/assets/demo/vanvan.webp", width: 1280, height: 720 };
 const jobs = ["cut", "small", "png", "webp", "pdf"] as const;
 type Job = (typeof jobs)[number];
 type Result = { job: Job; name: string; before: number; after: number; url: string };
@@ -34,8 +34,8 @@ async function convert(job: Job): Promise<Result> {
     });
   const source = await load(SOURCE.jpg);
   const done = (blob: Blob, name: string) => ({ job, name, before: source.size, after: blob.size, url: URL.createObjectURL(blob) });
-  if (job === "cut") return done(await load(SOURCE.cut), "kapurung-cut.webp");
-  if (job === "pdf") return done(jpegToPdf(await source.arrayBuffer(), SOURCE.width, SOURCE.height), "kapurung.pdf");
+  if (job === "cut") return done(await load(SOURCE.cut), "vanvan-cut.webp");
+  if (job === "pdf") return done(jpegToPdf(await source.arrayBuffer(), SOURCE.width, SOURCE.height), "vanvan.pdf");
 
   const canvas = document.createElement("canvas");
   canvas.width = SOURCE.width;
@@ -43,11 +43,11 @@ async function convert(job: Job): Promise<Result> {
   canvas.getContext("2d")!.drawImage(await createImageBitmap(source), 0, 0);
   const encode = (type: string, quality?: number) =>
     new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Could not encode"))), type, quality));
-  if (job === "small") return done(await encode("image/jpeg", 0.5), "kapurung-small.jpg");
-  if (job === "png") return done(await encode("image/png"), "kapurung.png");
+  if (job === "small") return done(await encode("image/jpeg", 0.5), "vanvan-small.jpg");
+  if (job === "png") return done(await encode("image/png"), "vanvan.png");
   const webp = await encode("image/webp", 0.8);
   // Safari can’t write WebP, so it gets a copy that was encoded beforehand.
-  return done(webp.type === "image/webp" ? webp : await load(SOURCE.webp), "kapurung.webp");
+  return done(webp.type === "image/webp" ? webp : await load(SOURCE.webp), "vanvan.webp");
 }
 
 /** PutaranFile in miniature. Drag the photo and a ring opens under it, or tap it and pick a slice. */
@@ -182,7 +182,7 @@ export function Ring({ words }: { words: typeof ring }) {
               }}
             >
               <Image src={SOURCE.jpg} alt="" width={SOURCE.width} height={SOURCE.height} sizes="260px" draggable={false} />
-              <span>kapurung.jpg</span>
+              <span>vanvan.jpg</span>
             </button>
             <p className="ring-hint" aria-live="polite">
               {hint}

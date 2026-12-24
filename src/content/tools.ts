@@ -22,13 +22,16 @@ export const tools = z
       {
         name: { id: "Kamera, video, gambar", en: "Camera, video, images" },
         items: [
-          { name: "Sony A7C II", use: { id: "Kamera sekarang. Through The Clock masih direkam dengan Sony A7 generasi pertama.", en: "The current camera. Through The Clock was still shot on a first-generation Sony A7." } },
+          { name: "Sony A7C II", use: { id: "Kamera sekarang.", en: "The current camera." } },
+          { name: "Sony A7 Classic", use: { id: "Generasi pertama. Through The Clock direkam dengan ini.", en: "The first generation. Through The Clock was shot on it." } },
+          { name: "Canon 60D", use: { id: "Kamera lama saya.", en: "My old camera." } },
           { icon: "resolve", name: "DaVinci Resolve", use: { id: "Mewarnai dan menyelesaikan video.", en: "Colour and finishing." } },
           { icon: "aftereffects", name: "After Effects", use: { id: "Judul, efek, dan tempat panel peniruwarna berjalan.", en: "Titles, effects, and the home of the peniruwarna panel." } },
           { icon: "premiere", name: "Premiere Pro", use: { id: "Untuk proyek bersama yang sudah telanjur di Premiere.", en: "For shared projects that already live in Premiere." } },
           { icon: "lightroom", name: "Lightroom", use: { id: "Memilih dan mewarnai foto.", en: "Choosing and colouring photos." } },
           { icon: "capcut", name: "CapCut", use: { id: "Video tegak yang harus cepat jadi.", en: "Vertical videos that have to be done quickly." } },
           { icon: "remotion", name: "Remotion", use: { id: "Film promo PutaranFile, 42 detik yang ditulis dengan React.", en: "The PutaranFile film: 42 seconds written in React." } },
+          { icon: "blender", name: "Blender", use: { id: "Eksplorasi dan editing 3D.", en: "Exploring and editing in 3D." } },
           { icon: "figcraft", name: "FigCraft", use: { id: "Menggambar antarmuka dan karakter Bahasa Dugong.", en: "Drawing interfaces and the Bahasa Dugong characters." } },
         ],
       },

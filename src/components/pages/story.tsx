@@ -2,10 +2,9 @@ import { Clip, Photo } from "@/components/media";
 import { T } from "@/components/site";
 import { story } from "@/content/story";
 import { Page } from "./page";
+import { Wall } from "./wall";
 
-const { palopo, turn, exam, before, now, photo } = story;
-type Clips = typeof palopo.clip;
-const Scene = ({ c }: { c: Clips }) => <Clip video={c.video} poster={c.poster} tall={{ video: c.tallVideo, poster: c.tall }} width={1280} height={720} alt={c.alt} made />;
+const { palopo, turn, school, exam, before, now, photo } = story;
 
 export const StoryPage = () => (
   <Page color={palopo.color} tab={story.tab} title={story.title} lead={story.lead}>
@@ -21,15 +20,13 @@ export const StoryPage = () => (
             ))}
           </div>
         </div>
-        <Scene c={palopo.clip} />
         <h2 className="h2">
           <T v={palopo.foodTitle} />
         </h2>
-        <Scene c={palopo.food} />
-        <dl className="how">
+        <dl className="dishes">
           {palopo.dishes.map((dish) => (
             <div key={dish.name}>
-              <dt className="h3">{dish.name}</dt>
+              <dt className="h1">{dish.name}</dt>
               <dd>
                 <T v={dish.text} />
               </dd>
@@ -91,6 +88,22 @@ export const StoryPage = () => (
       </div>
     </section>
 
+    <section className="band" style={{ background: school.color }}>
+      <div className="wrap">
+        <div className="intro-row">
+          <h2 className="h1">
+            <T v={school.title} />
+          </h2>
+          {school.text.map((p) => (
+            <p key={p.en} className="lead">
+              <T v={p} />
+            </p>
+          ))}
+        </div>
+        <Wall photos={school.photos} />
+      </div>
+    </section>
+
     <section className="band" style={{ background: exam.color }}>
       <div className="wrap">
         <div className="intro-row">
@@ -101,7 +114,6 @@ export const StoryPage = () => (
             <T v={exam.text} />
           </p>
         </div>
-        <Scene c={exam.clip} />
         <dl className="proof">
           {exam.marks.map((m) => (
             <div key={m.label.en}>
@@ -134,15 +146,18 @@ export const StoryPage = () => (
     </section>
 
     <section className="white">
-      <div className="wrap prose prose-big">
-        <h2 className="h1">
-          <T v={now.title} />
-        </h2>
-        {now.text.map((p) => (
-          <p key={p.en}>
-            <T v={p} />
-          </p>
-        ))}
+      <div className="wrap">
+        <div className="prose prose-big">
+          <h2 className="h1">
+            <T v={now.title} />
+          </h2>
+          {now.text.map((p) => (
+            <p key={p.en}>
+              <T v={p} />
+            </p>
+          ))}
+        </div>
+        <Wall photos={now.photos} />
       </div>
     </section>
   </Page>

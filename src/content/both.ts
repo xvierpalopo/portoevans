@@ -6,6 +6,10 @@ export const asset = z.string().regex(/^\/assets\/[\w./-]+$/, "must live in publ
 export const https = z.url({ protocol: /^https$/ });
 export const hex = z.string().regex(/^#[0-9A-F]{6}$/);
 
+/** A photo or screenshot at its own size, so the page never has to crop it. */
+export const photo = z.object({ src: asset, width: z.number(), height: z.number(), alt: both, caption: both });
+
+export type Photograph = z.infer<typeof photo>;
 export type Both = z.infer<typeof both>;
 export type Lang = keyof Both;
 

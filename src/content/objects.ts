@@ -27,7 +27,7 @@ export const objects = z.array(objectSchema).length(8).parse([
     },
     color: "#B9A2FF",
     page: { to: "work", slug: "putaranfile", label: { id: "Lihat karyanya", en: "See the work" } },
-    link: { href: "https://github.com/xvierpalopo/putaranfile/releases/latest", label: { id: "Unduh", en: "Download" } },
+    link: { href: "https://github.com/xvierpalopo/putaranfile/releases/latest", label: { id: "Unduh untuk Mac", en: "Download for Mac" } },
   },
   {
     id: "bahasa-dugong",
@@ -46,7 +46,7 @@ export const objects = z.array(objectSchema).length(8).parse([
     name: { id: "ToolMate", en: "ToolMate" },
     line: { id: "Foto AC bocornya, tahu dulu bahaya atau tidak.", en: "Photograph the leak, find out if it’s dangerous." },
     detail: {
-      id: "Setelah itu baru dicarikan teknisi terdekat. Dibuat berempat dan masuk 10 besar STACK 2026 di ITB.",
+      id: "Setelah itu baru dicarikan teknisi terdekat. Dibuat berempat dan masuk Top 10 STACK 2026 di ITB.",
       en: "Then it finds a technician nearby. Four of us built it, and it reached the top 10 at STACK 2026, ITB.",
     },
     color: "#FF8B78",
@@ -63,7 +63,7 @@ export const objects = z.array(objectSchema).length(8).parse([
     },
     color: "#6FE39A",
     page: { to: "work", slug: "lumi-lite", label: { id: "Lihat karyanya", en: "See the work" } },
-    link: { href: "https://github.com/xvierpalopo/LumiLite/releases/tag/v0.1.0-beta", label: { id: "Unduh beta", en: "Get the beta" } },
+    link: { href: "https://github.com/xvierpalopo/LumiLite/releases/download/v0.1.0-beta/LumiLite-macOS-arm64.dmg", label: { id: "Unduh untuk Mac", en: "Download for Mac" } },
   },
   {
     id: "titiket",
@@ -94,8 +94,8 @@ export const objects = z.array(objectSchema).length(8).parse([
     name: { id: "Lomba", en: "Competitions" },
     line: { id: "Kalah dari Spartan di final, dua tahun kemudian juara bareng mereka.", en: "Lost a final to Spartan, then won one with them two years later." },
     detail: {
-      id: "Itu Mobile Legends, Kosayu Olympic League 2023 dan 2025. Ada juga juara 2 IRGL 2025, finalis Schematics NLC 2024, dan banyak lagi yang tidak saya tulis.",
-      en: "That was Mobile Legends, Kosayu Olympic League 2023 and 2025. Also 2nd at IRGL 2025, a finalist at Schematics NLC 2024, and plenty I left out.",
+      id: "Itu Mobile Legends di Kosayu Olympic League, POR SMA saya, 2023 dan 2025. Ada juga juara 2 IRGL 2025, finalis Schematics NLC 2024, dan banyak lagi yang tidak saya tulis.",
+      en: "That was Mobile Legends at the Kosayu Olympic League, my school’s sports week, in 2023 and 2025. Also 2nd at IRGL 2025, a finalist at Schematics NLC 2024, and plenty I left out.",
     },
     color: "#FFB067",
     page: { to: "esports", label: { id: "Lihat ceritanya", en: "See the story" } },

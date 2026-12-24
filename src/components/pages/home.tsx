@@ -1,20 +1,20 @@
 import { demos } from "@/components/demos";
 import { Footer } from "@/components/footer";
 import { Stage } from "@/components/head/stage";
-import { Arrow, Clip, Film, Photo } from "@/components/media";
+import { Arrow, Film, Photo } from "@/components/media";
 import { Go, Out, T, Title } from "@/components/site";
-import { esports, honors } from "@/content/esports";
+import { results } from "@/content/esports";
 import { home } from "@/content/home";
 import { YELLOW, copy, objects } from "@/content/objects";
 import { story } from "@/content/story";
 import { workBySlug } from "@/content/work";
 import { Results } from "./results";
+import { Wall } from "./wall";
 
 export function Home() {
   const film = workBySlug.get("through-the-clock")!;
-  const irgl = honors[0]!.photo!;
-  const cup = esports.cups[0]!.photo;
-  const { clip } = story.palopo;
+  const shown = ["STACK 2026", "IRGL 2025", "Stivofest 2025"].map((event) => results.find((r) => r.event === event)!.photos[0]!);
+  const campus = story.now.photos[0]!;
   return (
     <>
       <Title v={copy.title} />
@@ -58,6 +58,11 @@ export function Home() {
                         <T v={work.links[0].label} />
                       </Out>
                     ) : null}
+                    {work.soon ? (
+                      <span className="soon">
+                        <T v={work.soon} />
+                      </span>
+                    ) : null}
                   </div>
                 </div>
                 {demos[slug]}
@@ -100,10 +105,7 @@ export function Home() {
               </p>
             </div>
             <Results />
-            <div className="pair">
-              <Photo {...irgl} sizes="(max-width: 760px) 100vw, 45vw" />
-              <Photo {...cup} sizes="(max-width: 760px) 100vw, 45vw" />
-            </div>
+            <Wall photos={shown} />
             <p className="after">
               <T v={home.wins.more} />
             </p>
@@ -114,7 +116,7 @@ export function Home() {
         </section>
 
         <section className="band" style={{ background: story.palopo.color }}>
-          <div className="wrap split">
+          <div className="wrap split split-photo split-flip">
             <div className="prose">
               <h2 className="h1">
                 <T v={home.story.title} />
@@ -128,18 +130,21 @@ export function Home() {
                 <T v={home.story.link} />
               </Go>
             </div>
-            <Clip video={clip.video} poster={clip.poster} tall={{ video: clip.tallVideo, poster: clip.tall }} width={1280} height={720} alt={clip.alt} made />
+            <Photo {...story.photo} sizes="(max-width: 760px) 100vw, 400px" />
           </div>
         </section>
 
         <section className="white">
-          <div className="wrap statement">
-            <p className="h2">
-              <T v={home.degree.text} />
-            </p>
-            <Go to="degree" className="btn">
-              <T v={home.degree.link} />
-            </Go>
+          <div className="wrap split split-photo split-flip">
+            <div className="statement">
+              <p className="h2">
+                <T v={home.degree.text} />
+              </p>
+              <Go to="degree" className="btn">
+                <T v={home.degree.link} />
+              </Go>
+            </div>
+            <Photo {...campus} sizes="(max-width: 760px) 100vw, 400px" />
           </div>
         </section>
       </main>

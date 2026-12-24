@@ -6,6 +6,7 @@ import { home } from "@/content/home";
 import { YELLOW } from "@/content/objects";
 import { catalogue, works, type Work } from "@/content/work";
 import { Page } from "./page";
+import { Wall } from "./wall";
 
 export const Catalogue = () => (
   <Page color={YELLOW} tab={catalogue.tab} title={catalogue.title} lead={catalogue.lead}>
@@ -41,7 +42,7 @@ const Fact = ({ name, value }: { name: Both; value: Both | string }) => (
 
 export function WorkPage({ work }: { work: Work }) {
   const next = works[(works.indexOf(work) + 1) % works.length]!;
-  const { cover } = work;
+  const { cover, recording } = work;
   const film = work.slug === "through-the-clock";
   const words = catalogue;
   return (
@@ -51,15 +52,18 @@ export function WorkPage({ work }: { work: Work }) {
       title={work.name}
       lead={work.line}
       extra={
-        work.links.length ? (
-          <div className="row">
-            {work.links.map((link, i) => (
-              <Out key={link.href} className={i ? "btn btn-line" : "btn"} href={link.href}>
-                <T v={link.label} />
-              </Out>
-            ))}
-          </div>
-        ) : null
+        <div className="row">
+          {work.links.map((link, i) => (
+            <Out key={link.href} className={i ? "btn btn-line" : "btn"} href={link.href}>
+              <T v={link.label} />
+            </Out>
+          ))}
+          {work.soon ? (
+            <span className="soon">
+              <T v={work.soon} />
+            </span>
+          ) : null}
+        </div>
       }
     >
       <section className="band band-top" style={{ background: work.color }}>
@@ -84,6 +88,7 @@ export function WorkPage({ work }: { work: Work }) {
             </dl>
           </div>
 
+          {recording ? <Clip video={recording.src} poster={recording.poster} width={recording.width} height={recording.height} alt={recording.alt} caption={recording.caption} /> : null}
           {work.slug === "putaranfile" ? (
             <figure className="media">
               <video src="/assets/film/putaranfile.mp4" poster="/assets/film/putaranfile.webp" width={1280} height={720} controls muted playsInline preload="metadata" />
@@ -94,7 +99,7 @@ export function WorkPage({ work }: { work: Work }) {
           ) : null}
           {cover && !film ? (
             cover.video ? (
-              <Clip video={cover.video} poster={cover.src} width={cover.width} height={cover.height} alt={cover.alt} made={cover.made} />
+              <Clip video={cover.video} poster={cover.src} width={cover.width} height={cover.height} alt={cover.alt} />
             ) : (
               <Photo src={cover.src} width={cover.width} height={cover.height} alt={cover.alt} sizes="(max-width: 760px) 100vw, 90vw" />
             )
@@ -123,6 +128,8 @@ export function WorkPage({ work }: { work: Work }) {
               ))}
             </div>
           ) : null}
+
+          {work.photos.length ? <Wall photos={work.photos} /> : null}
 
           {work.proof.length ? (
             <dl className="proof">
