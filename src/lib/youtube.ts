@@ -1,3 +1,5 @@
+import { setFilm } from "./sound";
+
 /** Plain links and embeds. The privacy-enhanced host sets no cookies until someone presses play. */
 export const watchUrl = (id: string, at = 0) => `https://www.youtube.com/watch?v=${id}${at ? `&t=${at}s` : ""}`;
 
@@ -22,22 +24,28 @@ const BUFFERING = 3;
 /**
  * Calls back once the video is moving. An embed is black while it buffers, so the page keeps its own
  * still on top until then. If the player never starts, it is shown anyway, with YouTube’s play button.
+ * It keeps listening after that, so the music under the site can wait while the film has its sound on.
  */
 export function whenPlaying(frame: HTMLIFrameElement, show: () => void) {
   let state: number | undefined;
+  let muted: boolean | undefined;
+  let shown = false;
   const finish = () => {
-    window.removeEventListener("message", listen);
-    window.clearInterval(timer);
+    if (shown) return;
+    shown = true;
     show();
   };
   const listen = ({ source, origin, data }: MessageEvent) => {
     if (source !== frame.contentWindow || origin !== HOST || typeof data !== "string") return;
     try {
-      state = JSON.parse(data).info?.playerState ?? state;
+      const { info } = JSON.parse(data);
+      state = info?.playerState ?? state;
+      muted = info?.muted ?? muted;
     } catch {
       return;
     }
     if (state === PLAYING) finish();
+    setFilm(frame, muted === false && (state === PLAYING || state === BUFFERING));
   };
   let waited = 0;
   const timer = window.setInterval(() => {
@@ -46,6 +54,7 @@ export function whenPlaying(frame: HTMLIFrameElement, show: () => void) {
       window.removeEventListener("message", listen);
       return window.clearInterval(timer);
     }
+    if (shown) return;
     frame.contentWindow?.postMessage('{"event":"listening","id":1,"channel":"widget"}', HOST);
     waited += 500;
     if (waited > 6000 && state !== BUFFERING) finish();

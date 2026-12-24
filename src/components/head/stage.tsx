@@ -1,12 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Bar } from "@/components/bar";
 import { Arrow } from "@/components/media";
 import { Go, Out, useSite } from "@/components/site";
 import type { HeroCopy, HeroObject } from "@/content/objects";
+import { REDUCED } from "@/lib/use-media";
+import { usePager } from "./pager";
 import type { Mode, Scene } from "./scene";
-import { createSfx, type Sfx } from "./sfx";
+import { sfx } from "./sfx";
 import "./stage.css";
 
 type Props = { objects: HeroObject[]; copy: HeroCopy; ground: string; next: string };
@@ -20,7 +22,9 @@ export function Stage({ objects, copy, ground, next }: Props) {
   const [open, setOpen] = useState<number | null>(null);
   const [held, setHeld] = useState<number | null>(null);
   const [hits, setHits] = useState(0);
-  const [sound, setSound] = useState(false);
+
+  const count = objects.length;
+  const step = useCallback((by: number) => setOpen((i) => (i === null ? i : (i + by + count) % count)), [count]);
 
   const canvas = useRef<HTMLCanvasElement>(null);
   const headline = useRef<HTMLHeadingElement>(null);
@@ -28,11 +32,16 @@ export function Stage({ objects, copy, ground, next }: Props) {
   const tags = useRef<(HTMLButtonElement | null)[]>([]);
   const title = useRef<HTMLHeadingElement>(null);
   const scene = useRef<Scene | null>(null);
-  const sfx = useRef<Sfx | null>(null);
+  const colors = useRef({ at: ground, next: ground, previous: ground });
+  const pager = usePager(step, (x, width) => {
+    const { at, next, previous } = colors.current;
+    scene.current?.slide(x);
+    scene.current?.setGround(at, x < 0 ? next : previous, Math.min(0.6, Math.abs(x) / width));
+  });
 
-  useEffect(() => {
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const sounds = (sfx.current = createSfx());
+  // A layout effect, because leaving has to stop the scene before React takes the buttons away.
+  useLayoutEffect(() => {
+    const still = window.matchMedia(REDUCED).matches;
     let gone = false;
     if (still) setMode("tidy");
     import("./scene")
@@ -43,11 +52,13 @@ export function Stage({ objects, copy, ground, next }: Props) {
           intro: intro.current!,
           ids: objects.map((o) => o.id),
           tags: tags.current as HTMLButtonElement[],
-          sfx: sounds,
+          sfx,
           still,
           onHold: setHeld,
           onOpen: setOpen,
           onHit: () => setHits((n) => n + 1),
+          onPull: (dx) => pager.pull(dx),
+          onRelease: (speed) => pager.release(speed),
           onGround: (color) => document.documentElement.style.setProperty("--ground", color),
         }),
       )
@@ -65,16 +76,19 @@ export function Stage({ objects, copy, ground, next }: Props) {
       gone = true;
       scene.current?.destroy();
       scene.current = null;
-      sounds.destroy();
       document.documentElement.style.removeProperty("--ground");
     };
-  }, [objects]);
+  }, [objects, pager]);
 
   useEffect(() => {
     scene.current?.setHeadline();
   }, [lang, ready]);
 
   const color = objects[held ?? open ?? -1]?.color ?? ground;
+  useLayoutEffect(() => {
+    const near = (by: number) => (open === null ? color : objects[(open + by + count) % count]!.color);
+    colors.current = { at: color, next: near(1), previous: near(-1) };
+  }, [color, open, objects, count]);
   useEffect(() => {
     if (scene.current) scene.current.setGround(color);
     else document.documentElement.style.setProperty("--ground", color);
@@ -83,37 +97,35 @@ export function Stage({ objects, copy, ground, next }: Props) {
   useEffect(() => scene.current?.setMode(mode), [mode, ready]);
 
   const was = useRef<number | null>(null);
-  const way = useRef(1);
-  useEffect(() => {
-    scene.current?.open(open, way.current);
-    if (open !== null) {
-      sfx.current?.open();
-      title.current?.focus({ preventScroll: true });
-    } else if (was.current !== null) {
-      sfx.current?.close();
-      tags.current[was.current]?.focus({ preventScroll: true });
-    }
+  // The object, its words and its buttons change in the same frame.
+  useLayoutEffect(() => {
+    const before = was.current;
     was.current = open;
-  }, [open]);
+    if (open === before) return;
+    scene.current?.open(open, pager.way());
+    if (open === null) {
+      pager.rest();
+      sfx.close();
+      tags.current[before!]?.focus({ preventScroll: true });
+    } else if (before === null) {
+      sfx.open();
+      title.current?.focus({ preventScroll: true });
+    } else {
+      sfx.page(pager.way());
+      pager.arrive();
+    }
+  }, [open, pager]);
 
-  const count = objects.length;
-  const step = useCallback(
-    (by: number) => {
-      way.current = by;
-      setOpen((i) => (i === null ? i : (i + by + count) % count));
-    },
-    [count],
-  );
   useEffect(() => {
     if (open === null) return;
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(null);
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") pager.go(1);
+      if (e.key === "ArrowLeft") pager.go(-1);
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [open, step]);
+  }, [open, pager]);
 
   const thing = open === null ? null : objects[open]!;
   const status = hits === 0 ? copy.hint[lang] : copy.hits[lang][hits === 1 ? 0 : 1].replace("{n}", String(hits));
@@ -125,20 +137,7 @@ export function Stage({ objects, copy, ground, next }: Props) {
         <canvas ref={canvas} aria-hidden="true" />
       </div>
 
-      <Bar>
-        <button
-          type="button"
-          className="bar-sound"
-          aria-pressed={sound}
-          aria-label={copy.sound[sound ? "on" : "off"][lang]}
-          onClick={() => {
-            sfx.current?.set(!sound);
-            setSound(!sound);
-          }}
-        >
-          <Speaker on={sound} />
-        </button>
-      </Bar>
+      <Bar />
 
       <h1 ref={headline} className="quote" data-lang={lang}>
         {copy.quote[lang].map((line) => (
@@ -175,29 +174,31 @@ export function Stage({ objects, copy, ground, next }: Props) {
       </div>
 
       {thing ? (
-        <section className="panel" aria-labelledby="thing">
-          <div key={thing.id} className="panel-text">
-            <h2 id="thing" ref={title} tabIndex={-1}>
-              {thing.name[lang]}
-            </h2>
-            <p className="lead">{thing.line[lang]}</p>
-            <p>{thing.detail[lang]}</p>
-          </div>
-          <div className="panel-do">
-            <Go className="btn" to={thing.page.to} slug={thing.page.slug}>
-              {thing.page.label[lang]}
-            </Go>
-            {thing.link ? (
-              <Out className="btn btn-line" href={thing.link.href}>
-                {thing.link.label[lang]}
-              </Out>
-            ) : null}
+        <section className="panel" aria-labelledby="thing" aria-live="polite" {...pager.touch}>
+          <div key={thing.id} ref={pager.words} className="panel-words">
+            <div className="panel-text">
+              <h2 id="thing" ref={title} tabIndex={-1}>
+                {thing.name[lang]}
+              </h2>
+              <p className="lead">{thing.line[lang]}</p>
+              <p>{thing.detail[lang]}</p>
+            </div>
+            <div className="panel-do">
+              <Go className="btn" to={thing.page.to} slug={thing.page.slug}>
+                {thing.page.label[lang]}
+              </Go>
+              {thing.link ? (
+                <Out className="btn btn-line" href={thing.link.href}>
+                  {thing.link.label[lang]}
+                </Out>
+              ) : null}
+            </div>
           </div>
           <div className="panel-nav">
-            <button type="button" className="btn btn-line btn-round" aria-label={copy.previous[lang]} onClick={() => step(-1)}>
+            <button type="button" className="btn btn-line btn-round" aria-label={copy.previous[lang]} onClick={() => pager.go(-1)}>
               <Arrow to="left" />
             </button>
-            <button type="button" className="btn btn-line btn-round" aria-label={copy.next[lang]} onClick={() => step(1)}>
+            <button type="button" className="btn btn-line btn-round" aria-label={copy.next[lang]} onClick={() => pager.go(1)}>
               <Arrow />
             </button>
             <button type="button" className="btn btn-line" onClick={() => setOpen(null)}>
@@ -207,17 +208,17 @@ export function Stage({ objects, copy, ground, next }: Props) {
         </section>
       ) : null}
     </section>
-    <a className="below" href={next}>
+    <a
+      className="below"
+      href={next}
+      onClick={(event) => {
+        event.preventDefault();
+        document.querySelector(next)?.scrollIntoView({ behavior: window.matchMedia(REDUCED).matches ? "auto" : "smooth" });
+      }}
+    >
       {copy.below[lang]}
       <Arrow to="down" />
     </a>
     </>
   );
 }
-
-const Speaker = ({ on }: { on: boolean }) => (
-  <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M3 7.8v4.4h2.8L10 15.6V4.4L5.8 7.8Z" fill="currentColor" />
-    <path d={on ? "M13 7.4a3.7 3.7 0 0 1 0 5.2M15.3 5a7 7 0 0 1 0 10" : "m13.4 8 4 4m0-4-4 4"} />
-  </svg>
-);

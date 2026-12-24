@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 import { Figure, artMaterial, canvasTexture, loadCast } from "./art";
+import { Flick } from "@/lib/spring";
 import { studio, type GlassShared } from "./glass";
 import type { Sfx } from "./sfx";
 import { GLASS, build, type Thing } from "./things";
@@ -15,6 +16,9 @@ const WALL = -3;
 const NECK = [256, 176] as const;
 
 const { clamp, lerp } = THREE.MathUtils;
+/** Turning the open object: radians per px, and how fast a spin dies down. */
+const SPIN = 0.009;
+const SLOW = 3;
 /** An object that is swapped out is off the screen after this many seconds. */
 const LEAVE = 0.14;
 const wrap = (a: number) => a - TAU * Math.round(a / TAU);
@@ -35,6 +39,9 @@ type Options = {
   onHold: (index: number | null) => void;
   onOpen: (index: number) => void;
   onHit: () => void;
+  /** A sideways pull next to the open object, in px, and the speed it was let go with. */
+  onPull: (dx: number) => void;
+  onRelease: (speed: number) => void;
   /** The page repaints itself in the same colour, frame by frame. */
   onGround: (color: string) => void;
 };
@@ -91,7 +98,7 @@ const drawables = (root: THREE.Object3D) => {
 export type Scene = Awaited<ReturnType<typeof mountScene>>;
 
 /** Owns every Three.js object on the page. React only calls the returned functions. */
-export async function mountScene({ canvas, headline, intro, ids, tags, sfx, still, onHold, onOpen, onHit, onGround }: Options) {
+export async function mountScene({ canvas, headline, intro, ids, tags, sfx, still, onHold, onOpen, onHit, onPull, onRelease, onGround }: Options) {
   const phone = window.matchMedia("(max-width: 760px)").matches;
   const font = getComputedStyle(document.body).fontFamily;
   const [vanvan, dugong, handy] = await Promise.all([loadCast("vanvan"), loadCast("dugong"), loadCast("handy"), document.fonts.load(`600 40px ${font}`), document.fonts.load(`500 40px ${font}`)]);
@@ -139,6 +146,7 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
   );
   const ground = new THREE.Color("#FFD21F");
   const groundTo = ground.clone();
+  const mixed = new THREE.Color();
 
   // ---- the headline, copied glyph by glyph from the page ----
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), artMaterial(null));
@@ -334,7 +342,11 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
   let hover: number | null = null;
   let throws = 0;
   let phase = 0.35;
-  let phaseV = 0;
+  /** They come out of his head with a swing, then slow down to a drift. A flick turns the drift around. */
+  let phaseV = still ? 0 : 1.5;
+  let drift = 0.14;
+  /** How far the open object is pulled aside, in world units. */
+  let slide = 0;
   let now = 0;
   let dizzy = -9;
   let ouch = -9;
@@ -390,8 +402,8 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
         const k = (CAMERA - z) / CAMERA;
         const span = wide ? Math.min(h * 0.51, w * 0.36) : Math.min(w * 0.64, h * 0.36);
         // On phones it hangs right under the top bar, clear of the text below.
-        if (wide) out.set(-w * 0.245 * k, h * 0.105 * k, z);
-        else out.set(-w * 0.05 * k, (h / 2 - 66 / view.px - span / 2) * k, z);
+        if (wide) out.set((slide - w * 0.245) * k, h * 0.105 * k, z);
+        else out.set((slide - w * 0.05) * k, (h / 2 - 66 / view.px - span / 2) * k, z);
         return (span * k) / (bodies[i]!.radius * 2 * (bodies[i]!.thing.reach ?? 1));
       }
       const a = angle(i);
@@ -448,7 +460,7 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     return Math.hypot((tmp.x - headAt.x) / 66, (tmp.y - headAt.y) / 78) < place.u * me.size.x;
   };
 
-  type Drag = { id: number; index: number | null; face: boolean; sx: number; sy: number; lx: number; ly: number; t: number; vx: number; vy: number; moved: boolean; start: number };
+  type Drag = { id: number; index: number | null; face: boolean; sx: number; sy: number; lx: number; ly: number; flick: Flick; vx: number; vy: number; moved: boolean; start: number };
   let drag: Drag | null = null;
 
   const track = (e: PointerEvent) => {
@@ -462,8 +474,10 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     if (drag || (e.pointerType === "mouse" && e.button !== 0)) return;
     const index = pick(e);
     track(e);
-    const t = performance.now();
-    drag = { id: e.pointerId, index, face: index === null && onFace(e), sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, t, vx: 0, vy: 0, moved: false, start: t };
+    drag = { id: e.pointerId, index, face: index === null && onFace(e), sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, flick: new Flick(), vx: 0, vy: 0, moved: false, start: e.timeStamp };
+    drag.flick.add(e);
+    // A finger on the ring stops it, like a finger on a scrolling page.
+    if (index === null && !drag.face) phaseV = 0;
     canvas.setPointerCapture(e.pointerId);
     if (index !== null && focus === null) {
       const b = bodies[index]!;
@@ -485,39 +499,50 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
       return;
     }
     if (e.pointerId !== drag.id) return;
-    const t = performance.now();
-    const dt = Math.max(1, t - drag.t) / 1000;
     const dx = e.clientX - drag.lx;
     const dy = e.clientY - drag.ly;
-    const k = Math.min(1, dt * 18);
-    drag.vx += (dx / dt / view.px - drag.vx) * k;
-    drag.vy += (-dy / dt / view.px - drag.vy) * k;
-    Object.assign(drag, { lx: e.clientX, ly: e.clientY, t });
+    drag.flick.add(e);
+    const v = drag.flick.speed(e.timeStamp);
+    Object.assign(drag, { lx: e.clientX, ly: e.clientY, vx: v.x / view.px, vy: -v.y / view.px });
     if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 8) drag.moved = true;
     if (focus !== null) {
+      if (drag.index === null) {
+        if (drag.moved) onPull(e.clientX - drag.sx);
+        return;
+      }
       const most = bodies[focus]!.thing.flat ? 0.6 : Infinity;
-      turn.vy = dx * 0.55;
-      turn.y = clamp(turn.y + dx * 0.009, -most, most);
+      turn.vy = 0;
+      turn.y = clamp(turn.y + dx * SPIN, -most, most);
       turn.x = clamp(turn.x + dy * 0.007, -0.9, 0.9);
-    } else if (drag.index === null && mode === "orbit" && !drag.face) {
-      const by = (dx / view.px / place.rx) * 0.9;
-      phase += by;
-      phaseV = lerp(phaseV, by / dt, 0.4);
-    }
+    } else if (drag.index === null && mode === "orbit" && !drag.face) phase += (dx / view.px / place.rx) * 0.9;
   };
   const up = (e: PointerEvent) => {
     if (!drag || e.pointerId !== drag.id) return;
     const d = drag;
     drag = null;
     canvas.style.cursor = "";
-    const tapped = !d.moved && performance.now() - d.start < 450 && e.type === "pointerup";
-    // A finger that stopped before letting go did not throw anything.
-    if (performance.now() - d.t > 90) d.vx = d.vy = 0;
+    const tapped = !d.moved && e.timeStamp - d.start < 450 && e.type === "pointerup";
+    // When the browser takes the finger over to scroll, nothing was thrown.
+    const v = e.type === "pointerup" ? d.flick.speed(e.timeStamp) : { x: 0, y: 0 };
+    d.vx = v.x / view.px;
+    d.vy = -v.y / view.px;
     if (focus !== null) {
-      if (tapped && d.index !== null) bodies[focus]!.poke = now;
+      if (d.index === null) {
+        if (d.moved) onRelease(v.x);
+        return;
+      }
+      if (tapped) bodies[focus]!.poke = now;
+      // It spins on, and comes to rest facing the visitor.
+      const fling = clamp(v.x * SPIN, -18, 18);
+      const rest = bodies[focus]!.thing.flat ? 0 : Math.round((turn.y + fling / SLOW) / TAU) * TAU;
+      turn.vy = (rest - turn.y) * SLOW;
       return;
     }
     if (d.index === null) {
+      if (d.moved && !d.face && mode === "orbit" && e.type === "pointerup") {
+        phaseV = clamp((d.vx / place.rx) * 0.9, -9, 9);
+        if (Math.abs(phaseV) > 0.4) drift = Math.sign(phaseV) * 0.14;
+      }
       if (tapped && d.face) boop();
       else if (d.face && d.moved) sfx.drop();
       return;
@@ -675,8 +700,8 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     }
     // Home: a spring that wakes up gently after a throw.
     const wake = smooth(clamp((now - Math.max(b.since, b.born)) / 0.9, 0.12, 1));
-    const k = (focus === null ? 46 : 70) * wake;
-    const c = lerp(3.2, focus === null ? 10.5 : 14, wake);
+    const k = (focus === null ? 46 : 84) * wake;
+    const c = lerp(3.2, focus === null ? 10.5 : 15, wake);
     b.vel.x += ((target.x - b.pos.x) * k - b.vel.x * c) * dt;
     b.vel.y += ((target.y - b.pos.y) * k - b.vel.y * c) * dt;
     b.vel.z += ((target.z - b.pos.z) * k - b.vel.z * c) * dt;
@@ -896,14 +921,14 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     while (left >= STEP) {
       left -= STEP;
       now += STEP;
-      if (!still && mode === "orbit" && focus === null && held === null && !drag) phase += STEP * 0.14;
       if (!drag) {
         phase += phaseV * STEP;
         turn.y += turn.vy * STEP;
-        if (focus !== null && bodies[focus]!.thing.flat) turn.y = clamp(turn.y, -0.6, 0.6);
-        turn.vy *= 1 - 3 * STEP;
+        turn.vy *= 1 - SLOW * STEP;
+        turn.x *= 1 - SLOW * STEP;
       }
-      phaseV *= 1 - 2.2 * STEP;
+      const cruise = !still && mode === "orbit" && focus === null && !drag ? drift : 0;
+      phaseV += (cruise - phaseV) * 2 * STEP;
       stepEvans(STEP);
       bodies.forEach((b, i) => stepBody(b, i, STEP));
       wallShow.step(STEP);
@@ -952,11 +977,27 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     seen = entry!.isIntersecting;
   });
   watch.observe(canvas);
+  // Scrolling away gives the ring a little push.
+  let scrolled = window.scrollY;
+  const roll = () => {
+    const by = window.scrollY - scrolled;
+    scrolled = window.scrollY;
+    if (seen && !still && mode === "orbit" && focus === null && !drag) phaseV = clamp(phaseV + by * 0.0025 * Math.sign(drift), -3, 3);
+  };
+  window.addEventListener("scroll", roll, { passive: true });
   frame = requestAnimationFrame(tick);
 
   return {
-    setGround(hex: string) {
-      groundTo.set(hex);
+    /** While a finger pulls towards the next object, its colour starts to come through. */
+    setGround(hex: string, toward = hex, amount = 0) {
+      groundTo.set(hex).lerp(mixed.set(toward), amount);
+    },
+    /** Moves the open object together with its words, in px. */
+    slide(px: number) {
+      const to = px / view.px;
+      const b = focus === null ? null : bodies[focus]!;
+      if (b) b.pos.x += (to - slide) * ((CAMERA - (view.wide ? 2.2 : 1.8)) / CAMERA);
+      slide = to;
     },
     setMode(next: Mode) {
       mode = next;
@@ -965,11 +1006,12 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     },
     /** Call after the headline text changes. */
     setHeadline: layout,
-    /** `way` is the direction someone is paging in, 1 for next and -1 for previous. */
+    /** `way` is the direction someone is paging in, 1 for next and -1 for previous. `slide` brings the new one in. */
     open(index: number | null, way = 1) {
       if (index === focus) return;
       const before = focus;
       Object.assign(turn, { x: 0, y: 0, vy: 0 });
+      slide = 0;
       if (index !== null) {
         const b = bodies[index]!;
         b.rot.set(wrap(b.rot.x), wrap(b.rot.y), wrap(b.rot.z));
@@ -983,7 +1025,6 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
           bodies[before]!.gone = still ? -9 : now;
           focus = index;
           const size = home(index, b.pos);
-          b.pos.x += still ? 0 : way * view.w * 0.34;
           b.vel.set(0, 0, 0);
           b.size.x = size * (still ? 1 : 0.8);
           b.size.v = 0;
@@ -1003,6 +1044,7 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
       cancelAnimationFrame(frame);
       resize.disconnect();
       watch.disconnect();
+      window.removeEventListener("scroll", roll);
       canvas.removeEventListener("pointerdown", down);
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerup", up);

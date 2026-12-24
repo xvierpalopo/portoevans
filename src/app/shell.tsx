@@ -3,7 +3,7 @@ import { Inter_Tight } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteProvider } from "@/components/site";
 import type { Both, Lang } from "@/content/both";
-import { YELLOW } from "@/content/objects";
+import { YELLOW, copy } from "@/content/objects";
 import { site } from "@/content/site";
 import { pathFor, type Place } from "@/lib/routes";
 import { siteUrl } from "@/lib/site-url";
@@ -35,12 +35,13 @@ export function pageMetadata(lang: Lang, to: Place, title: Both, description: Bo
   };
 }
 
-const { menu, close, made, outside, play, pause } = site;
+const { menu, close, outside, play, pause } = site;
 
 export const Shell = ({ lang, children }: { lang: Lang; children: ReactNode }) => (
-  <html lang={lang} className={interTight.variable}>
+  // Named here, so React keeps the whole page in a page change and not only the parts it tracks.
+  <html lang={lang} className={interTight.variable} style={{ viewTransitionName: "root" }}>
     <body>
-      <SiteProvider first={lang} nav={site.nav} links={site.links} email={site.email} words={{ menu, close, made, outside, play, pause }}>
+      <SiteProvider first={lang} nav={site.nav} links={site.links} email={site.email} words={{ menu, close, outside, play, pause, sound: copy.sound }}>
         {children}
       </SiteProvider>
     </body>

@@ -79,7 +79,7 @@ function putaranfile(kit: Kit): Thing {
     const mid = Math.PI / 2 - (i * TAU) / 5;
     const g = new THREE.Group();
     g.add(glass(ringSlice(mid, TAU / 10, 0.28, 0.69, 0.02, 0.13), glassMaterial(kit.shared, { tint: "#7440FF", body: 0.4, milk: 0.5, thick: 0.62, prism: 0.34, shine: 1.15 })));
-    const label = letters(kit, name, name.length > 5 ? 0.08 : 0.112);
+    const label = letters(kit, name, name.length > 5 ? 0.07 : 0.112);
     label.position.set(Math.cos(mid) * 0.485, Math.sin(mid) * 0.485, 0.14);
     g.add(label);
     root.add(g);

@@ -31,12 +31,10 @@ type ClipProps = Shape & {
   tall?: { video: string; poster: string };
   alt: Both;
   caption?: Both;
-  /** Made in Google Flow. The caption says so. */
-  made?: boolean;
 };
 
 /** A silent loop. It plays while it is on screen, and a tap pauses it. */
-export function Clip({ video, poster, tall, width, height, alt, caption, made }: ClipProps) {
+export function Clip({ video, poster, tall, width, height, alt, caption }: ClipProps) {
   const say = useSay();
   const { words } = useSite();
   const player = useRef<HTMLVideoElement>(null);
@@ -81,11 +79,9 @@ export function Clip({ video, poster, tall, width, height, alt, caption, made }:
         </picture>
         {near ? <video key={use.video} ref={player} src={use.video} poster={use.poster} muted loop playsInline preload="metadata" /> : null}
       </button>
-      {caption || made ? (
+      {caption ? (
         <figcaption>
-          {caption ? <T v={caption} /> : null}
-          {caption && made ? ". " : null}
-          {made ? <T v={words.made} /> : null}
+          <T v={caption} />
         </figcaption>
       ) : null}
     </figure>

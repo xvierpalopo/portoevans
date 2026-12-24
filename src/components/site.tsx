@@ -4,8 +4,10 @@ import Link from "next/link";
 import { createContext, useContext, useEffect, useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import type { Both, Lang } from "@/content/both";
 import { inLang, pathFor, type Place } from "@/lib/routes";
+import { resumeSound } from "@/lib/sound";
+import { Arrivals } from "./arrivals";
 
-type Words = { menu: Both; close: Both; made: Both; outside: Both; play: Both; pause: Both };
+type Words = { menu: Both; close: Both; outside: Both; play: Both; pause: Both; sound: { on: Both; off: Both } };
 type Site = { lang: Lang; swap: () => void; nav: { to: Place; label: Both }[]; links: { label: string; href: string }[]; email: string; words: Words };
 
 const Context = createContext<Site | null>(null);
@@ -25,6 +27,7 @@ export function SiteProvider({ first, children, ...rest }: Omit<Site, "lang" | "
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+  useEffect(() => resumeSound(".bar-sound"), []);
   const { nav, links, email, words } = rest;
   const value = useMemo<Site>(
     () => ({
@@ -41,7 +44,12 @@ export function SiteProvider({ first, children, ...rest }: Omit<Site, "lang" | "
     }),
     [lang, nav, links, email, words],
   );
-  return <Context value={value}>{children}</Context>;
+  return (
+    <Context value={value}>
+      {children}
+      <Arrivals />
+    </Context>
+  );
 }
 
 /** One string, in both languages. */
@@ -57,9 +65,21 @@ export function Title({ v }: { v: Both }) {
 }
 
 type GoProps = Omit<ComponentProps<typeof Link>, "href"> & { to: Place; slug?: string; hash?: string };
-export function Go({ to, slug, hash = "", ...rest }: GoProps) {
+export function Go({ to, slug, hash = "", onClick, ...rest }: GoProps) {
   const { lang } = useSite();
-  return <Link href={pathFor(to, lang, slug) + hash} {...rest} />;
+  return (
+    <Link
+      href={pathFor(to, lang, slug) + hash}
+      {...rest}
+      // Opening one project carries its name over to the next page. The mark tells the stylesheet which name.
+      transitionTypes={[slug ? "into" : "across"]}
+      onClick={(event) => {
+        document.querySelectorAll("[data-going]").forEach((el) => el.removeAttribute("data-going"));
+        event.currentTarget.toggleAttribute("data-going", Boolean(slug));
+        onClick?.(event);
+      }}
+    />
+  );
 }
 
 /** A link that leaves this site. */

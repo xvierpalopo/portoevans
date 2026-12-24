@@ -63,7 +63,7 @@ button {
     font-weight: 500;
     letter-spacing: -0.01em;
     white-space: nowrap;
-    transition: background-color 0.18s, color 0.18s, transform 0.1s;
+    transition: background-color 0.18s, color 0.18s, transform 0.45s var(--ease-out);
   }
   .btn-line {
     background: transparent;
@@ -73,8 +73,10 @@ button {
     background: var(--color-ink);
     color: #fff;
   }
+  /* Down at once under the finger, back up slowly. */
   .btn:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
+    transition-duration: 0.18s, 0.18s, 0.08s;
   }
   .btn-round {
     width: 46px;
