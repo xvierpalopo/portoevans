@@ -11,10 +11,24 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/*
+ * Scrubbing. Give the parent data-scrub, and the moving part:
+ *   animation: my-keyframes 1s linear both; animation-timeline: view() (or a named one from the parent);
+ * Browsers without scroll timelines hold the same keyframes still and read --p from scrub.tsx.
+ */
+@supports not (animation-timeline: view()) {
+  .scrub {
+    animation-play-state: paused !important;
+    animation-delay: calc(var(--p, 1) * -1s) !important;
+  }
+}
+
 :root {
   --margin: clamp(20px, 3.2vw, 48px);
   /* The scene repaints this while an object is held or open. */
   --ground: var(--color-yellow);
+  /* A spring with a little give, for things that land. Same feel as the objects on the first screen. */
+  --spring: linear(0, 0.0095, 0.0374 2.3%, 0.1416 4.9%, 0.5 11.8%, 0.7355 17%, 0.8893 21.6%, 0.9914 26.4%, 1.0239 29.1%, 1.0412 32%, 1.0443 35.3%, 1.0338 40.5%, 1.0061 53.2%, 0.9987 62.8%, 1);
 }
 
 html {

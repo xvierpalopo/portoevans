@@ -999,6 +999,14 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
       if (b) b.pos.x += (to - slide) * ((CAMERA - (view.wide ? 2.2 : 1.8)) / CAMERA);
       slide = to;
     },
+    /** Where the open object is on the page, in px. */
+    spot() {
+      if (focus === null) return null;
+      const { x, y } = look.copy(bodies[focus]!.pos).project(camera);
+      const box = canvas.getBoundingClientRect();
+      const r = Math.min(box.width, box.height) * 0.17;
+      return { x: box.x + ((x + 1) / 2) * box.width - r, y: box.y + ((1 - y) / 2) * box.height - r, w: r * 2, h: r * 2 };
+    },
     setMode(next: Mode) {
       mode = next;
       wallShow.to = headlineShown();

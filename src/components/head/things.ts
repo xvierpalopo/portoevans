@@ -569,7 +569,7 @@ function artfest(kit: Kit): Thing {
   };
   const body = new THREE.Mesh(slab(rect(w / 2 + 0.035, h / 2 + 0.035, r + 0.03), 0.045, 0.014, 4, 16), new THREE.MeshPhysicalMaterial({ color: "#050506", roughness: 0.3, metalness: 0.2, clearcoat: 0.8, clearcoatRoughness: 0.08, envMapIntensity: 0.5 }));
   root.add(body);
-  const poster = new THREE.TextureLoader().load("/assets/film/artfest.webp");
+  const poster = new THREE.TextureLoader().load("/assets/film/through-the-clock.webp");
   poster.colorSpace = THREE.SRGBColorSpace;
   const geometry = new THREE.ShapeGeometry(rect(w / 2, h / 2, r), 16);
   const uv = geometry.attributes.uv!;
@@ -585,7 +585,7 @@ function artfest(kit: Kit): Thing {
   const warm: THREE.Mesh[] = [];
   if (!kit.still) {
     video = document.createElement("video");
-    Object.assign(video, { muted: true, loop: true, playsInline: true, preload: "metadata", src: "/assets/film/artfest-sm.mp4", poster: "/assets/film/artfest.webp" });
+    Object.assign(video, { muted: true, loop: true, playsInline: true, preload: "metadata", src: "/assets/film/artfest-sm.mp4", poster: "/assets/film/through-the-clock.webp" });
     for (const name of ["muted", "playsinline", "webkit-playsinline"]) video.setAttribute(name, "");
     video.setAttribute("aria-hidden", "true");
     video.tabIndex = -1;

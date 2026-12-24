@@ -7,7 +7,7 @@ const pic = z.object({ src: asset, alt: both });
 export const ring = z
   .object({ note: both, start: both, pick: both, drop: both, failed: both, sizes: both, save: both, again: both, close: both, open: both, cut: both, small: both })
   .parse({
-    note: { id: "Vanvan saya gambar sendiri. Latarnya dihapus lebih dulu dengan PutaranFile yang asli; irisan lainnya dikerjakan browser kamu sekarang.", en: "I drew Vanvan myself. The background was removed beforehand with the real PutaranFile; the other slices run in your browser right now." },
+    note: { id: "Vanvan saya gambar sendiri. Latarnya sudah dihapus duluan pakai PutaranFile yang asli. Irisan lainnya dikerjakan browser kamu sekarang.", en: "Vanvan is my own drawing. The real PutaranFile removed the background beforehand; the other slices run in your browser right now." },
     start: { id: "Seret gambarnya", en: "Drag the picture" },
     pick: { id: "Pilih satu irisan", en: "Pick a slice" },
     drop: { id: "Lepas untuk {n}", en: "Let go for {n}" },
@@ -42,11 +42,11 @@ export const toolmate = z
   .object({ next: both, note: both, steps: z.array(pic.extend({ title: both, text: both })).length(4) })
   .parse({
     next: { id: "Lanjut", en: "Next" },
-    note: { id: "Tangkapan layar aplikasinya, dengan data contoh.", en: "Screens from the app, with sample data." },
+    note: { id: "Screenshot aplikasinya, dengan data contoh.", en: "Screens from the app, with sample data." },
     steps: [
-      { src: "/assets/work/toolmate-scan.webp", alt: { id: "Layar pindai dengan foto AC yang bocor", en: "Scan screen with a photo of a leaking air conditioner" }, title: { id: "Foto", en: "Photo" }, text: { id: "Potret kerusakannya dan centang gejalanya.", en: "Photograph the problem and tick the symptoms." } },
+      { src: "/assets/work/toolmate-scan.webp", alt: { id: "Layar pindai dengan foto AC yang bocor", en: "Scan screen with a photo of a leaking air conditioner" }, title: { id: "Foto", en: "Photo" }, text: { id: "Foto kerusakannya, centang gejalanya.", en: "Photograph the problem and tick the symptoms." } },
       { src: "/assets/work/toolmate-diagnosis.webp", alt: { id: "Laporan keamanan berisiko tinggi dengan nomor darurat", en: "High-risk safety report with emergency numbers" }, title: { id: "Cek bahaya", en: "Danger check" }, text: { id: "AI memberi skor, aturan biasa yang memutuskan.", en: "AI gives a score, plain rules decide." } },
-      { src: "/assets/work/toolmate-technicians.webp", alt: { id: "Peta dan daftar teknisi terverifikasi", en: "Map and list of verified technicians" }, title: { id: "Teknisi", en: "Technician" }, text: { id: "Yang terdekat, di peta, dengan jadwal kosongnya.", en: "The nearest ones, on a map, with open slots." } },
+      { src: "/assets/work/toolmate-technicians.webp", alt: { id: "Peta dan daftar teknisi terverifikasi", en: "Map and list of verified technicians" }, title: { id: "Teknisi", en: "Technician" }, text: { id: "Yang terdekat di peta, plus jadwal kosongnya.", en: "The nearest ones, on a map, with open slots." } },
       { src: "/assets/work/toolmate-escrow.webp", alt: { id: "Lembar pembayaran QRIS untuk biaya cek", en: "QRIS payment sheet for the inspection fee" }, title: { id: "Bayar aman", en: "Safe payment" }, text: { id: "Uangnya ditahan sampai kamu bilang beres.", en: "The money is held until you say it’s fixed." } },
     ],
   });
@@ -94,7 +94,7 @@ export const seats = z
     rows: z.array(z.object({ row: text, floor: z.number(), z: z.number(), scores: z.array(z.number()).length(18), neck: z.array(z.number()).length(18) })).length(13),
   })
   .parse({
-    note: { id: "Versi sederhana. Skornya dihitung mesin titiket.com yang asli untuk studio 234 kursi. Makin gelap kursinya, makin bagus pandangannya.", en: "A simplified view. The scores come from titiket.com’s own engine, for a 234-seat cinema. The darker the seat, the better the view." },
+    note: { id: "Versi sederhana. Skornya dihitung mesin titiket.com yang asli, buat studio 234 kursi. Makin gelap kursinya, makin bagus pandangannya.", en: "A simplified view. The scores come from titiket.com’s own engine, for a 234-seat cinema. The darker the seat, the better the view." },
     screen: { id: "Layar", en: "Screen" },
     seat: { id: "Kursi", en: "Seat" },
     row: { id: "Baris", en: "Row" },
@@ -102,7 +102,7 @@ export const seats = z
     neckUp: { id: "leher mendongak {n}°", en: "neck tilted up {n}°" },
     neckFlat: { id: "leher santai", en: "neck relaxed" },
     grades: [{ id: "Kurang", en: "Poor" }, { id: "Cukup", en: "Fair" }, { id: "Sangat baik", en: "Very good" }, { id: "Sempurna", en: "Perfect" }],
-    film: { src: "/assets/film/artfest.webp", alt: { id: "Layar bioskop memutar Through The Clock", en: "Cinema screen showing Through The Clock" } },
+    film: { src: "/assets/film/through-the-clock.webp", alt: { id: "Layar bioskop memutar Through The Clock", en: "Cinema screen showing Through The Clock" } },
     ...seatData,
   });
 
@@ -113,7 +113,7 @@ export const grade = {
   compare: { id: "Bandingkan asli dan hasil", en: "Compare original and matched" },
   copy: { id: "Tiru warna dari", en: "Copy the colour of" },
   strength: { id: "Kekuatan", en: "Strength" },
-  note: { id: "Simulasi di browser dengan foto saya sendiri. Panel aslinya menulis tabel warna di After Effects.", en: "A browser simulation on my own photo. The real panel writes a colour table inside After Effects." },
+  note: { id: "Simulasi di browser, pakai foto saya sendiri. Panel aslinya menulis tabel warna di After Effects.", en: "A browser simulation on my own photo. The real panel writes a colour table inside After Effects." },
   looks: [
     { id: "forest", name: { id: "Hutan", en: "Forest" }, src: "/assets/demo/look-forest.webp" },
     { id: "crowd", name: { id: "Keramaian", en: "Crowd" }, src: "/assets/demo/look-crowd.webp" },
@@ -156,5 +156,5 @@ export const snapbar = z
 
 export const skillsDemo = z.object({ ask: both, runs: both }).parse({
   ask: { id: "Kasih tugas", en: "Give it a job" },
-  runs: { id: "Yang bekerja", en: "Who handles it" },
+  runs: { id: "Yang mengerjakan", en: "Who handles it" },
 });

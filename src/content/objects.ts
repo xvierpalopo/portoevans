@@ -22,7 +22,7 @@ export const objects = z.array(objectSchema).length(8).parse([
     name: { id: "PutaranFile", en: "PutaranFile" },
     line: { id: "Seret file ke cincinnya, beres.", en: "Drop a file on the ring and it’s done." },
     detail: {
-      id: "Aplikasi laptop buat hapus latar foto, mengecilkan ukuran, dan mengubah 270+ format. Semuanya jalan tanpa internet.",
+      id: "Aplikasi laptop buat hapus latar foto, kecilkan ukuran file, dan ubah 270+ format. Semuanya jalan tanpa internet.",
       en: "A desktop app that removes photo backgrounds, shrinks files and converts 270+ formats. All of it works offline.",
     },
     color: "#B9A2FF",
@@ -46,7 +46,7 @@ export const objects = z.array(objectSchema).length(8).parse([
     name: { id: "ToolMate", en: "ToolMate" },
     line: { id: "Foto AC bocornya, cek dulu bahaya atau tidak.", en: "Photograph the leak, find out if it’s dangerous." },
     detail: {
-      id: "Setelah itu baru dicarikan teknisi terdekat. Dibuat berempat dan masuk Top 10 STACK 2026 di ITB.",
+      id: "Habis itu baru dicarikan teknisi terdekat. Kami bikin berempat, dan masuk Top 10 STACK 2026 di ITB.",
       en: "Then it finds a technician nearby. Four of us built it, and it reached the top 10 at STACK 2026, ITB.",
     },
     color: "#FF8B78",
@@ -70,7 +70,7 @@ export const objects = z.array(objectSchema).length(8).parse([
     name: { id: "titiket.com", en: "titiket.com" },
     line: { id: "Lihat panggung dari kursimu sebelum bayar.", en: "See the stage from your seat before you pay." },
     detail: {
-      id: "Stadion GBK dalam 3D, lengkap dengan 30.247 kursi. Proyek kelompok di mata kuliah pemrograman pertama saya.",
+      id: "Stadion GBK dalam 3D, lengkap 30.247 kursinya. Proyek kelompok di kuliah pemrograman pertama saya.",
       en: "The Gelora Bung Karno stadium in 3D, all 30,247 seats. A group project for my first programming course.",
     },
     color: "#4FD3C1",
@@ -80,9 +80,9 @@ export const objects = z.array(objectSchema).length(8).parse([
   {
     id: "artfest",
     name: { id: "Through The Clock", en: "Through The Clock" },
-    line: { id: "Teaser Artfest. Saya yang merekam dan mengedit.", en: "The Artfest teaser. I filmed it and edited it." },
+    line: { id: "Teaser Artfest. Saya yang rekam dan edit.", en: "The Artfest teaser. Shot and cut by me." },
     detail: {
-      id: "Direkam dengan Sony A7, lalu dikerjakan di After Effects dan DaVinci Resolve. Yang diputar di bingkai ini teaser aslinya.",
+      id: "Direkam pakai Sony A7, lalu digarap di After Effects dan DaVinci Resolve. Yang jalan di bingkai ini teaser aslinya.",
       en: "Shot on a Sony A7, finished in After Effects and DaVinci Resolve. That’s the real teaser playing in the frame.",
     },
     color: "#A9D98B",
@@ -104,10 +104,10 @@ export const objects = z.array(objectSchema).length(8).parse([
   {
     id: "palopo",
     name: { id: "Palopo", en: "Palopo" },
-    line: { id: "Kota asal saya, sekalian jadi nama panggilan.", en: "The city I come from, and my nickname." },
+    line: { id: "Kota asal saya, sekalian jadi nama panggilan.", en: "Where I’m from, and what people call me." },
     detail: {
       id: "Waktu merantau jarang ada yang tahu Palopo, jadi saya dipanggil pakai nama kotanya. Kalau ke sana, cari kapurung, pacco, dan dangkot.",
-      en: "Few people away from home had heard of Palopo, so my friends called me by its name. If you ever go, look for kapurung, pacco and dangkot.",
+      en: "Away from home few people had heard of Palopo, so the city’s name became mine. If you go, look for kapurung, pacco and dangkot.",
     },
     color: "#FFB3C4",
     page: { to: "story", label: { id: "Baca ceritanya", en: "Read the story" } },
@@ -140,11 +140,11 @@ export const copy = ui.parse({
   title: { id: "Evans Kano: cari spesialis? Bukan di sini.", en: "Evans Kano: if you need a specialist, look elsewhere." },
   description: {
     id: "Isi kepala Evans Kano, mahasiswa AI di Universitas Indonesia: aplikasi, film, lomba, dan kota asalnya. Semuanya bisa dipegang dan dilempar.",
-    en: "The inside of Evans Kano’s head. An AI student at Universitas Indonesia with apps, films, trophies and a hometown, all of which you can throw.",
+    en: "Inside the head of Evans Kano, AI student at Universitas Indonesia: apps, films, trophies and a hometown. You can pick up all of it and throw it.",
   },
   quote: { id: ["Cari spesialis?", "Bukan di sini."], en: ["If you need a specialist,", "look elsewhere."] },
   intro: {
-    id: "Saya Evans, mahasiswa AI di UI yang bikin aplikasi, merekam film, dan dua kali juara turnamen Mobile Legends.",
+    id: "Saya Evans, mahasiswa AI di UI yang bikin aplikasi, rekam film, dan dua kali juara turnamen Mobile Legends.",
     en: "I’m Evans, an AI student at Universitas Indonesia who builds apps, shoots films and has won two Mobile Legends tournaments.",
   },
   hint: { id: "Ambil satu, lempar ke kepala saya. Ketuk buat lihat isinya.", en: "Grab one and throw it at my head. Tap to see what it is." },

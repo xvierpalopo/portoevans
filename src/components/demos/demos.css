@@ -185,7 +185,8 @@
 .sing-ball {
   position: absolute;
   top: 16px;
-  left: calc(24px + (100% - 48px) * var(--at, 0));
+  left: 24px;
+  transform: translateX(calc(100cqi * var(--at, 0)));
   width: 16px;
   height: 16px;
   margin-left: -8px;
@@ -264,16 +265,15 @@
 .lumi-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  width: 128px;
-  border-radius: 0 0 16px 16px;
+  width: min(100%, 720px);
   background: var(--color-ink);
   color: #fff;
-  overflow: clip;
-  transition: width 0.55s var(--ease-out), border-radius 0.55s;
+  /* The panel always has its full size. Folded, only the strip is let through, so nothing around it moves. */
+  clip-path: inset(0 calc(50% - 64px) calc(100% - 44px) round 0 0 16px 16px);
+  transition: clip-path 0.55s var(--ease-out);
 }
 .lumi[data-open] .lumi-panel {
-  width: min(100%, 720px);
-  border-radius: 0 0 28px 28px;
+  clip-path: inset(0 0 0 round 0 0 28px 28px);
 }
 .lumi-strip {
   display: grid;
@@ -295,7 +295,7 @@
   animation: glance 5s steps(1) infinite;
 }
 .lumi[data-open] .lumi-eyes i {
-  height: 4px;
+  scale: 1 0.27;
 }
 @keyframes glance {
   60% {
@@ -315,17 +315,13 @@
   display: grid;
   align-content: start;
   gap: 12px;
-  height: 0;
   padding-inline: 14px;
   opacity: 0;
-  overflow: clip;
-  transition: height 0.55s var(--ease-out), opacity 0.2s;
-  interpolate-size: allow-keywords;
+  transition: opacity 0.2s;
 }
 .lumi[data-open] .lumi-body {
-  height: auto;
   opacity: 1;
-  transition-delay: 0s, 0.18s;
+  transition-delay: 0.18s;
 }
 .lumi-top {
   display: flex;
@@ -711,7 +707,7 @@
   }
   .sing-ball {
     top: 32px;
-    left: calc(40px + (100% - 80px) * var(--at, 0));
+    left: 40px;
     width: 22px;
     height: 22px;
     margin-left: -11px;

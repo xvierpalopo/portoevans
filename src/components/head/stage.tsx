@@ -184,7 +184,7 @@ export function Stage({ objects, copy, ground, next }: Props) {
               <p>{thing.detail[lang]}</p>
             </div>
             <div className="panel-do">
-              <Go className="btn" to={thing.page.to} slug={thing.page.slug}>
+              <Go className="btn" to={thing.page.to} slug={thing.page.slug} spot={() => scene.current?.spot()}>
                 {thing.page.label[lang]}
               </Go>
               {thing.link ? (

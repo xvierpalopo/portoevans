@@ -1,4 +1,6 @@
+import type { ComponentProps } from "react";
 import { demos } from "@/components/demos";
+import { Dive } from "@/components/dive";
 import { Footer } from "@/components/footer";
 import { Stage } from "@/components/head/stage";
 import { Arrow, Film, Photo } from "@/components/media";
@@ -10,6 +12,15 @@ import { story } from "@/content/story";
 import { workBySlug } from "@/content/work";
 import { Results } from "./results";
 import { Wall } from "./wall";
+
+/** How each project comes in. The colour around it is always the one before. */
+const entrances: Record<string, Omit<ComponentProps<typeof Dive>, "id" | "from" | "color" | "children">> = {
+  putaranfile: { kind: "laptop", peek: "vanvan" },
+  "bahasa-dugong": { kind: "slab", peek: "dugong" },
+  toolmate: { kind: "slab", peek: "handy", turn: -1 },
+  "lumi-lite": { kind: "laptop", eyes: true },
+  titiket: { kind: "cinema" },
+};
 
 export function Home() {
   const film = workBySlug.get("through-the-clock")!;
@@ -32,10 +43,12 @@ export function Home() {
           </div>
         </section>
 
-        {home.picks.map(({ slug, hint }) => {
+        {home.picks.map(({ slug, hint }, i) => {
           const work = workBySlug.get(slug)!;
+          const before = home.picks[i - 1];
           return (
-            <section key={slug} className="band" style={{ background: work.color }} aria-labelledby={slug}>
+            <Dive key={slug} id={slug} color={work.color} from={before ? workBySlug.get(before.slug)!.color : "#fff"} {...entrances[slug]!}>
+              <div className="band">
               <div className="wrap play">
                 <div className="play-text">
                   <div>
@@ -65,9 +78,10 @@ export function Home() {
                     ) : null}
                   </div>
                 </div>
-                {demos[slug]}
+                <div data-screen>{demos[slug]}</div>
               </div>
-            </section>
+              </div>
+            </Dive>
           );
         })}
 
@@ -80,19 +94,21 @@ export function Home() {
           </div>
         </section>
 
-        <section className="band" style={{ background: film.color }}>
+        <Dive id="film" color={film.color} from="#fff" kind="slab" turn={-1}>
+          <div className="band">
           <div className="wrap">
             <div className="intro-row">
-              <h2 className="h1">
+              <h2 id="film" className="h1">
                 <T v={home.film.title} />
               </h2>
               <p className="lead">
                 <T v={home.film.text} />
               </p>
             </div>
-            <Film video="bYup-YE8e2g" still={film.cover!.src} title={film.name} label={home.film.play} />
+            <div data-screen><Film video="bYup-YE8e2g" still={film.cover!.src} title={film.name} label={home.film.play} /></div>
           </div>
-        </section>
+          </div>
+        </Dive>
 
         <section className="white">
           <div className="wrap">

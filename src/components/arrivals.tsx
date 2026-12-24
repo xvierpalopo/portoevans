@@ -5,10 +5,10 @@ import { useEffect } from "react";
 import { REDUCED } from "@/lib/use-media";
 
 /** Each block that comes in on its own. A list inside a block comes in item by item. */
-const BLOCKS = ":is(.white, .band) > .wrap > *, .rows a > *, .next .wrap > *, .foot-grid > *";
+const BLOCKS = ":is(.white, .band):not(.dive *) > .wrap > *, .foot-grid > *";
 const LISTS = ".intro-row, .split, .pair, .results, .cups, .how, .proof, .subjects, .kit, .wall, .dishes, .play-text";
 /** Pictures and things to play with travel further than words. */
-const HEAVY = ".media, .screen, .demo, .reel";
+const HEAVY = ".media, .screen, .demo";
 
 /**
  * Brings every block in once, the first time it is scrolled to. The page is complete without this: a block is only
