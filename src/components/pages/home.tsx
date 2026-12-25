@@ -22,8 +22,22 @@ const five = home.picks.map(({ slug, hint }) => {
   return { slug, name: name.id, line, hint, link: links[0] ? { label: links[0].label, href: links[0].href } : null, wide, tall };
 });
 
+/** What the studio under the first screen needs. Asked for right away, or it would queue up behind the scripts. */
+const Early = () => (
+  <>
+    {five.flatMap(({ tall, wide }) => [
+      <link key={tall.poster} rel="preload" as="image" href={tall.poster} media="(max-width: 760px)" />,
+      <link key={wide.poster} rel="preload" as="image" href={wide.poster} media="(min-width: 761px)" />,
+    ])}
+    {["cast/vanvan.json", "cast/dugong.json", "cast/handy.json", "rekaman/titiket-seats.json", "rekaman/titiket-seats.bin"].map((file) => (
+      <link key={file} rel="preload" as="fetch" href={`/assets/${file}`} crossOrigin="anonymous" />
+    ))}
+  </>
+);
+
 export const Home = () => (
   <>
+    <Early />
     <Title v={copy.title} />
     <main>
       <Stage objects={objects} copy={copy} ground={YELLOW} next="#karya" />

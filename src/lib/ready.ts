@@ -1,19 +1,25 @@
 /**
  * What the loading screen waits for. Anything that has to be there before a visitor walks in is passed through
  * `hold`, and comes back unchanged. After the first load nobody is listening, so holding costs nothing.
+ * `within` is for things below the first screen: after that many milliseconds they no longer keep the door shut.
  */
 const waiting = new Set<Promise<unknown>>();
 let all = 0;
 let onMove: (() => void) | undefined;
+let next: (() => void) | undefined;
+/** What sits under the first screen gets this long. */
+export const BELOW = 6_000;
 
-export function hold<P extends Promise<unknown>>(promise: P): P {
+export function hold<P extends Promise<unknown>>(promise: P, within?: number): P {
   all++;
   waiting.add(promise);
   const end = () => {
     waiting.delete(promise);
     onMove?.();
+    next?.();
   };
   promise.then(end, end);
+  if (within) setTimeout(end, Math.max(0, within - performance.now()));
   return promise;
 }
 
@@ -33,7 +39,8 @@ export async function everything(move: (part: number) => void) {
     await frame();
     if (!waiting.size) continue;
     quiet = -1;
-    await Promise.allSettled(waiting);
+    // One at a time, because some of them may stop counting before they are done.
+    await new Promise<void>((done) => (next = done));
   }
   onMove = undefined;
 }

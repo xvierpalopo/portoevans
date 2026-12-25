@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Both } from "@/content/both";
-import { hold } from "@/lib/ready";
+import { BELOW, hold } from "@/lib/ready";
 import { toneStyle } from "@/lib/tones";
 import { REDUCED, useMedia } from "@/lib/use-media";
 import { Go, Out, T, useSay } from "../site";
@@ -46,7 +46,7 @@ export function Show({ items, see, label }: { items: Item[]; see: Both; label: B
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         io.disconnect();
-        void hold(start());
+        void hold(start(), BELOW);
       },
       { rootMargin: "150% 0px" },
     );

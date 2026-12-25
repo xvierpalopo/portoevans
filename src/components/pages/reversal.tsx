@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Both } from "@/content/both";
-import { hold } from "@/lib/ready";
+import { BELOW, hold } from "@/lib/ready";
 import { REDUCED, tick, useMedia } from "@/lib/use-media";
 import { sfx } from "../head/sfx";
 import { T } from "../site";
@@ -76,7 +76,7 @@ export function Turn({ lost, gap, gapWhy, won, years }: { lost: Both; gap: Both;
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         io.disconnect();
-        void hold(open());
+        void hold(open(), BELOW);
       },
       { rootMargin: "100% 0px" },
     );

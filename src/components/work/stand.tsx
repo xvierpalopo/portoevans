@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSay } from "@/components/site";
 import type { Both } from "@/content/both";
 import { toneStyle } from "@/lib/tones";
-import { hold } from "@/lib/ready";
+import { BELOW, hold } from "@/lib/ready";
 import { REDUCED } from "@/lib/use-media";
 import type { StandName } from "./stand-engine";
 
@@ -33,7 +33,7 @@ export function Stand({ make, tone, alt, tables, className = "", children }: { m
         } catch (error) {
           console.info("This one stays flat on this device.", error);
         }
-      })()),
+      })(), BELOW),
       { rootMargin: "300% 0px" },
     );
     io.observe(box.current!);
