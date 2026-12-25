@@ -8,11 +8,11 @@ Keputusan yang dikunci Evans, 23 Desember 2026.
 2. Lima proyek di satu studio foto: PutaranFile, Bahasa Dugong, ToolMate, Lumi Lite, titiket.com. Digulir atau digeser ke samping.
 3. Artfest “Through The Clock”, selebar layar, jalan sendiri tanpa suara
 4. Foto-foto asli, bisa digeser dan dibuka
-5. Hasil lomba dan esports, ringkas
+5. Hasil lomba, ringkas
 6. Cerita singkat, termasuk satu kalimat soal jurusan
 7. Kontak
 
-Halaman dalam: katalog semua proyek (tambah peniruwarna, CustomFlow dan SnapBar, Agent skills), esports, cerita, jurusan KA dibanding Ilmu Komputer, alat.
+Halaman dalam: katalog semua proyek (tambah peniruwarna, CustomFlow dan SnapBar, Agent skills), lomba, cerita, jurusan KA dibanding Ilmu Komputer, alat.
 
 Pengunjung utama: orang umum dari Instagram. Dua bahasa, Indonesia dan Inggris.
 
@@ -69,7 +69,7 @@ Evans menolak tampilan sebelumnya: laptop dan tablet yang digambar dengan CSS, m
 - Satu studio foto untuk seluruh situs. Tiap karya dan halaman punya set, warna cat, dan lampunya sendiri (`src/lib/tones.ts`).
 - Karya diperlihatkan lewat rekaman aplikasi aslinya, bukan tiruan. Rekaman untuk HP dipotong terpisah.
 - Stadion di set titiket.com memakai posisi 30.247 kursi yang dibaca dari aplikasinya sendiri. Caranya tertulis di `public/assets/rekaman/titiket-seats.json`.
-- Jawaban Evans, 25 Desember 2026: nama resminya Azarine DBL Dance Competition 2025–2026, seri East Java–South. Tahun 2024 dia panitia KOL dari OSIS TA 2024/2025. Win rate 100% Granger adalah hitungan Evans sendiri; kill, skor, dan durasinya dibaca dari papan skor di siaran.
+- Jawaban Evans, 25 Desember 2026: nama resminya Azarine DBL Dance Competition 2025–2026, seri East Java–South. Tahun 2024 dia panitia KOL dari OSIS TA 2024/2025. Kill, skor, dan durasinya dibaca dari papan skor di siaran.
 - Permintaan Evans, 25 Desember 2026: galeri urut dari terbaru ke terlama per acara, dan situs menunggu di layar loading sampai siap dipakai. Video dan foto jauh di bawah tetap menyusul saat digulir, supaya HP tidak mengunduh puluhan MB di depan.
 - Audit HP, 25 Desember 2026: swipe vertikal menang atas benda di layar pertama, dan dua studio 3D tidak pernah digambar bersamaan. Safari iOS asli belum bisa diuji dari Mac ini karena simulator Xcode tidak terpasang.
 - Palopo sebagai ibu kota Kerajaan Luwu: [Masjid Jami Tua Palopo, detik](https://www.detik.com/sulsel/wisata/d-6678934/konstruksi-masjid-jami-tua-palopo-padukan-unsur-bugis-jawa-dan-tiongkok). La Galigo: [UNESCO Memory of the World](https://en.unesco.org/memoryoftheworld/registry/467) dan [Universitas Leiden](https://digitalcollections.universiteitleiden.nl/LaGaligo).

@@ -12,6 +12,13 @@ const config: NextConfig = {
   agentRules: false,
   // Two root layouts, one per language, so the 404 page needs its own document.
   experimental: { agentUpgrade: false, globalNotFound: true },
+  // The competitions page used to be called Esports.
+  async redirects() {
+    return [
+      { source: "/esports", destination: "/lomba", permanent: true },
+      { source: "/en/esports", destination: "/en/competitions", permanent: true },
+    ];
+  },
   async headers() {
     // File names stay the same when media is swapped, so cache for an hour and refresh in the background.
     return [

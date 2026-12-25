@@ -222,7 +222,7 @@ function Table({ items, onPick }: { items: Tool[]; onPick: (index: number) => vo
 
 /**
  * The desk at the top of the page, seen from above. The tiles lie around the title. Tap one and the line underneath
- * says what it is for; the list further down says the same for everyone who can’t see or reach them.
+ * says its name; the list further down says the same for everyone who can’t see or reach them.
  */
 export function Bench({ items, hint, tidy }: { items: Tool[]; hint: Both; tidy: Both }) {
   const say = useSay();
@@ -284,7 +284,7 @@ export function Bench({ items, hint, tidy }: { items: Tool[]; hint: Both; tidy: 
         <p aria-hidden="true">
           {tool ? (
             <span key={tool.name}>
-              <strong>{tool.name}</strong> {say(tool.use)}
+              <strong>{tool.name}</strong>
             </span>
           ) : (
             say(hint)

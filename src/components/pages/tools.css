@@ -142,13 +142,12 @@
 .shelf li {
   display: grid;
   grid-template-columns: 60px 1fr;
-  gap: 3px 16px;
-  align-items: start;
+  gap: 16px;
+  align-items: center;
   padding-block: 18px;
   border-top: 1px solid rgb(20 20 20 / 0.16);
 }
 .shelf-chip {
-  grid-row: span 2;
   display: grid;
   place-items: center;
   width: 60px;
@@ -176,28 +175,16 @@
   line-height: 1.2;
   letter-spacing: -0.03em;
 }
-.shelf p {
-  max-width: 46ch;
-  text-wrap: pretty;
-}
 
 /* ---------- programming languages ---------- */
 .tongues {
   padding-block: clamp(80px, 10vw, 160px);
 }
-.tongues-say {
-  max-width: 26ch;
-  margin-block: 18px clamp(40px, 5vw, 72px);
-  text-wrap: balance;
-}
-.tongues dl div {
-  display: grid;
-  gap: 2px 32px;
-  align-items: baseline;
-  padding-block: 14px;
-  border-top: 1px solid rgb(255 255 255 / 0.18);
-}
-.tongues dt {
+.tongues ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 1.4vw, 20px) clamp(24px, 3.4vw, 56px);
+  margin-top: clamp(24px, 3vw, 44px);
   font-size: clamp(2.5rem, 5.4vw, 5.25rem);
   font-weight: 500;
   line-height: 1;
@@ -230,13 +217,11 @@
     margin: 0;
   }
   .shelf li {
-    grid-template-columns: 76px 5fr 6fr;
-    gap: 0 24px;
-    align-items: center;
+    grid-template-columns: 76px 1fr;
+    gap: 24px;
     padding-block: 20px;
   }
   .shelf-chip {
-    grid-row: auto;
     width: 76px;
     height: 76px;
     border-radius: 20px;
@@ -247,11 +232,10 @@
   .shelf h3 {
     font-size: clamp(1.5rem, 2.1vw, 2rem);
   }
-  .shelf p {
-    font-size: 1.0625rem;
-  }
-  .tongues dl div {
-    grid-template-columns: 8fr 4fr;
+  .shelf ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
   }
 }
 

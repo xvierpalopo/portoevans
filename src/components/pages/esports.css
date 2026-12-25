@@ -1,162 +1,15 @@
-/* The Esports page: an arena at night. Spartan read backwards is Natraps, and everything turns with it. */
-
-/* ---------- the word, in plain letters ---------- */
-.flip {
-  display: inline-grid;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  transform-style: preserve-3d;
-  transform: perspective(5em) rotateY(calc(var(--t, 1) * -180deg));
-}
-.flip > span {
-  grid-area: 1 / 1;
-  justify-self: end;
-  backface-visibility: hidden;
-}
-.flip > span + span {
-  justify-self: start;
-  transform: rotateY(180deg);
-}
-
-/* The page starts at night: one warm lamp over the title, and then the hall. <Lit> writes its colours on the element. */
-.head:has(+ .turn) {
-  --deep: #070d18 !important;
-}
-.head:has(+ .turn)::after {
-  mask-image: linear-gradient(#000 50%, transparent);
-}
-.head:has(+ .turn)::before {
-  background:
-    linear-gradient(transparent 40%, var(--deep)),
-    radial-gradient(ellipse 70% 90% at var(--lx) var(--ly), color-mix(in oklab, var(--key) 18%, var(--mid)) 0%, var(--mid) 26%, transparent 100%);
-}
-
-/* ---------- the word, in metal ---------- */
-.turn {
-  position: relative;
-  height: 400svh;
-  background: #05070c;
-  color: #fff;
-}
-.turn-pin {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 540px;
-  overflow: clip;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.turn-pin > canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 0.9s;
-}
-.turn-flat {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding-bottom: 12svh;
-  font-size: min(27vw, 46svh);
-  color: #c6d2e2;
-  background: radial-gradient(ellipse 60% 42% at 46% 46%, #17243a, transparent);
-  transition: opacity 0.5s;
-}
-.turn-flat::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 90% 70% at 50% 34%, #7a3a0c, #1d0700);
-  opacity: var(--t, 0);
-}
-.turn-flat .flip > span + span {
-  color: #ffc56a;
-}
-/* Waits a moment, so whoever is about to get the metal doesn’t see this first. */
-.turn-flat .flip > span {
-  animation: say 0.6s 2.5s backwards;
-}
-.turn[data-ready] .turn-pin > canvas {
-  opacity: 1;
-}
-.turn[data-ready] .turn-flat {
-  opacity: 0;
-}
-/* The floor runs out of the light, into the next part of the page. */
-.turn-pin::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 24svh;
-  background: linear-gradient(transparent, rgb(29 7 0 / 0.6) 60%, #1d0700);
-  pointer-events: none;
-}
-.turn-say {
-  z-index: 1;
-  position: absolute;
-  inset: auto 0 max(clamp(28px, 5.5vh, 60px), env(safe-area-inset-bottom));
-  display: grid;
-  align-items: end;
-  pointer-events: none;
-}
-.turn-say p {
-  grid-area: 1 / 1;
-  max-width: 17ch;
-  transition:
-    opacity 0.4s,
-    transform 0.8s var(--ease-out);
-}
-.turn-say p {
-  opacity: 0;
-  transform: translate3d(0, 26px, 0);
-}
-.turn[data-step="0"] .turn-say p:nth-child(1),
-.turn[data-step="1"] .turn-say p:nth-child(2),
-.turn[data-step="2"] .turn-say p:nth-child(3) {
-  opacity: 1;
-  transform: none;
-}
-.turn[data-step="1"] .turn-say p:nth-child(1),
-.turn[data-step="2"] .turn-say p:nth-child(-n + 2) {
-  transform: translate3d(0, -26px, 0);
-  transition-duration: 0.2s, 0.2s;
-}
-/* Why there is a year missing. */
-.turn-say small {
-  display: block;
-  max-width: 34ch;
-  margin-top: 14px;
-  font-size: 1.0625rem;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-}
+/* The competitions page: every result with its photos, then two finals in an arena at night. */
 
 /* ---------- two finals ---------- */
 .arena {
   --deep: #1d0700 !important;
   --line: rgb(255 255 255 / 0.24);
 }
-/* One hall with two lamps, so nothing changes where one part ends and the next begins. */
 .arena::before {
   background: radial-gradient(ellipse 78% 46% at 70% 40%, color-mix(in oklab, var(--key) 14%, var(--mid)) 0%, var(--mid) 26%, transparent 100%);
 }
-.arena::after {
-  mask-image: linear-gradient(transparent, #000 240px);
-}
-.arena-rest {
-  padding-top: clamp(24px, 3vw, 48px);
-}
-.arena-rest::before {
-  background:
-    radial-gradient(ellipse 80% 24% at 16% 24%, color-mix(in oklab, var(--key) 14%, var(--mid)) 0%, var(--mid) 26%, transparent 100%),
-    radial-gradient(ellipse 80% 26% at 84% 70%, color-mix(in oklab, var(--key) 8%, var(--mid)) 0%, var(--mid) 20%, transparent 100%);
+.arena .h2 {
+  margin-bottom: clamp(28px, 3vw, 48px);
 }
 .duel {
   --roll: 1;
@@ -175,9 +28,9 @@
 .duel-years > button,
 .duel-lit > span {
   display: grid;
-  gap: 1px;
-  min-height: 62px;
-  padding: 11px 18px 12px;
+  align-items: center;
+  min-height: 54px;
+  padding: 8px 18px;
   text-align: left;
   line-height: 1.3;
 }
@@ -193,7 +46,7 @@
 }
 .duel-lit > span {
   min-height: 0;
-  padding: 7px 14px 8px;
+  padding: 4px 14px;
 }
 .duel :is(button, .screen):focus-visible {
   border-radius: 14px;
@@ -216,36 +69,21 @@
   line-height: 1;
   letter-spacing: -0.045em;
 }
-.board-out,
-.board-in {
-  grid-row: 1;
-  align-self: end;
+/* Both years’ names lie on top of each other. The one that is in front shows. */
+.board-name {
+  display: grid;
+  align-items: end;
+}
+.board-name > span {
+  grid-area: 1 / 1;
   max-width: 5.6em;
+  --off: calc(var(--t) - var(--i));
+  opacity: calc(1 - max(var(--off), -1 * var(--off)) * 2.4);
+  transform: translate3d(calc(var(--off) * -16%), 0, 0);
 }
-.board-out {
-  opacity: calc(1 - var(--t) * 2.4);
-  transform: translate3d(calc(var(--t) * -12%), 0, 0);
-}
-.board-in {
-  grid-column: 2;
-  justify-self: end;
-  opacity: calc(var(--t) * 2.4 - 1.4);
-  transform: translate3d(calc((1 - var(--t)) * 24%), 0, 0);
-}
-.board-turn {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  top: 0;
-  height: 2em;
-  display: flex;
-  align-items: end;
-  transform: translate3d(calc((1 - var(--t)) * (100cqw - 100%)), 0, 0);
-}
-.board-out {
-  min-height: 2em;
-  display: flex;
-  align-items: end;
+.board-name:nth-child(2) {
+  justify-items: end;
+  text-align: right;
 }
 .board-score {
   grid-area: 2 / 1 / auto / -1;
@@ -401,7 +239,7 @@
   font-variant-numeric: tabular-nums;
 }
 .final-side li strong {
-  display: block;
+  font-weight: 500;
 }
 
 /* ---------- the broadcast, from first minute to last ---------- */
@@ -482,6 +320,13 @@
   gap: clamp(72px, 20vw, 96px) 0;
   margin-top: clamp(48px, 5vw, 88px);
 }
+.wins + .wins-more {
+  max-width: 18ch;
+  margin-top: clamp(88px, 11vw, 176px);
+}
+.wins:first-child {
+  margin-top: 0;
+}
 .win {
   display: grid;
   gap: 26px;
@@ -500,9 +345,6 @@
   line-height: 0.84;
   letter-spacing: -0.06em;
   margin-left: -0.05em;
-}
-.arena .win-rank {
-  color: var(--label);
 }
 .win-event {
   margin-bottom: 2px;
@@ -594,16 +436,11 @@
     column-gap: 3cqw;
     margin-top: 40px;
   }
-  .board-in {
+  .board-name {
+    margin-bottom: 0.1em;
+  }
+  .board-name:nth-child(2) {
     grid-column: 3;
-    margin-bottom: 0.1em;
-  }
-  .board-out {
-    margin-bottom: 0.1em;
-  }
-  .board-turn {
-    top: auto;
-    bottom: 0.1em;
   }
   .board-score {
     grid-area: 1 / 2;
@@ -675,27 +512,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .turn,
-  .turn-pin {
-    height: auto;
-    min-height: 0;
-  }
-  .turn-pin {
-    position: relative;
-    min-height: 86svh;
-  }
-  .turn-say {
-    grid-auto-flow: row;
-    gap: 12px 40px;
-  }
-  .turn-say p {
-    grid-area: auto;
-    max-width: 26ch;
-    font-size: clamp(1.25rem, 2vw, 1.75rem);
-    line-height: 1.2;
-    opacity: 1 !important;
-    transform: none !important;
-  }
   .final {
     opacity: 1;
   }
@@ -708,11 +524,5 @@
   .tape-head,
   .tape-head span {
     transition: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) and (min-width: 761px) {
-  .turn-say {
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 40px;
   }
 }

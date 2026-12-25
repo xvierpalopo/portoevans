@@ -86,7 +86,7 @@ export const story = z
       photos: [
         { src: "/assets/people/rektorat-ui-2026.webp", width: 720, height: 1280, alt: { id: "Berjaket kuning UI di depan gedung Rektorat", en: "In the yellow UI jacket in front of the Rektorat building" }, caption: { id: "Rektorat UI, Depok.", en: "The Rektorat, UI Depok." } },
         { src: "/assets/people/pmb-ui-2026.webp", width: 1800, height: 1350, alt: { id: "Mahasiswa baru berkemeja putih berkerumun di aula, satu orang mengangkat buku Mantappu Jiwa", en: "New students in white shirts crowded together in a hall, one of them holding up Mantappu Jiwa" }, caption: { id: "PMB UI, waktu Jerome Polin datang.", en: "New student days at UI, when Jerome Polin came by." } },
-        { src: "/assets/people/oh-fasilkom-2026-staff.webp", width: 1350, height: 1800, alt: { id: "Empat belas staf OH Fasilkom UI 2026 di depan layar Welcoming Staff", en: "Fourteen OH Fasilkom UI 2026 staff in front of the Welcoming Staff screen" }, caption: { id: "Staf OH Fasilkom 2026.", en: "OH Fasilkom 2026 staff." } },
+        { src: "/assets/people/oh-fasilkom-2026-staff.webp", width: 1350, height: 1800, alt: { id: "Empat belas staff OH Fasilkom UI 2026 di depan layar Welcoming Staff", en: "Fourteen OH Fasilkom UI 2026 staff in front of the Welcoming Staff screen" }, caption: { id: "DnC OH Fasilkom UI 2026", en: "DnC OH Fasilkom UI 2026" } },
       ],
     },
   });

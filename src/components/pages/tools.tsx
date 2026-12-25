@@ -25,9 +25,6 @@ export const ToolsPage = () => (
                     <Chip item={item} />
                   </span>
                   <h3>{item.name}</h3>
-                  <p>
-                    <T v={item.use} />
-                  </p>
                 </li>
               ))}
             </ul>
@@ -41,19 +38,11 @@ export const ToolsPage = () => (
         <h2 className="lead">
           <T v={tools.languagesTitle} />
         </h2>
-        <p className="h2 tongues-say">
-          <T v={tools.languagesText} />
-        </p>
-        <dl>
-          {tools.languages.map((l) => (
-            <div key={l.name}>
-              <dt>{l.name}</dt>
-              <dd>
-                <T v={l.use} />
-              </dd>
-            </div>
+        <ul>
+          {tools.languages.map((name) => (
+            <li key={name}>{name}</li>
           ))}
-        </dl>
+        </ul>
       </div>
     </Lit>
   </Page>

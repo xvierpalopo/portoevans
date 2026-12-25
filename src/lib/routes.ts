@@ -3,7 +3,7 @@ import type { Both, Lang } from "@/content/both";
 const paths = {
   home: { id: "/", en: "/en" },
   work: { id: "/karya", en: "/en/work" },
-  esports: { id: "/esports", en: "/en/esports" },
+  esports: { id: "/lomba", en: "/en/competitions" },
   story: { id: "/cerita", en: "/en/story" },
   degree: { id: "/jurusan", en: "/en/degree" },
   tools: { id: "/alat", en: "/en/tools" },

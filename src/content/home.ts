@@ -8,6 +8,7 @@ export const home = z
     picks: z.array(z.object({ slug: text, hint: both })).length(5),
     see: both,
     film: z.object({ title: both, text: both, more: both, sound: z.object({ on: both, off: both }) }),
+    /** `more` also closes the list on the competitions page. */
     wins: z.object({ title: both, text: both, more: both, link: both }),
     story: z.object({ title: both, text: z.array(both), link: both }),
     degree: z.object({ text: both, link: both }),
@@ -34,9 +35,9 @@ export const home = z
     },
     wins: {
       title: { id: "Menang, kalah, ikut lagi", en: "Won some, lost some, signed up again" },
-      text: { id: "Dari yang terbaru. Kosayu Olympic League (KOL) itu POR, Pekan Olahraga SMA Kolese Santo Yusup.", en: "Newest first. Kosayu Olympic League (KOL) is the sports week at SMA Kolese Santo Yusup, my senior high school." },
-      more: { id: "Masih banyak lomba lain yang saya ikuti tapi nggak ditulis di sini.", en: "I entered plenty of others that aren’t on this list." },
-      link: { id: "Cerita esports lengkapnya", en: "The full esports story" },
+      text: { id: "Dari yang terbaru.", en: "Newest first." },
+      more: { id: "Masih banyak lomba lain yang nggak sempat saya masukkan.", en: "There are plenty more I haven’t had time to add." },
+      link: { id: "Lihat foto dan videonya", en: "See the photos and videos" },
     },
     story: {
       title: { id: "Dipanggil Palopo", en: "They call me Palopo" },
@@ -47,7 +48,7 @@ export const home = z
       link: { id: "Baca cerita lengkapnya", en: "Read the whole story" },
     },
     degree: {
-      text: { id: "Sekarang saya angkatan pertama S1 Kecerdasan Artifisial UI. Matematika, perangkat keras, sampai proyek produknya disusun ulang buat AI.", en: "These days I’m in the first cohort of Universitas Indonesia’s AI degree. The maths, the hardware and the product work are all rebuilt around AI." },
+      text: { id: "Sekarang saya angkatan pertama S1 Kecerdasan Artifisial UI.", en: "These days I’m in the first cohort of Universitas Indonesia’s AI degree." },
       link: { id: "Bedanya sama Ilmu Komputer", en: "How it differs from computer science" },
     },
   });

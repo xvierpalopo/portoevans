@@ -92,13 +92,13 @@ export const objects = z.array(objectSchema).length(8).parse([
   {
     id: "trophy",
     name: { id: "Lomba", en: "Competitions" },
-    line: { id: "Kalah dari Spartan di final, dua tahun kemudian juara bareng mereka.", en: "Lost a final to Spartan, then won one with them two years later." },
+    line: { id: "Dari hackathon sampai Mobile Legends.", en: "From hackathons to Mobile Legends." },
     detail: {
-      id: "Itu Mobile Legends di Kosayu Olympic League, POR SMA saya, 2023 dan 2025. Ada juga juara 2 IRGL 2025, finalis Schematics NLC 2024, dan banyak lagi yang nggak saya tulis.",
-      en: "That was Mobile Legends at the Kosayu Olympic League, my school’s sports week, in 2023 and 2025. Also 2nd at IRGL 2025, a finalist at Schematics NLC 2024, and plenty I left out.",
+      id: "Top 10 STACK 2026, juara 2 IRGL 2025, juara 1 Stivofest 2025, dan masih banyak lagi.",
+      en: "Top 10 at STACK 2026, 2nd at IRGL 2025, 1st at Stivofest 2025, and plenty more.",
     },
     color: "#FFB067",
-    page: { to: "esports", label: { id: "Lihat ceritanya", en: "See the story" } },
+    page: { to: "esports", label: { id: "Lihat semuanya", en: "See them all" } },
     link: { href: "https://www.youtube.com/watch?v=_Jmmvy2YzdI", label: { id: "YouTube", en: "YouTube" } },
   },
   {
@@ -144,8 +144,8 @@ export const copy = ui.parse({
   },
   quote: { id: ["Cari spesialis?", "Bukan di sini."], en: ["If you need a specialist,", "look elsewhere."] },
   intro: {
-    id: "Saya Evans, mahasiswa AI di UI yang bikin aplikasi, rekam film, dan dua kali juara turnamen Mobile Legends.",
-    en: "I’m Evans, an AI student at Universitas Indonesia who builds apps, shoots films and has won two Mobile Legends tournaments.",
+    id: "Saya Evans, mahasiswa AI di UI yang bikin aplikasi, rekam film, dan ikut lomba.",
+    en: "I’m Evans, an AI student at Universitas Indonesia who builds apps, shoots films and enters competitions.",
   },
   hint: { id: "Tahan satu, lempar ke kepala saya. Ketuk buat lihat isinya.", en: "Hold one, throw it at my head. Tap to see what it is." },
   below: { id: "Gulir, isinya masih banyak", en: "Scroll, there’s a lot more" },

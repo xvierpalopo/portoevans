@@ -9,7 +9,6 @@ import { embedUrl, stillUrl, watchUrl, whenPlaying } from "@/lib/youtube";
 import { sfx } from "./head/sfx";
 import { Block } from "./lit";
 import { Play } from "./media";
-import { Reversal } from "./pages/reversal";
 import { Out, T, useSay } from "./site";
 
 type Match = (typeof finals)[number];
@@ -24,7 +23,7 @@ const clock = (s: number) => {
 
 /**
  * Two finals side by side. One number, --t, runs from the first (0) to the second (1) and turns everything with it:
- * the pictures slide, the score rolls and Spartan becomes Natraps. A finger, a button and the spring all write it.
+ * the pictures slide, the score rolls and the names change. A finger, a button and the spring all write it.
  */
 function useTurn(count: number) {
   const [index, setIndex] = useState(count - 1);
@@ -113,12 +112,9 @@ function useTurn(count: number) {
 }
 
 const Year = ({ match }: { match: Match }) => (
-  <>
-    <strong>
-      {match.year}: <T v={match.result} />
-    </strong>
-    <span>{match.nickname}</span>
-  </>
+  <strong>
+    {match.year}: <T v={match.result} />
+  </strong>
 );
 
 /** A digit on a drum. It rolls through every number between the two scores. */
@@ -134,7 +130,6 @@ const Digit = ({ from, to }: { from: string; to: string }) => (
 
 export function MatchReel({ matches, words }: { matches: Match[]; words: Words }) {
   const { index, root, view, go, touch } = useTurn(matches.length);
-  const [before, after] = matches as [Match, Match];
   const scores = matches.map((m) => m.score.split("–")) as [string[], string[]];
 
   // The score rolls up from nothing the first time it is seen. Until then, and without scripts, it is simply there.
@@ -182,13 +177,17 @@ export function MatchReel({ matches, words }: { matches: Match[]; words: Words }
         <p className="sr-only">
           {matches[index]!.team} {matches[index]!.score} {matches[index]!.opponent}
         </p>
-        {/* Evans’ team on the left, the other one on the right. Spartan crosses over between the two years. */}
+        {/* Evans’ team on the left, the other one on the right. */}
         <div className="board" aria-hidden="true">
-          <span className="board-out">{before.team}</span>
-          <span className="board-in">{after.opponent}</span>
-          <span className="board-turn">
-            <Reversal />
-          </span>
+          {(["team", "opponent"] as const).map((side) => (
+            <span key={side} className="board-name">
+              {matches.map((match, i) => (
+                <span key={match.year} style={{ "--i": i } as CSSProperties}>
+                  {match[side]}
+                </span>
+              ))}
+            </span>
+          ))}
           <div className="board-score">
             <Digit from={scores[0][0]!} to={scores[1][0]!} />
             <i>–</i>
@@ -351,9 +350,6 @@ function Final({ match, words, side, live }: { match: Match; words: Words; side:
         </div>
       </div>
       <div className="final-side">
-        <p className="lead">
-          <T v={match.summary} />
-        </p>
         {match.casts.length > 1 ? (
           <div role="group" className="final-casts">
             {match.casts.map((c, i) => (
@@ -368,12 +364,9 @@ function Final({ match, words, side, live }: { match: Match; words: Words; side:
             <li key={m.at}>
               <button type="button" aria-pressed={take?.at === m.at} onClick={() => play(m.at)}>
                 <span>{clock(m.at)}</span>
-                <span>
-                  <strong>
-                    <T v={m.label} />
-                  </strong>
-                  <T v={m.note} />
-                </span>
+                <strong>
+                  <T v={m.label} />
+                </strong>
               </button>
             </li>
           ))}

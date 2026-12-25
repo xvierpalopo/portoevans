@@ -5,8 +5,15 @@ export const site = z
   .object({
     email: z.email(),
     links: z.array(z.object({ label: text, href: https })),
-    nav: z.array(z.object({ to: z.enum(["work", "esports", "story", "degree", "tools"]), label: both })),
+    /** “Karya” is left out: the projects are on Home, and the full list is linked under them. */
+    nav: z.array(z.object({ to: z.enum(["esports", "story", "degree", "tools"]), label: both })),
     contact: z.object({ title: both, text: both, button: both }),
+    /** What the sound button plays. `start` is in seconds. */
+    song: z.object({ title: text, by: text, video: z.string().length(11), start: z.number() }),
+    /** The question on the loading screen. */
+    ask: both,
+    withSong: both,
+    noSong: both,
     menu: both,
     close: both,
     home: both,
@@ -28,8 +35,7 @@ export const site = z
       { label: "GitHub", href: "https://github.com/xvierpalopo" },
     ],
     nav: [
-      { to: "work", label: { id: "Karya", en: "Work" } },
-      { to: "esports", label: same("Esports") },
+      { to: "esports", label: { id: "Lomba", en: "Competitions" } },
       { to: "story", label: { id: "Cerita", en: "Story" } },
       { to: "degree", label: { id: "Jurusan", en: "Degree" } },
       { to: "tools", label: { id: "Alat", en: "Tools" } },
@@ -39,6 +45,11 @@ export const site = z
       text: { id: "Soal proyek, lomba, video, atau tanya-tanya jurusan. DM Instagram atau email, dua-duanya boleh.", en: "About a project, a competition, a video, or what the degree is like. Instagram or email, either works." },
       button: { id: "Kirim email", en: "Send an email" },
     },
+    // RADWIMPS’ own upload. The choir comes in at 4:43. From 3:50, the start of a phrase, that is 52 seconds away.
+    song: { title: "Grand Escape", by: "RADWIMPS feat. Toko Miura", video: "saDmN2f3HI0", start: 230 },
+    ask: { id: "Mau ditemani lagu?", en: "Want some music with that?" },
+    withSong: { id: "Pakai lagu", en: "Yes, play it" },
+    noSong: { id: "Tanpa lagu", en: "No music" },
     menu: same("Menu"),
     close: { id: "Tutup", en: "Close" },
     home: { id: "Depan", en: "Home" },

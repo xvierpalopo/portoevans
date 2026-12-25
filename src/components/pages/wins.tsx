@@ -10,9 +10,6 @@ import { T, useSay } from "../site";
 
 type Result = (typeof results)[number];
 
-/** The longest piece of a rank that has to stay on one line. The stylesheet makes it as big as that allows. */
-const longest = (rank: string) => Math.max(...rank.split(" (").map((piece) => piece.length));
-
 const shapeOf = ({ photos: [first, second] }: Result) => (!first ? "type" : second ? "pair" : first.height > first.width ? "tall" : "wide");
 
 /** Results with the photos that go with them, whole and as large as they can be. All of them open in one viewer. */
@@ -26,7 +23,8 @@ export function Wins({ rows, words }: { rows: Result[]; words: PhotoWords }) {
       {rows.map((r) => (
         <article key={r.event} className="win" data-shape={shapeOf(r)}>
           <div className="win-text">
-            <h3 className="win-rank" style={{ "--len": longest(say(r.rank)) } as CSSProperties}>
+            {/* The rank stays on one line, as big as its length allows. */}
+            <h3 className="win-rank" style={{ "--len": say(r.rank).length } as CSSProperties}>
               <T v={r.rank} />
             </h3>
             <div>
