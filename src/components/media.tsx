@@ -1,11 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Both } from "@/content/both";
-import { PHONE, REDUCED, useMedia } from "@/lib/use-media";
-import { embedUrl, whenPlaying } from "@/lib/youtube";
-import { T, useSay, useSite } from "./site";
+import { T, useSay } from "./site";
 
 type Shape = { width: number; height: number };
 
@@ -21,99 +18,6 @@ export function Photo({ src, width, height, alt, caption, sizes = "(max-width: 7
         </figcaption>
       ) : null}
     </figure>
-  );
-}
-
-type ClipProps = Shape & {
-  video: string;
-  poster: string;
-  /** The phone version, 9:16. */
-  tall?: { video: string; poster: string };
-  alt: Both;
-  caption?: Both;
-};
-
-/** A silent loop. It plays while it is on screen, and a tap pauses it. */
-export function Clip({ video, poster, tall, width, height, alt, caption }: ClipProps) {
-  const say = useSay();
-  const { words } = useSite();
-  const player = useRef<HTMLVideoElement>(null);
-  const reduced = useMedia(REDUCED);
-  const phone = useMedia(PHONE);
-  const [stopped, setStopped] = useState(false);
-  const [near, setNear] = useState(false);
-  const box = useRef<HTMLButtonElement>(null);
-  const use = phone && tall ? tall : { video, poster };
-  const halted = stopped !== reduced;
-
-  useEffect(() => {
-    const io = new IntersectionObserver(([entry]) => entry?.isIntersecting && setNear(true), { rootMargin: "400px" });
-    io.observe(box.current!);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const el = player.current;
-    if (!el) return;
-    if (halted) return el.pause();
-    const io = new IntersectionObserver(([entry]) => (entry?.isIntersecting ? void el.play().catch(() => {}) : el.pause()), { threshold: 0.25 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [near, halted, use.video]);
-
-  return (
-    <figure className="media">
-      <button
-        ref={box}
-        type="button"
-        className="clip"
-        data-tall={tall ? "" : undefined}
-        style={{ "--ratio": `${width} / ${height}` } as CSSProperties}
-        aria-label={`${say(halted ? words.play : words.pause)}: ${say(alt)}`}
-        onClick={() => setStopped(!stopped)}
-      >
-        <picture>
-          {tall ? <source media={PHONE} srcSet={tall.poster} /> : null}
-          {/* A plain img, because next/image has no art direction. */}
-          <img src={poster} alt="" loading="lazy" decoding="async" />
-        </picture>
-        {near ? <video key={use.video} ref={player} src={use.video} poster={use.poster} muted loop playsInline preload="metadata" /> : null}
-      </button>
-      {caption ? (
-        <figcaption>
-          <T v={caption} />
-        </figcaption>
-      ) : null}
-    </figure>
-  );
-}
-
-/** One film from YouTube. The still is ours, the player loads after a tap. */
-export function Film({ video, still, title, label, at = 0 }: { video: string; still: string; title: Both; label: Both; at?: number }) {
-  const say = useSay();
-  const [take, setTake] = useState(false);
-  const [moving, setMoving] = useState(false);
-  return (
-    <div className="screen" data-moving={moving || undefined}>
-      <Image src={still} alt="" fill sizes="(max-width: 760px) 100vw, 90vw" />
-      {take ? (
-        <iframe
-          src={embedUrl(video, at)}
-          title={say(title)}
-          onLoad={(event) => whenPlaying(event.currentTarget, () => setMoving(true))}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-        />
-      ) : (
-        <button type="button" className="screen-play" onClick={() => setTake(true)}>
-          <span className="btn">
-            <Play />
-            <T v={label} />
-          </span>
-        </button>
-      )}
-    </div>
   );
 }
 

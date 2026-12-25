@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { asset, both, hex, photo, text } from "./both";
+import { asset, both, photo, text } from "./both";
 
 const moment = z.object({ poster: asset, video: asset.optional(), width: z.number(), height: z.number(), alt: both, title: both, text: both });
 
@@ -11,12 +11,12 @@ export const story = z
     photo: photo.omit({ caption: true }),
     /** The three cities in the order he lived in them, at their real coordinates. */
     route: z.array(z.object({ id: text, name: text, lat: z.number(), lon: z.number(), why: both })).length(3),
-    palopo: z.object({ color: hex, text: z.array(both), foodTitle: both, dishes: z.array(z.object({ name: text, text: both })).length(3) }),
+    palopo: z.object({ text: z.array(both), foodTitle: both, dishes: z.array(z.object({ name: text, text: both })).length(3) }),
     turn: z.object({ title: both, had: z.array(both).length(4), hadLabel: both, missing: z.array(both).length(2), missingLabel: both, text: z.array(both) }),
-    exam: z.object({ color: hex, title: both, text: both, marks: z.array(z.object({ value: both, label: both })).length(2), source: both, moments: z.array(moment).length(3) }),
+    exam: z.object({ title: both, text: both, marks: z.array(z.object({ value: both, label: both })).length(2), source: both, moments: z.array(moment).length(3) }),
     before: z.object({ title: both, text: both, photo: moment }),
-    school: z.object({ color: hex, title: both, text: z.array(both), photos: z.array(photo) }),
-    now: z.object({ color: hex, title: both, text: z.array(both), photos: z.array(photo).min(1) }),
+    school: z.object({ title: both, text: z.array(both), photos: z.array(photo) }),
+    now: z.object({ title: both, text: z.array(both), photos: z.array(photo).min(1) }),
   })
   .parse({
     tab: { id: "Cerita Evans Kano", en: "The story of Evans Kano" },
@@ -29,7 +29,6 @@ export const story = z
       { id: "depok", name: "Depok", lat: -6.36, lon: 106.83, why: { id: "2026, buat kuliah AI", en: "2026, for the AI degree" } },
     ],
     palopo: {
-      color: "#FFC2CC",
       text: [
         { id: "Saya dari Palopo, kota di Sulawesi Selatan. Tahun 2023 saya pindah ke Malang buat SMA di Kolese Santo Yusup.", en: "I’m from Palopo, a city in South Sulawesi. In 2023 I moved to Malang for senior high at Kolese Santo Yusup." },
         { id: "Hampir nggak ada yang tahu Palopo itu di mana. Daripada jelasin terus, saya terima aja dipanggil Palopo. Sampai sekarang namanya masih kepakai di GitHub saya, xvierpalopo.", en: "Hardly anyone knew where that was. Rather than keep explaining, I let people call me Palopo. The name still lives in my GitHub handle, xvierpalopo." },
@@ -53,7 +52,6 @@ export const story = z
       ],
     },
     exam: {
-      color: "#8CCBF7",
       title: { id: "Satu ujian buat masuk", en: "One exam to get in" },
       text: { id: "Kelas 12 saya les di PROSUS INTEN dan ngejar semuanya dari awal: matematika, bahasa, sampai biologi dari jurnal. Try out demi try out, posisinya naik. Tahun 2026 saya masuk Universitas Indonesia.", en: "In 12th grade I took extra classes at PROSUS INTEN and started everything over: maths, languages, even biology out of a journal. Mock exam after mock exam, the ranking climbed. In 2026 I got into Universitas Indonesia." },
       marks: [
@@ -73,7 +71,6 @@ export const story = z
       photo: { poster: "/assets/photos/trophies.webp", width: 1092, height: 1092, alt: { id: "Tumpukan piala, medali, dan kartu peserta lomba matematika", en: "A pile of trophies, medals and badges from maths competitions" }, title: { id: "Juni 2023", en: "June 2023" }, text: { id: "Foto sendiri.", en: "My own photo." } },
     },
     school: {
-      color: "#A9D98B",
       title: { id: "Pegang kamera di OSIS", en: "Behind the camera at school" },
       text: [
         { id: "Di SMA saya anak Sekbid 3 OSIS, jadi ketua multimedia dan dokumentasi buat Artfest dan MPLS. Teaser Through The Clock datangnya dari situ.", en: "On the student council I was in section 3 and led multimedia and documentation for Artfest and new student orientation. The Through The Clock teaser came out of that." },
@@ -85,7 +82,6 @@ export const story = z
       ],
     },
     now: {
-      color: "#FFD21F",
       title: { id: "Sekarang", en: "Now" },
       text: [
         { id: "Saya angkatan pertama S1 Kecerdasan Artifisial di Fasilkom UI. Sambil kuliah saya garap ToolMate versi kedua, yang harus jalan dengan teknisi dan pembayaran beneran.", en: "I’m in the first cohort of the Artificial Intelligence degree at Universitas Indonesia. On the side there’s the second version of ToolMate, the one that has to run with real technicians and real payments." },

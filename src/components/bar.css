@@ -1,56 +1,31 @@
-/*
- * The sound button. A speaker, and beside it three small bars that move only while there is something to hear. Off, they
- * shrink to dots and a line crosses the speaker. Everything is a transform, so the button never changes size.
- */
+/* The sound button. Off: a cross. On: three bars that follow the music. */
 .bar-sound svg {
   overflow: visible;
-}
-.bar-sound line {
-  stroke: currentColor;
-  stroke-width: 2.4;
   stroke-linecap: round;
 }
-/* The line across the speaker, with a rim in the page colour so it reads on top of it. */
-.bar-sound g {
-  transform-origin: 7px 10px;
-  transition: transform 0.45s var(--ease-out);
-}
-.bar-sound g line:first-child {
-  stroke: var(--ground);
-  stroke-width: 5.4;
-}
-.bar-sound g line:last-child {
-  stroke-width: 1.8;
-}
-.bar-sound[aria-pressed="true"] g {
-  transform: rotate(-24deg) scale(0);
-}
 .bar-sound .level {
+  stroke: currentColor;
+  stroke-width: 2.1;
+  transform: scaleY(var(--rest));
   transform-box: fill-box;
   transform-origin: center;
-  transform: scaleY(var(--rest));
-  transition: transform 0.45s var(--ease-out);
+  opacity: 0;
+  transition: opacity 0.25s;
 }
-.bar-sound[aria-pressed="false"] .level {
-  transform: scaleY(var(--dot));
+.bar-mute {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.4s var(--spring),
+    opacity 0.2s;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .bar-sound[aria-pressed="true"] .level {
-    animation: level var(--pace) 0.4s ease-in-out infinite alternate backwards;
-  }
+.bar-sound[aria-pressed="true"] .level {
+  opacity: 1;
 }
-/* Starts and ends at the height it rests at, so switching on has no jump. */
-@keyframes level {
-  0% {
-    transform: scaleY(var(--rest));
-  }
-  35% {
-    transform: scaleY(0.95);
-  }
-  70% {
-    transform: scaleY(0.22);
-  }
-  100% {
-    transform: scaleY(0.7);
-  }
+.bar-sound[aria-pressed="true"] .bar-mute {
+  opacity: 0;
+  transform: scale(0.3) rotate(45deg);
 }

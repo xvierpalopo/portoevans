@@ -1,0 +1,140 @@
+/* The projects on Home: one studio that holds still while the page scrolls through it. */
+.show {
+  position: relative;
+  height: calc(var(--n) * 95svh);
+  background: var(--deep);
+  color: #fff;
+}
+.show-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  padding-inline: var(--margin);
+  overflow: clip;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.show-pin[data-held] {
+  cursor: grabbing;
+}
+.show-pin::after {
+  opacity: 0.28;
+}
+.show-pin > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.show[data-ready] .show-pin > canvas {
+  opacity: 1;
+}
+/* The real link over the block. The scene keeps it in place. */
+.show-door {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 20px;
+  visibility: hidden;
+  -webkit-user-drag: none;
+}
+.show-act {
+  position: absolute;
+  inset: auto var(--margin) max(28px, env(safe-area-inset-bottom)) var(--margin);
+  display: grid;
+  gap: 16px;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.18s,
+    transform 0.18s,
+    visibility 0s 0.18s;
+  pointer-events: none;
+}
+.show-act[data-on],
+.show-door[data-on] {
+  visibility: visible;
+}
+.show-act[data-on] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s 0.12s,
+    transform 0.7s 0.1s var(--ease-out),
+    visibility 0s;
+}
+.show-act :is(a, .soon) {
+  pointer-events: auto;
+}
+.show-act .lead {
+  max-width: 24ch;
+  font-weight: 500;
+}
+.show-act p + p {
+  max-width: 36ch;
+  margin-top: 8px;
+}
+/* The painted name is this heading. It stays in the page for readers and search. */
+.show[data-ready] .show-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.show-rail {
+  position: absolute;
+  right: calc(var(--margin) - 10px);
+  bottom: max(28px, env(safe-area-inset-bottom));
+  display: none;
+}
+@media (min-width: 761px) {
+  .show-act {
+    right: auto;
+    width: min(34vw, 460px);
+    bottom: clamp(36px, 6vh, 64px);
+  }
+  .show-rail {
+    display: flex;
+    gap: 2px;
+    bottom: clamp(36px, 6vh, 64px);
+  }
+  .show-rail button {
+    min-height: 46px;
+    padding-inline: 10px;
+    font-weight: 500;
+    opacity: 0.66;
+    transition:
+      opacity 0.2s,
+      transform 0.5s var(--spring);
+  }
+  .show-rail button:hover {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+  .show-rail [aria-current] {
+    opacity: 1;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .show-rail {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .show-act {
+    gap: 14px;
+  }
+  .show-act .row {
+    flex-wrap: nowrap;
+  }
+}

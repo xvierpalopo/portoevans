@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { T, useSay, useSite } from "@/components/site";
 import type { degree } from "@/content/degree";
+import { Flick, springs } from "@/lib/spring";
 import { REDUCED } from "@/lib/use-media";
 
 /** A value and its derivative, carried together. This is forward-mode automatic differentiation. */
@@ -13,24 +14,48 @@ const plus = (a: Dual, b: Dual): Dual => [a[0] + b[0], a[1] + b[1]];
 /** f(x) = sin x + ½ sin(2.3x) */
 const f = (x: number) => plus(sin([x, 1]), scale(sin(scale([x, 1], 2.3)), 0.5));
 
-const W = 640;
-const H = 400;
-const SPAN = 9;
-const STEPS = 160;
+const STEPS = 200;
+/** The line climbs from here, so it stays clear of the number in the upper left corner. */
+const START = 0.75;
 /** A thousand times closer. */
 const MOST = 3;
 const tidy = (v: number) => (v >= 0.01 ? v.toFixed(2) : v.toExponential(0).replace(/e-(\d+)/, " × 10⁻$1").replace(/\d+$/, (n) => [...n].map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(c)]).join("")));
+
+/** Squared paper at one scale. It fades in once its squares are big enough to see, so zooming never runs out of paper. */
+function squares(at: number, y: number, unit: number, w: number, h: number, level: number) {
+  const size = unit / 10 ** level;
+  if (size < 14 || size > w * 3) return null;
+  const left = w / 2 - (at / 10 ** -level - Math.floor(at / 10 ** -level)) * size;
+  const top = h / 2 + (y / 10 ** -level - Math.floor(y / 10 ** -level)) * size;
+  let d = "";
+  for (let x = left - Math.ceil(left / size) * size; x < w; x += size) d += `M${x.toFixed(1)} 0V${h}`;
+  for (let v = top - Math.ceil(top / size) * size; v < h; v += size) d += `M0 ${v.toFixed(1)}H${w}`;
+  return <path key={level} d={d} className="bend-grid" style={{ opacity: Math.min(1, (size - 14) / 160) }} />;
+}
 
 /** The first idea of the calculus course: zoom into a curve and it turns into its own tangent. Scrolling zooms, and so does a hand. */
 export function Tangent({ words }: { words: (typeof degree)["zoom"] }) {
   const say = useSay();
   const { lang } = useSite();
-  const grab = useRef<{ x: number; at: number } | null>(null);
-  const [at, setAt] = useState(1.1);
+  const grab = useRef<{ x: number; at: number; flick: Flick } | null>(null);
+  const [at, setAt] = useState(START);
   const [power, setPower] = useState(0);
+  const [{ w, h }, setSize] = useState({ w: 1440, h: 900 });
   const track = useRef<HTMLDivElement>(null);
+  const picture = useRef<SVGSVGElement>(null);
   /** Someone has the slider or the picture. Scrolling leaves it alone until they have gone past. */
   const held = useRef(false);
+  const glide = useRef<ReturnType<typeof springs<"x">> | null>(null);
+
+  useEffect(() => {
+    const watch = new ResizeObserver(([entry]) => setSize({ w: entry!.contentRect.width, h: entry!.contentRect.height }));
+    watch.observe(picture.current!);
+    const slide = (glide.current = springs({ x: [START, { response: 0.9, damping: 1 }] }, ({ x }) => setAt(x)));
+    return () => {
+      watch.disconnect();
+      slide.stop();
+    };
+  }, []);
 
   // The picture stands still for a moment while the page goes by, and that distance is the zoom.
   useEffect(() => {
@@ -69,51 +94,61 @@ export function Tangent({ words }: { words: (typeof degree)["zoom"] }) {
 
   const number = (v: string) => (lang === "id" ? v.replace(".", ",") : v).replace(/^-/, "−");
   const zoom = 10 ** power;
-  const unit = (W / SPAN) * zoom;
+  const unit = (w / (w > 760 ? 9 : 5)) * zoom;
   const [y, slope] = f(at);
-
   const curve = Array.from({ length: STEPS + 1 }, (_, i) => {
-    const px = (i / STEPS) * W;
-    const x = at + (px - W / 2) / unit;
-    return `${i ? "L" : "M"}${px.toFixed(1)} ${(H / 2 - (f(x)[0] - y) * unit).toFixed(2)}`;
+    const px = (i / STEPS) * w;
+    return `${i ? "L" : "M"}${px.toFixed(1)} ${(h / 2 - (f(at + (px - w / 2) / unit)[0] - y) * unit).toFixed(2)}`;
   }).join("");
-  const rise = (W / 2) * slope;
-  const reach = W / 2 / unit;
+  const rise = (w / 2) * slope;
+  const reach = w / 2 / unit;
   const gap = Math.max(Math.abs(f(at + reach)[0] - (y + slope * reach)), Math.abs(f(at - reach)[0] - (y - slope * reach)));
+  const inside = (x: number) => Math.min(9, Math.max(-9, x));
 
-  const move = (event: PointerEvent<SVGSVGElement>) => {
-    if (!grab.current) return;
-    // The drawing fills its frame, so its own scale says how far a finger went.
-    const dx = (event.clientX - grab.current.x) / event.currentTarget.getScreenCTM()!.a;
-    setAt(Math.min(9, Math.max(-9, grab.current.at - dx / unit)));
+  const drop = (event: PointerEvent) => {
+    const from = grab.current;
+    grab.current = null;
+    if (!from) return;
+    from.flick.add(event.nativeEvent);
+    const speed = -from.flick.speed(event.nativeEvent.timeStamp).x / unit;
+    glide.current?.to({ x: inside(at + speed * 0.28) }, { x: speed });
   };
 
   return (
-    <div ref={track} className="tangent-track">
-      <figure className="tangent">
+    <div ref={track} className="bend-track">
+      <figure className="bend-pin">
         <svg
-          viewBox={`0 0 ${W} ${H}`}
-          preserveAspectRatio="xMidYMid slice"
+          ref={picture}
           role="img"
           aria-label={say(words.alt)}
           onPointerDown={(event) => {
             event.currentTarget.setPointerCapture(event.pointerId);
             held.current = true;
-            grab.current = { x: event.clientX, at };
+            glide.current?.stop();
+            grab.current = { x: event.clientX, at, flick: new Flick() };
+            grab.current.flick.add(event.nativeEvent);
           }}
-          onPointerMove={move}
-          onPointerUp={() => (grab.current = null)}
+          onPointerMove={(event) => {
+            const from = grab.current;
+            if (!from) return;
+            from.flick.add(event.nativeEvent);
+            glide.current?.set({ x: inside(from.at - (event.clientX - from.x) / unit) });
+          }}
+          onPointerUp={drop}
           onPointerCancel={() => (grab.current = null)}
         >
-          <path d={curve} className="tangent-curve" />
-          <path d={`M0 ${H / 2 + rise}L${W} ${H / 2 - rise}`} className="tangent-line" />
-          <circle cx={W / 2} cy={H / 2} r="8" />
+          {[0, 1, 2, 3, 4].map((level) => squares(at, y, unit, w, h, level))}
+          <path d={curve} className="bend-shade" />
+          <path d={`M0 ${h / 2 + rise}L${w} ${h / 2 - rise}`} className="bend-line" />
+          <path d={curve} className="bend-curve" />
+          <circle cx={w / 2} cy={h / 2} r="11" />
         </svg>
-        <figcaption>
+        <figcaption className="wrap">
           <label>
             <span>
-              <T v={words.label} /> {Math.round(zoom).toLocaleString(lang === "id" ? "id-ID" : "en-GB")}×
+              <T v={words.label} />
             </span>
+            <strong>{Math.round(zoom).toLocaleString(lang === "id" ? "id-ID" : "en-GB")}×</strong>
             <input
               type="range"
               min={0}
@@ -131,13 +166,13 @@ export function Tangent({ words }: { words: (typeof degree)["zoom"] }) {
             <div>
               <dt>
                 <T v={words.slope} />
-              </dt>{" "}
+              </dt>
               <dd>{number(slope.toFixed(3))}</dd>
             </div>
             <div>
               <dt>
                 <T v={words.gap} />
-              </dt>{" "}
+              </dt>
               <dd>{number(tidy(gap))}</dd>
             </div>
           </dl>

@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Both } from "@/content/both";
 import type { tools } from "@/content/tools";
 import { Flick } from "@/lib/spring";
 import { REDUCED, tick } from "@/lib/use-media";
-import { useSay } from "./site";
 import { sfx } from "./head/sfx";
+import { T, useSay } from "./site";
+import type { Desk } from "./studio/desk";
 
-type Tool = (typeof tools)["groups"][number]["items"][number];
+export type Tool = (typeof tools)["groups"][number]["items"][number];
 type Body = { el: HTMLElement; hx: number; hy: number; w: number; h: number; x: number; y: number; vx: number; vy: number; turn: number; spin: number; mass: number };
 
 /** The same feel as the objects on the first screen: a soft pull home, a little give when it arrives. */
@@ -18,11 +19,20 @@ const STEP = 1 / 120;
 /** After a throw things knock into each other for this many seconds. Then they slip past, so nobody blocks the way home. */
 const ROUGH = 0.75;
 
-/** Everything on one table. Pick a thing up, throw it, knock the others out of the way. They all go back to their places. */
-export function Table({ items, hint }: { items: Tool[]; hint: Both }) {
-  const say = useSay();
+/** What a tile carries: its logo, its model, or its name. */
+export const Chip = ({ item }: { item: Tool }) =>
+  item.icon ? (
+    <svg viewBox="0 0 24 24">
+      <use href={`/assets/icons/tools.svg#${item.icon}`} />
+    </svg>
+  ) : (
+    // The same break as on the tile in the scene.
+    <b>{item.mark ?? (item.name.length > 6 ? `${item.name.slice(0, 4)}\u200b${item.name.slice(4)}` : item.name)}</b>
+  );
+
+/** The desk without WebGL, on plain elements. Pick a tile up, throw it, knock the others out of the way. They all go back to their places. */
+function Table({ items, onPick }: { items: Tool[]; onPick: (index: number) => void }) {
   const list = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState<number | null>(null);
 
   useEffect(() => {
     const table = list.current!;
@@ -133,7 +143,7 @@ export function Table({ items, hint }: { items: Tool[]; hint: Both }) {
       held = { body, id: event.pointerId, dx: event.clientX - body.x, dy: event.clientY - body.y, flick: new Flick(), moved: false };
       held.flick.add(event);
       chip.dataset.held = "";
-      setShown(chips.indexOf(chip));
+      onPick(chips.indexOf(chip));
     };
     const move = (event: PointerEvent) => {
       if (!held || event.pointerId !== held.id) return;
@@ -194,37 +204,100 @@ export function Table({ items, hint }: { items: Tool[]; hint: Both }) {
       table.removeEventListener("pointercancel", lose);
       for (const el of chips) el.style.transform = "";
     };
-  }, []);
+  }, [onPick]);
+
+  return (
+    <div ref={list} className="bench" aria-hidden="true">
+      {items.map((item, i) => (
+        <span key={item.name} className="piece" data-thing={item.thing} style={{ "--face": item.face, "--ink": item.ink } as CSSProperties}>
+          <Chip item={item} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * The desk at the top of the page, seen from above. The tiles lie around the title. Tap one and the line underneath
+ * says what it is for; the list further down says the same for everyone who can’t see or reach them.
+ */
+export function Bench({ items, hint, tidy }: { items: Tool[]; hint: Both; tidy: Both }) {
+  const say = useSay();
+  const root = useRef<HTMLDivElement>(null);
+  const top = useRef<HTMLDivElement>(null);
+  const foot = useRef<HTMLDivElement>(null);
+  const engine = useRef<Desk | null>(null);
+  const [state, setState] = useState<"" | "ready" | "plain">("");
+  const [shown, setShown] = useState<number | null>(null);
+  const [messy, setMessy] = useState(false);
+  const pick = useCallback((index: number) => setShown(index), []);
+
+  useEffect(() => {
+    let gone = false;
+    const head = root.current!.closest("header")!;
+    // A new one every time: a canvas gives out only one context, and this effect can run twice.
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    top.current!.append(canvas);
+    void import("./studio/desk")
+      .then(({ mountDesk }) => {
+        if (gone) return null;
+        return mountDesk({
+          canvas,
+          pin: head,
+          words: { title: head.querySelector("h1")!, lead: head.querySelector<HTMLElement>(".lead")! },
+          foot: foot.current!,
+          pieces: items,
+          still: window.matchMedia(REDUCED).matches,
+          onPick: pick,
+          onMess: setMessy,
+        });
+      })
+      .then((made) => {
+        if (gone || !made) return made?.destroy();
+        engine.current = made;
+        setState("ready");
+      })
+      .catch((error: unknown) => {
+        console.info("The desk is drawn flat on this device.", error);
+        if (!gone) setState("plain");
+      });
+    return () => {
+      gone = true;
+      engine.current?.destroy();
+      engine.current = null;
+      canvas.remove();
+    };
+  }, [items, pick]);
 
   const tool = shown === null ? null : items[shown]!;
-  // The list under the table says the same in words, so readers of the page skip this.
   return (
-    <div className="bench" aria-hidden="true">
-      <div ref={list} className="bench-top">
-        {items.map((item, i) => (
-          <span key={item.name} className="piece" data-thing={item.thing} data-on={shown === i || undefined} style={{ "--i": i, "--a": ((i * 47) % 23) - 11, "--b": ((i * 31) % 17) - 8 } as CSSProperties}>
-            <span>
-              {item.icon ? (
-                <svg viewBox="0 0 24 24">
-                  <use href={`/assets/icons/tools.svg#${item.icon}`} />
-                </svg>
-              ) : (
-                <b>{item.mark ?? item.name[0]}</b>
-              )}
-              {item.thing ? <i /> : null}
+    <div ref={root} className="desk" data-state={state || undefined}>
+      <div ref={top} className="desk-top" />
+      {state === "plain" ? <Table items={items} onPick={pick} /> : null}
+      <div ref={foot} className="desk-foot wrap">
+        <p aria-hidden="true">
+          {tool ? (
+            <span key={tool.name}>
+              <strong>{tool.name}</strong> {say(tool.use)}
             </span>
-          </span>
-        ))}
+          ) : (
+            say(hint)
+          )}
+        </p>
+        <button
+          type="button"
+          className="btn btn-key"
+          data-on={messy || undefined}
+          tabIndex={messy ? 0 : -1}
+          onClick={() => {
+            engine.current?.tidy();
+            sfx.slide(-1);
+          }}
+        >
+          <T v={tidy} />
+        </button>
       </div>
-      <p className="bench-say">
-        {tool ? (
-          <span key={tool.name}>
-            <strong>{tool.name}.</strong> {say(tool.use)}
-          </span>
-        ) : (
-          say(hint)
-        )}
-      </p>
     </div>
   );
 }

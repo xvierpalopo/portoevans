@@ -1,469 +1,876 @@
-/* One trip, Palopo to Malang to Depok. The numbers for the camera come from journey.tsx. */
-.route-plan,
-.route-line {
-  fill: none;
-  stroke: var(--color-ink);
-  stroke-width: var(--thick);
-  stroke-linecap: round;
-}
-.route-plan {
-  stroke-dasharray: 0 calc(var(--thick) * 4);
-  stroke-width: calc(var(--thick) * 0.72);
-}
-.route-line[pathLength] {
-  stroke-dasharray: 1;
-}
-
-/* ---------- the whole trip, under the title ---------- */
-.route {
-  --thick: 0.17;
+/*
+ * One sun over the whole page. It comes out of the sea in Palopo, stands high and hard over Malang, is replaced by one
+ * lamp in the exam year, and is back as full daylight in Depok. The big scene behind the page is trip-engine.ts; here
+ * are the chapters in between, whose light, shadows and grain carry on from where the scene stops.
+ *
+ * Every chapter sets the same few numbers:
+ *   --ground --ground-end  the floor, from the top of the chapter to its end
+ *   --cast                 the colour of a shadow on that floor
+ *   --x0 --y0, --x1 --y1   where shadows fall when something enters the screen, and when it leaves
+ *   --edge                 how soft they are: a low sun is wide, a high one is a point
+ *   --grain                dark hours are grainier
+ */
+.trip {
   position: relative;
-  /* Room for the names above and under the dots. */
-  margin: 62px 12px 58px;
+  isolation: isolate;
+  /* Shadows may leave the page at the sides. */
+  overflow-x: clip;
+  color: #fff;
+  background: #3c0826;
 }
-.route svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.route-line[pathLength]:only-of-type,
-.route .route-line {
-  animation: set-out 2.2s 0.25s cubic-bezier(0.6, 0, 0.2, 1) backwards;
-}
-@keyframes set-out {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-.route-stop {
+.trip-world {
   position: absolute;
-  display: grid;
-  width: max-content;
-  min-height: 44px;
-  min-width: 44px;
+  inset: 0;
+  z-index: -1;
 }
-.route-stop i {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--color-ink);
-  animation: pop 0.7s var(--spring) backwards;
-}
-.route-stop span {
-  transition: transform 0.5s var(--ease-out);
-}
-.route-stop[data-stop="palopo"] {
-  transform: translate(-100%, -100%);
-  padding-bottom: 14px;
-}
-.route-stop[data-stop="palopo"] i {
-  right: -9px;
-  bottom: -9px;
-  animation-delay: 0.2s;
-}
-.route-stop[data-stop="malang"] {
-  transform: translateX(-50%);
-  padding-top: 18px;
-}
-.route-stop[data-stop="malang"] i {
-  left: calc(50% - 9px);
-  top: -9px;
-  animation-delay: 1.35s;
-}
-.route-stop[data-stop="depok"] {
-  transform: translateY(-100%);
-  padding-bottom: 14px;
-}
-.route-stop[data-stop="depok"] i {
-  left: -9px;
-  bottom: -9px;
-  animation-delay: 2.1s;
-}
-.route-stop:focus-visible {
-  border-radius: 14px;
-}
-@keyframes pop {
-  from {
-    transform: scale(0);
-  }
-}
-@media (hover: hover) {
-  .route-stop:hover span {
-    transform: translateY(-5px);
-  }
-  .route-stop:hover[data-stop="malang"] span {
-    transform: translateY(5px);
-  }
-}
-
-/* ---------- from city to city ---------- */
-.leg {
-  /* Pixels for one degree on the map. */
-  --u: max(74px, 12.5vw);
-  --thick: 0.07;
-  --fx: calc(var(--margin) + 13px);
-  --fy: 66lvh;
-  --ty: 46lvh;
-  --mx: 48vw;
-  --my: -8lvh;
-  position: relative;
-  height: 205lvh;
-  view-timeline: --leg block;
-}
-.leg-stage {
+.trip-view {
   position: sticky;
   top: 0;
   height: 100lvh;
   overflow: clip;
 }
-.leg-ground {
-  position: absolute;
-  inset: 0;
-  background: var(--leg-to);
-}
-.leg-focus {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform: translate(var(--fx), var(--ty));
-}
-.leg-world {
-  position: absolute;
-  transform: translate(calc(var(--u) * var(--x)), calc(var(--u) * var(--y)));
-}
-.leg-world svg {
+.trip-view canvas {
   display: block;
-  width: calc(var(--u) * 15);
-  height: calc(var(--u) * 7);
-  overflow: visible;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s;
 }
-.leg-city {
-  position: absolute;
-  transform: translateY(-100%);
-  margin-left: -13px;
-  padding-bottom: 30px;
-  white-space: nowrap;
+.trip[data-ready] canvas {
+  opacity: 1;
 }
-.leg-city :is(h2, .leg-name) {
-  margin-left: -0.05em;
-  font-size: min(clamp(5rem, 24vw, 16rem), 30lvh);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.055em;
+
+/* ---------- where the scene shows ---------- */
+.dawn {
+  position: relative;
+  height: 165lvh;
+  background: linear-gradient(#4a0c35 0, #a8325f 38lvh, #ff9a7e 61.8lvh, #a02550 62lvh, #7c1a45 100lvh);
 }
-.leg-city .lead {
-  max-width: none;
-  min-height: 1.35em;
-}
-.leg-city::after {
+/* The last of the night, above. It keeps the words readable next to the sun. */
+.dawn::before {
   content: "";
   position: absolute;
+  inset: 0 0 auto;
+  height: 46lvh;
+  background: linear-gradient(rgb(58 6 42 / 0.62), rgb(58 6 42 / 0.4) 45%, transparent);
+}
+.dawn > * {
+  position: relative;
+}
+.dawn > .dawn-stage {
+  position: absolute;
+  inset: 60px 0 auto;
+  height: calc(100lvh - 60px);
+  padding: clamp(20px, 5lvh, 64px) var(--margin) 0;
+}
+.dawn .h0 {
+  font-size: 17.6vw;
+}
+.dawn .lead {
+  margin-top: 18px;
+  max-width: 26ch;
+}
+.city {
+  display: block;
+  position: absolute;
   left: 0;
-  bottom: -13px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--color-ink);
+  right: 0;
+  text-align: center;
+  font-size: 28vw;
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
 }
-.leg-head {
-  position: absolute;
-  width: 26px;
-  height: 26px;
-  margin: -13px;
-  border-radius: 50%;
-  border: 7px solid var(--color-ink);
-  background: #fff;
+.dawn .city {
+  top: calc(62lvh - 60px - 0.72em);
+  color: #ffc9c0;
 }
-/* Malang is reached from above, so its name hangs under the dot. Depok is reached from below. */
-.leg-city[data-under] {
-  display: flex;
-  flex-direction: column-reverse;
-  transform: none;
-  padding: 30px 0 0;
+.leg {
+  position: relative;
+  height: 250lvh;
 }
-.leg-city[data-under]::after {
-  top: -13px;
-  bottom: auto;
-}
-.leg[data-leg="1"] {
-  --fy: 46lvh;
-  --ty: 66lvh;
-}
-.leg-arrive {
-  position: absolute;
-  bottom: 0;
+.leg-stage {
+  position: sticky;
+  top: 0;
   height: 100lvh;
 }
-.leg + .band {
+.leg .city {
+  top: calc(58lvh - 0.6em);
+}
+.leg[data-when="noon"] {
+  background: linear-gradient(#4fa3a1, #b9e8db 57lvh, #8ecfc0 58lvh);
+  color: #06403d;
+}
+.leg[data-when="day"] {
+  background: linear-gradient(#ffb41a, #ffdf5a 57lvh, #ffc915 58lvh);
+  color: var(--color-ink);
+}
+.leg-why {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22lvh;
+  margin-inline: auto;
+  max-width: none;
+  text-align: center;
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  font-weight: 500;
+}
+.trip:not([data-ready]) .leg-why {
+  top: 72lvh;
+}
+/* The scene has the name now, in stone. */
+.trip[data-ready] :is(.dawn, .leg) {
+  background: none;
+}
+.trip[data-ready] [data-plain] {
+  opacity: 0;
+}
+
+/* ---------- a chapter ---------- */
+.chapter {
   position: relative;
-  padding-top: 0;
+  padding-block: clamp(40px, 6vw, 96px) clamp(110px, 13vw, 220px);
+  background: linear-gradient(var(--ground), var(--ground-end));
 }
-@media (min-height: 561px) {
-  .leg[data-leg="0"] + .band {
-    margin-top: -14lvh;
-  }
+/* The floor of the scene runs on into the chapter. */
+.chapter::before,
+.chapter::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 44lvh;
+  pointer-events: none;
 }
-
-@media (min-width: 761px) {
-  .route {
-    --thick: 0.075;
-    margin: -64px 14px 84px;
-  }
-  .route-stop i {
-    width: 24px;
-    height: 24px;
-    margin: -3px;
-  }
-  .leg {
-    --thick: 0.045;
-    --fy: 72lvh;
-    --ty: 44lvh;
-    --mx: 44vw;
-    --my: -12lvh;
-  }
-  .leg[data-leg="1"] {
-    --fy: 44lvh;
-    /* High enough for the line behind him to leave on the right and not through the floor. */
-    --ty: min(70lvh, 100lvh - var(--u) * 1.66 - 20px);
-  }
+.chapter::before {
+  bottom: calc(100% - 1px);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--ground) 50%, transparent) 55%, var(--ground));
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .leg .scrub {
-    animation-duration: 1s;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: --leg;
-    animation-range: contain;
-  }
-  .leg-focus {
-    animation-name: leg-focus !important;
-  }
-  .leg-zoom {
-    animation-name: leg-zoom !important;
-  }
-  .leg-ground {
-    animation-name: leg-land !important;
-  }
+.chapter::after {
+  top: calc(100% - 1px);
+  background: linear-gradient(var(--ground-end), color-mix(in srgb, var(--ground-end) 50%, transparent) 45%, transparent);
 }
-@keyframes leg-land {
-  0%,
-  62% {
-    clip-path: circle(0px at var(--fx) var(--ty));
-    animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.4);
-  }
-  86%,
-  100% {
-    clip-path: circle(150vmax at var(--fx) var(--ty));
-  }
+.chapter > .wrap {
+  position: relative;
 }
-@media (prefers-reduced-motion: reduce) {
-  .leg {
-    height: 100lvh;
-  }
-  .route * {
-    animation: none !important;
-  }
+.hour {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+.hour::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("/assets/set/grain.webp") 0 0 / 220px;
+  opacity: var(--grain);
+}
+/* A chapter starts in the light the last one left, and hands on its own. */
+.hour::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(var(--ground), transparent) 0 0 / 100% 75lvh no-repeat,
+    linear-gradient(transparent, var(--ground-end)) 0 100% / 100% 60lvh no-repeat;
+}
+.hour-view {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: clip;
+}
+.sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190vmax;
+  height: 190vmax;
+  margin: -95vmax;
+  background: radial-gradient(closest-side, var(--sun) 0%, color-mix(in oklab, var(--sun) 34%, transparent) 34%, transparent 100%);
 }
 
-/* ---------- food ---------- */
-.dishes > div {
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
+.morning {
+  --ground: #94204b;
+  --ground-end: #a5284f;
+  --sun: #e8656a;
+  --cast: #45081f;
+  --edge: 13px;
+  --x0: -62px;
+  --y0: 74px;
+  --x1: -30px;
+  --y1: 26px;
+  --grain: 0.5;
 }
-.dishes dt i {
+.noon {
+  --ground: #8ecfc0;
+  --ground-end: #050d2b;
+  --sun: #d8f7ee;
+  --cast: #0b4f4b;
+  --edge: 3px;
+  --x0: -30px;
+  --y0: 22px;
+  --x1: 22px;
+  --y1: 30px;
+  --grain: 0.28;
+  color: #06302f;
+}
+.night {
+  --ground: #050d2b;
+  --ground-end: #0b1539;
+  --cast: #01030d;
+  --edge: 12px;
+  --grain: 0.65;
+}
+.day {
+  --ground: #ffc915;
+  --ground-end: #ffc400;
+  --sun: #fff0a0;
+  --cast: #a86400;
+  --edge: 6px;
+  --x0: 40px;
+  --y0: 34px;
+  --x1: 14px;
+  --y1: 18px;
+  --grain: 0.22;
+  color: var(--color-ink);
+}
+
+/* ---------- words ---------- */
+.say {
+  display: grid;
+  gap: 22px;
+  font-size: clamp(1.125rem, 1.35vw, 1.375rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.say p {
+  max-width: 34em;
+}
+.morning .say p:first-child {
+  max-width: 21em;
+  font-size: clamp(1.75rem, 3.5vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+
+/* ---------- photos ---------- */
+.print-hang {
+  position: relative;
+}
+.paper {
+  position: relative;
+  padding: clamp(7px, 0.7vw, 11px);
+  border-radius: 3px;
+  background: #fffdf9;
+}
+.paper :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1px;
+}
+.paper button {
+  display: block;
+  width: 100%;
+  border-radius: 1px;
+}
+button.photo {
+  cursor: zoom-in;
+}
+/* The sheet has a thickness: its lit edge is bright, the other one is in its own shade. */
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgb(255 255 255 / 0.22), transparent 34%) calc(50% + var(--gx, 0) * 1%) calc(50% + var(--gy, 0) * 1%) / 220% 220%;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1.5px 0.5px rgb(0 0 0 / 0.16);
+}
+.cast {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: var(--cast);
+  opacity: 0.62;
+  filter: blur(var(--edge));
+  transform: translate(var(--x1), var(--y1));
+  will-change: transform;
+}
+/* Words stay on top of a shadow that passes under them. */
+.say,
+.print figcaption,
+.moment :is(h3, p) {
+  position: relative;
+  z-index: 1;
+}
+.trip :focus-visible {
+  outline-color: currentColor;
+}
+.paper :focus-visible {
+  border-radius: 2px;
+  outline-offset: clamp(9px, 0.9vw, 14px);
+}
+.print figcaption {
+  /* Below the shadow, not in it. */
+  margin-top: 42px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* ---------- standing words ---------- */
+.standing {
+  position: relative;
+  display: inline-block;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.standing i {
   display: inline-block;
   font-style: normal;
 }
-
-/* ---------- the two he never took ---------- */
-.subjects [data-missing] li {
+.standing-word {
   position: relative;
-  width: fit-content;
-  text-decoration: none;
-  view-timeline: --subject block;
 }
-.subjects [data-missing] s {
-  text-decoration: none;
-}
-.subjects [data-missing] i {
+/* The same letters laid down from the baseline, towards the reader. They fade where the light gets around them. */
+.standing-cast {
   position: absolute;
-  left: -0.08em;
-  right: -0.08em;
-  top: 0.58em;
-  height: 0.075em;
-  border-radius: 1em;
-  background: var(--color-ink);
-  transform-origin: left;
+  left: 0;
+  top: 0;
+  transform-origin: 50% 86.4%;
+  transform: skewX(var(--lean1)) scaleY(var(--fall1));
+  filter: blur(var(--edge-word, 0.012em));
 }
-@media (prefers-reduced-motion: no-preference) {
-  .subjects [data-missing] i {
-    animation-name: strike;
-    animation-duration: 1s;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: --subject;
-  }
-}
-@keyframes strike {
-  0%,
-  30% {
-    transform: scaleX(0);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
-  }
-  50%,
-  100% {
-    transform: none;
-  }
+.standing-cast i {
+  color: transparent;
+  background: linear-gradient(transparent 6%, var(--cast) 86%);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
-/* ---------- the exam ---------- */
-.climb {
+/* ---------- Palopo ---------- */
+.who {
   display: grid;
-  gap: 14px;
-  view-timeline: --climb block;
+  gap: 48px;
 }
-.climb dl {
-  display: contents;
+.who .print {
+  width: min(78vw, 400px);
+  justify-self: end;
 }
-.climb dl > div {
+.eat {
+  margin-block: clamp(110px, 13vw, 210px) clamp(20px, 3vw, 44px);
+}
+.dish {
+  --lean0: 50deg;
+  --fall0: -1.05;
+  --lean1: 14deg;
+  --fall1: -0.42;
+  display: grid;
+}
+.dish dt {
+  width: fit-content;
+  /* The shadow needs floor to fall on. */
+  padding-bottom: 0.5em;
+  margin-left: -0.04em;
+  font-size: 21.5vw;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+.dish dd {
+  position: relative;
+  max-width: 24ch;
+  margin-bottom: clamp(36px, 4vw, 64px);
+}
+
+/* ---------- Malang ---------- */
+.who-flip .print {
+  width: min(100%, 546px);
+  justify-self: start;
+}
+.crew {
+  display: grid;
+  gap: 64px 20px;
+  margin-top: clamp(120px, 14vw, 230px);
+}
+.crew-0 {
+  width: 70vw;
+  justify-self: end;
+}
+.turn {
+  display: grid;
+  gap: 40px 48px;
+  margin-top: clamp(120px, 14vw, 230px);
+}
+.turn h3 {
+  margin-bottom: 14px;
+}
+.took li {
+  --lean0: -34deg;
+  --fall0: -0.62;
+  --lean1: 30deg;
+  --fall1: -0.5;
+  width: fit-content;
+  font-size: 15.5vw;
+  height: 1.36em;
+}
+/* Never there, so there is only the shadow. */
+.never li {
+  width: fit-content;
+  font-size: 12.4vw;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  color: rgb(3 62 60 / 0.72);
+  filter: blur(0.018em);
+}
+.noon {
+  padding-bottom: 72lvh;
+  background: linear-gradient(var(--ground), #86cbbb);
+}
+/* Evening comes over the wall and over the light on it. */
+.noon > .hour::before {
+  background:
+    linear-gradient(var(--ground), transparent) 0 0 / 100% 75lvh no-repeat,
+    linear-gradient(transparent, #237580 42%, #0b2a5a 76%, var(--ground-end)) 0 100% / 100% 66lvh no-repeat;
+}
+/* Hard light through a tall window, sliding along the wall. */
+.panes {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(74vw, 620px);
+  height: 128lvh;
+  margin: -64lvh 0 0 max(-37vw, -310px);
+  background: linear-gradient(rgb(255 255 255 / 0.5) 0 0) 0 0 / 31.6% 23.6% space;
+  filter: blur(1.5px);
+}
+
+/* ---------- the exam year ---------- */
+.pool {
+  position: absolute;
+  left: -70vmax;
+  top: -70vmax;
+  width: 140vmax;
+  height: 140vmax;
+  background: radial-gradient(closest-side, rgb(186 104 34 / 0.96) 0%, rgb(172 90 32 / 0.92) 17%, rgb(150 76 36 / 0.8) 24%, rgb(104 56 60 / 0.5) 31%, rgb(76 46 88 / 0.3) 46%, transparent 88%);
+  will-change: transform;
+}
+.night .paper {
+  background: #ffedcf;
+}
+.night > .hour .pool:not([style]) {
+  transform: translate(66vw, 32lvh);
+}
+.night .cast {
+  opacity: 0.85;
+  transform: translate(-16px, 26px);
+}
+.marks {
+  display: grid;
+  gap: 8px;
+  margin-top: clamp(72px, 9vw, 140px);
+}
+.marks > div {
   display: flex;
   flex-direction: column-reverse;
 }
-.climb dl > :first-child {
-  order: 3;
+.marks dt {
+  margin-top: 0.7em;
 }
-.climb dl > :last-child {
-  justify-self: end;
-  text-align: right;
-}
-.climb dd {
+.marks dd {
   margin-left: -0.05em;
-  font-size: clamp(3.25rem, 17vw, 5rem);
+  font-size: 13vw;
   font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.055em;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: #c9d3ff;
 }
-.climb dl > :last-child dd {
-  font-size: clamp(3.75rem, 18.5vw, 12rem);
+.marks > :last-child dd {
+  font-size: 17.6vw;
+  color: #ffe0ab;
 }
-.climb dt {
-  margin-top: 8px;
-  font-weight: 500;
+.marks > div + div {
+  margin-top: 28px;
 }
-.climb-chart {
-  position: relative;
-  order: 2;
-  height: 230px;
-  margin: 12px 11px 18px;
+/* “1st” is a third as long as “Peringkat 1”. */
+:lang(en) .marks > :last-child dd {
+  font-size: 40vw;
+  line-height: 0.86;
 }
-.climb-chart svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+.night .note {
+  margin-top: 28px;
+  color: #d5daf3;
 }
-.climb-chart path {
-  fill: none;
-  stroke: var(--color-ink);
-  stroke-width: 5px;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
+.moments-row {
+  display: grid;
+  gap: 56px;
+  margin-top: clamp(80px, 9vw, 140px);
 }
-.climb-chart .climb-plan {
-  stroke-dasharray: 0 17;
-  stroke-width: 4px;
+.moment .print-hang {
+  width: 214px;
 }
-.climb-chart i {
-  position: absolute;
-  left: -11px;
-  bottom: -11px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--color-ink);
+.moment h3 {
+  margin: 38px 0 4px;
 }
-.climb-chart i + i {
-  left: auto;
-  bottom: auto;
-  right: -11px;
-  top: -11px;
-  border: 6px solid var(--color-ink);
-  background: #fff;
+.moment p {
+  max-width: 26ch;
 }
-.climb .note {
-  order: 4;
-  margin-top: 12px;
-}
-@media (min-width: 761px) {
-  .climb {
-    grid-template-columns: 1fr auto;
-    gap: 20px 36px;
+/* Phones: three prints walking left and right down the wall, words beside them. */
+@media (max-width: 760px) {
+  .moment {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    column-gap: 22px;
+    align-content: end;
   }
-  .climb dl > :last-child {
-    grid-area: 1 / 2;
-    align-self: start;
-    text-align: left;
+  .moment .print-hang {
+    grid-row: 1 / 3;
+    width: 200px;
   }
-  .climb dd {
-    font-size: clamp(5rem, 8vw, 8rem);
+  .moment h3 {
+    margin-top: 0;
+    align-self: end;
   }
-  .climb-chart {
-    grid-area: 1 / 1;
-    height: clamp(300px, 27vw, 420px);
-    /* The top of the line meets the middle of the big word. */
-    margin: clamp(52px, 6.2vw, 92px) 0 16px 11px;
+  .moment:nth-child(2) {
+    grid-template-columns: 1fr 200px;
   }
-  .climb dl > :first-child,
-  .climb .note {
-    grid-column: 1 / -1;
+  .moment:nth-child(2) .print-hang {
+    grid-column: 2;
   }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .climb .scrub {
-    animation-name: climb-line;
-    animation-duration: 1s;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: --climb;
-  }
-  .climb i.scrub {
-    animation-name: climb-top;
-  }
-}
-@keyframes climb-line {
-  0%,
-  14% {
-    clip-path: inset(-12px 101% -12px -12px);
-  }
-  38%,
-  100% {
-    clip-path: inset(-12px -12px -12px -12px);
-  }
-}
-@keyframes climb-top {
-  0%,
-  36% {
-    transform: scale(0);
-    animation-timing-function: var(--spring);
-  }
-  46%,
-  100% {
-    transform: none;
+  .moment:nth-child(2) :is(h3, p) {
+    grid-column: 1;
   }
 }
 
-/* ---------- the three clips ---------- */
-@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  .moments li > * {
-    animation-name: pass;
+/* ---------- Depok ---------- */
+.now-0 {
+  width: 78vw;
+}
+.now-2 {
+  width: 86vw;
+  justify-self: end;
+}
+.goal {
+  max-width: 11em;
+  margin-top: clamp(110px, 13vw, 210px);
+  font-size: clamp(3rem, 9.6vw, 9.5rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.day {
+  padding-bottom: clamp(120px, 14vw, 230px);
+}
+.day::after {
+  display: none;
+}
+/* The footer is yellow too, so the page runs on into it without a seam. */
+main:has(.day) + .foot-page::before {
+  background:
+    linear-gradient(#ffc400, rgb(255 196 0 / 0) 70%),
+    linear-gradient(90deg, #ffc400 20%, #f0a200);
+}
+
+/* ---------- wide ---------- */
+@media (min-width: 761px) {
+  .dawn-stage {
+    inset-block-start: 68px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .dawn .lead {
+    margin-top: 0.4em;
+  }
+  .dawn .h0 {
+    font-size: clamp(3.5rem, 13vw, 11rem);
+  }
+  .city {
+    font-size: 21.5vw;
+  }
+  .dawn .city {
+    top: calc(66lvh - 68px - 0.72em);
+  }
+  .who {
+    grid-template-columns: 7fr 4fr;
+    align-items: start;
+    gap: clamp(48px, 7vw, 120px);
+  }
+  .who .print {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 40px;
+  }
+  .who-flip {
+    grid-template-columns: 6fr 6fr;
+    align-items: end;
+  }
+  .who-flip .print {
+    max-width: 546px;
+    margin-top: 0;
+  }
+  .dish {
+    grid-template-columns: 1fr minmax(220px, 24ch);
+    align-items: center;
+    column-gap: 32px;
+  }
+  .dish dt {
+    font-size: min(15.6vw, 236px);
+  }
+  .dish dd {
+    margin-bottom: 0.9em;
+  }
+  .crew {
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(48px, 6vw, 100px) 24px;
+    align-items: start;
+  }
+  .crew .say {
+    grid-column: 1 / 8;
+    align-self: end;
+  }
+  .crew-0 {
+    grid-column: 9 / 13;
+    width: 100%;
+    max-width: 420px;
+  }
+  .crew-1 {
+    grid-column: 1 / 8;
+  }
+  .crew-2 {
+    grid-column: 7 / 13;
+    margin-top: -10vw;
+  }
+  .turn {
+    grid-template-columns: 7fr 5fr;
+  }
+  .turn > .h1 {
+    grid-column: 1 / -1;
+  }
+  .took li {
+    font-size: min(9.4vw, 142px);
+  }
+  .never li {
+    font-size: min(5.6vw, 84px);
+  }
+  .turn > .say {
+    grid-column: 2;
+    align-self: end;
+  }
+  .took {
+    grid-row: 2 / 4;
+  }
+  .night .wrap > .say {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    gap: 40px;
+  }
+  .marks {
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: 5vw;
+  }
+  .marks > div + div {
+    margin-top: 0;
+  }
+  .marks dd {
+    font-size: 8.4vw;
+  }
+  .marks > :last-child dd {
+    font-size: min(12.4vw, 190px);
+  }
+  :lang(en) .marks > :last-child dd {
+    font-size: min(24vw, 370px);
+  }
+  .moments-row {
+    grid-template-columns: repeat(3, 236px);
+    justify-content: space-between;
+    max-width: 1180px;
+    margin-left: auto;
+  }
+  .moment .print-hang {
+    width: 236px;
+  }
+  .moment:nth-child(2) {
+    margin-top: 90px;
+  }
+  .moment:nth-child(3) {
+    margin-top: 30px;
+  }
+  .now .say {
+    grid-column: 1 / 8;
+    align-self: start;
+  }
+  .now-0 {
+    grid-column: 9 / 13;
+    grid-row: 1 / 3;
+    width: 100%;
+    max-width: 370px;
+    justify-self: end;
+  }
+  .now-1 {
+    grid-column: 1 / 8;
+  }
+  .now-2 {
+    grid-column: 6 / 11;
+    width: 100%;
+    max-width: 480px;
+  }
+}
+
+/* ---------- the sun moving ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .cast.scrub,
+  .standing-cast,
+  .leg-why,
+  .panes,
+  .sun {
     animation-duration: 1s;
     animation-timing-function: linear;
     animation-fill-mode: both;
-    animation-timeline: view(inline);
+  }
+  .cast.scrub {
+    animation-name: turn;
+    animation-timeline: --print;
+  }
+  .print {
+    view-timeline: --print block;
+  }
+  .standing-cast {
+    animation-name: lay;
+    animation-timeline: --stand;
+  }
+  .standing {
+    view-timeline: --stand block;
+  }
+  .leg {
+    view-timeline: --leg block;
+  }
+  .leg-why {
+    animation-name: arrive;
+    animation-timeline: --leg;
+    animation-range: contain;
+  }
+  .chapter {
+    view-timeline: --chapter block;
+  }
+  .sun,
+  .panes {
+    animation-timeline: --chapter;
+  }
+  .panes {
+    animation-name: slide;
+  }
+  .morning .sun {
+    animation-name: sun-up;
+  }
+  .noon .sun {
+    animation-name: sun-over;
+  }
+  .day .sun {
+    animation-name: sun-high;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dawn {
+    height: 100lvh;
+  }
+  .leg {
+    height: 100lvh;
+  }
+  .morning .sun {
+    transform: translate(34vw, -30lvh);
+  }
+  .noon .sun {
+    transform: translate(-20vw, -40lvh);
+  }
+  .panes {
+    transform: translate(16vw, -4lvh) skew(-20deg, 6deg);
+  }
+}
+@keyframes turn {
+  from {
+    transform: translate(var(--x0), var(--y0)) scale(1.03);
+  }
+  to {
+    transform: translate(var(--x1), var(--y1));
+  }
+}
+@keyframes lay {
+  from {
+    transform: skewX(var(--lean0)) scaleY(var(--fall0));
+  }
+  to {
+    transform: skewX(var(--lean1)) scaleY(var(--fall1));
+  }
+}
+@keyframes arrive {
+  0%,
+  68% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  82%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sun-up {
+  from {
+    transform: translate(46vw, 30lvh);
+  }
+  to {
+    transform: translate(18vw, -52lvh);
+  }
+}
+@keyframes sun-over {
+  0% {
+    transform: translate(34vw, -44lvh);
+    opacity: 1;
+  }
+  60% {
+    transform: translate(-30vw, -40lvh);
+    opacity: 1;
+  }
+  84%,
+  100% {
+    transform: translate(-56vw, 40lvh);
+    opacity: 0;
+  }
+}
+@keyframes slide {
+  0% {
+    transform: translate(-34vw, -6lvh) skew(-26deg, 7deg);
+    opacity: 1;
+  }
+  74% {
+    transform: translate(40vw, 4lvh) skew(20deg, -6deg);
+    opacity: 1;
+  }
+  86%,
+  100% {
+    transform: translate(56vw, 10lvh) skew(28deg, -8deg);
+    opacity: 0;
+  }
+}
+@keyframes sun-high {
+  from {
+    transform: translate(40vw, -40lvh);
+  }
+  to {
+    transform: translate(-30vw, -44lvh);
   }
 }

@@ -1,181 +1,183 @@
-/* The Esports page. One idea: Spartan read backwards is Natraps, and everything turns with it. */
+/* The Esports page: an arena at night. Spartan read backwards is Natraps, and everything turns with it. */
 
-/* ---------- the word ---------- */
+/* ---------- the word, in plain letters ---------- */
 .flip {
-  --reach: 0.72em;
-  position: relative;
-  display: inline-block;
-  width: 3.24em;
-  height: 1em;
+  display: inline-grid;
   font-weight: 500;
   line-height: 1;
-  letter-spacing: 0;
-  white-space: nowrap;
+  letter-spacing: -0.045em;
+  transform-style: preserve-3d;
+  transform: perspective(5em) rotateY(calc(var(--t, 1) * -180deg));
 }
-/* Each pair needs half the time and starts a quarter after the one outside it. Sideways: half a cosine. */
 .flip > span {
-  position: absolute;
-  top: 0;
-  left: calc(var(--x) * 1em);
-  animation: 0.5s linear both paused flip-across;
-  animation-delay: calc((var(--from) - var(--t, 1)) * 1s);
+  grid-area: 1 / 1;
+  justify-self: end;
+  backface-visibility: hidden;
 }
-/* Up or down: half a sine, so together it is an arc. Small enough on the way to clear the letters that stand. */
-.flip > span > span {
-  display: block;
-  transform-origin: 50% 50%;
-  animation: 0.5s linear both paused flip-over;
-  animation-delay: calc((var(--from) - var(--t, 1)) * 1s);
-}
-/* The capital changes hands at the top of the turn. */
-.flip i {
-  display: inline-block;
-  font-style: normal;
-  transform-origin: 50% 82%;
-  animation: 0.5s linear both paused flip-leave;
-  animation-delay: calc((var(--from) - var(--t, 1)) * 1s);
-}
-.flip i + i {
-  position: absolute;
-  left: 0;
-  animation-name: flip-take;
-}
-@keyframes flip-across {
-  from {
-    animation-timing-function: cubic-bezier(0.364, 0, 0.636, 1);
-  }
-  to {
-    transform: translate3d(calc(var(--dx) * 1em), 0, 0);
-  }
-}
-@keyframes flip-over {
-  from {
-    animation-timing-function: cubic-bezier(0.33, 0.52, 0.64, 1);
-  }
-  50% {
-    transform: translate3d(0, calc(var(--lift) * var(--reach)), 0) scale(var(--small));
-    animation-timing-function: cubic-bezier(0.36, 0, 0.67, 0.48);
-  }
-}
-@keyframes flip-leave {
-  40% {
-    opacity: 1;
-  }
-  60%,
-  to {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-}
-@keyframes flip-take {
-  from,
-  40% {
-    opacity: 0;
-    transform: scale(1.2);
-  }
-  60% {
-    opacity: 1;
-  }
+.flip > span + span {
+  justify-self: start;
+  transform: rotateY(180deg);
 }
 
-/* ---------- the scene the page turns by scrolling ---------- */
+/* The page starts at night: one warm lamp over the title, and then the hall. <Lit> writes its colours on the element. */
+.head:has(+ .turn) {
+  --deep: #070d18 !important;
+}
+.head:has(+ .turn)::after {
+  mask-image: linear-gradient(#000 50%, transparent);
+}
+.head:has(+ .turn)::before {
+  background:
+    linear-gradient(transparent 40%, var(--deep)),
+    radial-gradient(ellipse 70% 90% at var(--lx) var(--ly), color-mix(in oklab, var(--key) 18%, var(--mid)) 0%, var(--mid) 26%, transparent 100%);
+}
+
+/* ---------- the word, in metal ---------- */
 .turn {
-  view-timeline: --turn block;
-  height: 185svh;
+  position: relative;
+  height: 330svh;
+  background: #05070c;
+  color: #fff;
 }
 .turn-pin {
   position: sticky;
   top: 0;
   height: 100svh;
+  min-height: 540px;
   overflow: clip;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.turn .wrap {
-  display: grid;
-  grid-template-rows: 1fr auto 1fr;
+.turn-pin > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  padding-block: 28px max(28px, env(safe-area-inset-bottom));
-  container-type: inline-size;
+  opacity: 0;
+  transition: opacity 0.9s;
 }
-.turn p {
+.turn-flat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 12svh;
+  font-size: min(27vw, 46svh);
+  color: #c6d2e2;
+  background: radial-gradient(ellipse 60% 42% at 46% 46%, #17243a, transparent);
+  transition: opacity 0.5s;
+}
+.turn-flat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 70% at 50% 34%, #7a3a0c, #1d0700);
+  opacity: var(--t, 0);
+}
+.turn-flat .flip > span + span {
+  color: #ffc56a;
+}
+/* Waits a moment, so whoever is about to get the metal doesn’t see this first. */
+.turn-flat .flip > span {
+  animation: say 0.6s 2.5s backwards;
+}
+.turn[data-ready] .turn-pin > canvas {
+  opacity: 1;
+}
+.turn[data-ready] .turn-flat {
+  opacity: 0;
+}
+/* The floor runs out of the light, into the next part of the page. */
+.turn-pin::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 24svh;
+  background: linear-gradient(transparent, rgb(29 7 0 / 0.6) 60%, #1d0700);
+  pointer-events: none;
+}
+.turn-say {
+  z-index: 1;
+  position: absolute;
+  inset: auto 0 max(clamp(28px, 5.5vh, 60px), env(safe-area-inset-bottom));
+  display: grid;
+  align-items: end;
+  pointer-events: none;
+}
+.turn-say p {
+  grid-area: 1 / 1;
   max-width: 17ch;
-  font-size: clamp(2rem, 3.2vw, 3rem);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
+  transition:
+    opacity 0.4s,
+    transform 0.8s var(--ease-out);
 }
-.turn p:last-child {
-  align-self: end;
-  justify-self: end;
-  text-align: right;
+.turn:not([data-after]) .turn-say p + p,
+.turn[data-after] .turn-say p:first-child {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition-duration: 0.2s, 0.2s;
 }
-.turn .flip {
-  --reach: 0.66em;
-  font-size: min(100cqw / 3.24, 46svh);
-  justify-self: center;
-}
-@supports (animation-timeline: view()) {
-  .turn .scrub {
-    animation-play-state: running;
-    animation-delay: 0s;
-    animation-duration: auto;
-    animation-timeline: --turn;
-    animation-range: contain calc(6% + var(--from) * 78%) contain calc(45% + var(--from) * 78%);
-  }
-}
-.turn p.scrub {
-  animation: 1s linear both turn-say;
-}
-@supports (animation-timeline: view()) {
-  .turn p.scrub {
-    animation-timeline: --turn;
-    animation-range: contain 0% contain 90%;
-  }
-}
-@supports not (animation-timeline: view()) {
-  .turn .flip .scrub {
-    animation-delay: calc((var(--from) - var(--p, 1)) * 1s) !important;
-  }
-}
-@keyframes turn-say {
-  from,
-  66% {
-    opacity: 0;
-    transform: translate3d(0, 28px, 0);
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
+.turn[data-after] .turn-say p:first-child {
+  transform: translate3d(0, -26px, 0);
 }
 
 /* ---------- two finals ---------- */
+.arena {
+  --deep: #1d0700 !important;
+  --line: rgb(255 255 255 / 0.24);
+}
+/* One hall with two lamps, so nothing changes where one part ends and the next begins. */
+.arena::before {
+  background: radial-gradient(ellipse 78% 46% at 70% 40%, color-mix(in oklab, var(--key) 14%, var(--mid)) 0%, var(--mid) 26%, transparent 100%);
+}
+.arena::after {
+  mask-image: linear-gradient(transparent, #000 240px);
+}
+.arena-rest {
+  padding-top: clamp(24px, 3vw, 48px);
+}
+.arena-rest::before {
+  background:
+    radial-gradient(ellipse 80% 24% at 16% 24%, color-mix(in oklab, var(--key) 14%, var(--mid)) 0%, var(--mid) 26%, transparent 100%),
+    radial-gradient(ellipse 80% 26% at 84% 70%, color-mix(in oklab, var(--key) 8%, var(--mid)) 0%, var(--mid) 20%, transparent 100%);
+}
 .duel {
   --roll: 1;
-  --gap: 20px;
   container-type: inline-size;
 }
 .duel-years {
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border: 1.5px solid;
   border-radius: 18px;
+  background: rgb(0 0 0 / 0.26);
+  box-shadow:
+    inset 0 1.5px 3px rgb(0 0 0 / 0.4),
+    inset 0 -1px 0 rgb(255 255 255 / 0.14);
 }
 .duel-years > button,
 .duel-lit > span {
   display: grid;
-  gap: 2px;
-  min-height: 60px;
-  padding: 11px 16px 12px;
+  gap: 1px;
+  min-height: 62px;
+  padding: 11px 18px 12px;
   text-align: left;
   line-height: 1.3;
 }
 .duel-lit {
   position: absolute;
-  inset: 0;
+  inset: 4px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: var(--color-ink);
-  color: #fff;
+  background: var(--key);
+  color: var(--color-ink);
   pointer-events: none;
-  clip-path: inset(0 calc((1 - var(--t)) * 50%) 0 calc(var(--t) * 50%) round 16px);
+  clip-path: inset(0 calc((1 - var(--t)) * 50%) 0 calc(var(--t) * 50%) round 14px);
+}
+.duel-lit > span {
+  min-height: 0;
+  padding: 7px 14px 8px;
 }
 .duel :is(button, .screen):focus-visible {
   border-radius: 14px;
@@ -186,76 +188,97 @@
   -webkit-user-select: none;
 }
 
-/* Two lines, the size of a scoreboard. Spartan starts on the second one and ends on the first. */
+/* The score is the picture. The names stand on both sides of it, or above it on a phone. */
 .board {
-  --line: 1.22em;
+  --name: 7.6cqw;
   position: relative;
-  height: calc(var(--line) * 2);
-  margin-top: 14px;
-  font-size: min(9.1cqw, 6.75rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 34px;
+  font-size: var(--name);
   font-weight: 500;
-  line-height: var(--line);
+  line-height: 1;
   letter-spacing: -0.045em;
-  white-space: nowrap;
-  overflow: clip;
-  overflow-clip-margin: 40px;
 }
-.board::after {
-  content: "";
-  position: absolute;
-  inset: calc(50% - 0.75px) 0 auto;
-  border-top: 1.5px solid;
-}
-.board > span {
-  position: absolute;
-  left: 0;
-  top: 0;
+.board-out,
+.board-in {
+  grid-row: 1;
+  align-self: end;
+  max-width: 5.6em;
 }
 .board-out {
   opacity: calc(1 - var(--t) * 2.4);
-  transform: translate3d(0, calc(var(--t) * -70%), 0);
-}
-.board-turn {
-  height: var(--line);
-  transform: translate3d(0, calc((1 - var(--t)) * 100%), 0);
-}
-.board-turn .flip {
-  position: absolute;
-  top: calc((var(--line) - 1em) / 2);
-  left: 0;
+  transform: translate3d(calc(var(--t) * -12%), 0, 0);
 }
 .board-in {
+  grid-column: 2;
+  justify-self: end;
   opacity: calc(var(--t) * 2.4 - 1.4);
-  transform: translate3d(0, calc(100% + (1 - var(--t)) * 70%), 0);
+  transform: translate3d(calc((1 - var(--t)) * 24%), 0, 0);
+}
+.board-turn {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  height: 2em;
+  display: flex;
+  align-items: end;
+  transform: translate3d(calc((1 - var(--t)) * (100cqw - 100%)), 0, 0);
+}
+.board-out {
+  min-height: 2em;
+  display: flex;
+  align-items: end;
+}
+.board-score {
+  grid-area: 2 / 1 / auto / -1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: 0.4em;
+  font-size: 52cqw;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  /* The lamp hangs above it. */
+  mask-image: linear-gradient(#000 34%, rgb(0 0 0 / 0.5));
+}
+.board-score i {
+  font-size: 0.42em;
+  font-style: normal;
+  line-height: 0.5;
 }
 .drum {
-  position: absolute;
-  right: 0;
-  top: calc((var(--line) - 1em) / 2);
-  height: 1em;
+  height: 0.76em;
   font-weight: 500;
-  line-height: 1;
+  line-height: 0.76;
   overflow: clip;
+  overflow-clip-margin: 0;
 }
-.drum + .drum {
-  top: calc(var(--line) + (var(--line) - 1em) / 2);
+.drum:first-child {
+  color: var(--label);
 }
-.drum > span {
-  display: block;
-  transform: translate3d(0, calc((var(--a) + (var(--b) - var(--a)) * var(--t)) * var(--roll) * -1em), 0);
+.drum:last-child {
+  text-align: right;
 }
+.drum > span,
 .drum > span > span {
   display: block;
-  height: 1em;
-  text-align: right;
+}
+/* The numbers stand further apart than the window is high, or the foot of one shows over the head of the next. */
+.drum > span > span {
+  margin-bottom: 0.1em;
+}
+.drum > span {
+  transform: translate3d(0, calc((var(--a) + (var(--b) - var(--a)) * var(--t)) * var(--roll) * -0.86em), 0);
 }
 
 .duel-view {
-  margin-top: 22px;
-  /* Room for the focus rings and the rounded list buttons, without showing the other match. */
+  margin-top: clamp(28px, 3vw, 44px);
+  /* Room for the shadows and the focus rings, without showing the other match. */
   margin-inline: calc(var(--margin) * -1);
   padding-inline: var(--margin);
-  overflow: clip;
+  overflow-x: clip;
 }
 .duel-track {
   display: grid;
@@ -265,29 +288,65 @@
 }
 .final {
   display: grid;
-  gap: 26px;
+  gap: 34px;
   align-content: start;
+  /* How far this one is from the front: 0 to 1. */
+  --far: max(var(--i) - var(--t), var(--t) - var(--i));
+  opacity: calc(1.25 - var(--far) * 1.25);
+  transform: perspective(1800px) rotateY(calc((var(--i) - var(--t)) * 26deg));
+}
+.final .screen {
+  border-radius: inherit;
+}
+.final .screen-play {
+  place-items: end start;
+  padding: clamp(12px, 1.6vw, 22px);
 }
 .final-side {
   display: grid;
   align-content: start;
   justify-items: start;
-  gap: 18px;
+  gap: 22px;
 }
 .final-side ul {
   width: 100%;
 }
+.final-side li + li {
+  border-top: 1.5px solid var(--line);
+}
 .final-side li button {
+  position: relative;
   display: grid;
   grid-template-columns: 4.6em 1fr;
   gap: 8px;
-  width: calc(100% + 24px);
-  margin-inline: -12px;
-  padding: 12px;
-  border-radius: 14px;
+  width: 100%;
+  padding-block: 14px 15px;
   text-align: left;
   line-height: 1.4;
-  transition: background-color 0.2s, color 0.2s, transform 0.5s var(--ease-out);
+  transition:
+    color 0.2s,
+    transform 0.5s var(--ease-out);
+}
+/* The one that is playing stands on its own light. */
+.final-side li button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -14px;
+  border-radius: 14px;
+  background: var(--key);
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.18s,
+    transform 0.6s var(--spring);
+}
+.final-side li button[aria-pressed="true"] {
+  color: var(--color-ink);
+}
+.final-side li button[aria-pressed="true"]::before {
+  opacity: 1;
+  transform: none;
 }
 .final-side li button:active {
   transform: scale(0.985);
@@ -299,140 +358,315 @@
 .final-side li strong {
   display: block;
 }
-.final-side [aria-pressed="true"] {
-  background: var(--color-ink);
-  color: #fff;
-}
 
 /* ---------- the broadcast, from first minute to last ---------- */
 .tape {
+  position: relative;
   display: flex;
   justify-content: space-between;
-  position: relative;
-  padding-top: 62px;
+  margin-top: 14px;
+  padding-top: 74px;
   font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
-  cursor: pointer;
+  touch-action: pan-y;
+  cursor: grab;
 }
+.tape[data-held] {
+  cursor: grabbing;
+}
+/* A small mark every five minutes, a tall one at every moment. */
 .tape-line {
   position: absolute;
-  inset: 50px 0 auto;
-  border-top: 1.5px solid;
+  inset: 40px 0 auto;
+  height: 24px;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.5) 0 1.5px, transparent 1.5px var(--five)) 0 100% / 100% 10px no-repeat;
+  border-bottom: 1.5px solid rgb(255 255 255 / 0.5);
 }
 .tape-line i {
   position: absolute;
-  top: -8px;
-  width: 1.5px;
-  height: 14px;
-  margin-left: -0.75px;
-  background: currentColor;
+  bottom: 0;
+  width: 3px;
+  height: 24px;
+  margin-left: -1.5px;
+  border-radius: 2px 2px 0 0;
+  background: var(--key);
+  transform-origin: 50% 100%;
   transition: transform 0.6s var(--spring);
 }
 .tape-line i[data-on] {
-  transform: scaleY(1.7);
+  transform: scaleY(1.35);
 }
 /* As wide as the tape, so moving it by its own percentage lands on the right second. */
 .tape-head {
   position: absolute;
-  inset: -38px 0 auto;
+  inset: -40px 0 auto;
   transform: translate3d(calc(var(--at) * 1%), 0, 0);
   transition: transform 0.9s var(--spring);
 }
 .tape-head::after {
   content: "";
   position: absolute;
-  top: 26px;
-  left: -5px;
-  width: 10px;
-  height: 22px;
-  border-radius: 5px;
-  background: var(--color-ink);
+  top: 32px;
+  left: -2px;
+  width: 4px;
+  height: 40px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.5);
 }
 .tape-head span {
   display: inline-block;
-  padding: 2px 8px 3px;
+  padding: 3px 10px 4px;
   border-radius: 99px;
-  background: var(--color-ink);
-  color: #fff;
+  background: #fff;
+  color: var(--color-ink);
   font-weight: 500;
   /* Stays inside the tape at both ends. */
   transform: translate3d(calc(var(--at) * -1%), 0, 0);
   transition: transform 0.9s var(--spring);
 }
+.tape[data-held] :is(.tape-head, .tape-head span) {
+  transition-duration: 0.12s;
+  transition-timing-function: var(--ease-out);
+}
 
 /* ---------- results ---------- */
-/* A photo stands a little back, comes to the front in the middle of the screen, and stays there. */
-.cup-photos {
-  min-width: 0;
-  perspective: 1100px;
+.wins {
+  display: grid;
+  gap: clamp(72px, 20vw, 96px) 0;
+  margin-top: clamp(48px, 5vw, 88px);
 }
-.cup-photos > .scrub {
+.win {
+  display: grid;
+  gap: 26px;
+}
+.win-text {
+  display: grid;
+  gap: 18px;
+  align-content: space-between;
+  min-width: 0;
+  container-type: inline-size;
+}
+.win-rank {
+  --top: 6.75rem;
+  font-size: min(var(--top), 100cqw / (var(--len) * 0.47));
+  font-weight: 500;
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+  margin-left: -0.05em;
+}
+.arena .win-rank {
+  color: var(--label);
+}
+.win-event {
+  margin-bottom: 2px;
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.win-what {
+  margin-top: 12px;
+}
+.win-text p {
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+.win-photos {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.win-photo {
+  perspective: 1300px;
+}
+.win-photo button {
+  display: block;
+  width: 100%;
+  border-radius: var(--round);
+}
+.win-photo button:focus-visible {
+  border-radius: var(--round);
+}
+.win-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+  background: color-mix(in oklab, currentColor 10%, transparent);
+}
+/* A photo leans back while it is far away and stands up straight by the time it can be looked at. */
+.win-photo > .scrub {
   transform-origin: 50% 100%;
-  animation: 1s linear both forward;
+  animation: 1s linear both stand;
 }
 @supports (animation-timeline: view()) {
-  .cup-photos {
-    view-timeline: --cup block;
+  .win-photo {
+    view-timeline: --win block;
   }
-  .cup-photos > .scrub {
-    animation-timeline: --cup;
+  .win-photo > .scrub {
+    animation-timeline: --win;
     animation-range: cover 0% cover 100%;
   }
 }
-@keyframes forward {
+@keyframes stand {
   from {
-    transform: rotateX(-16deg) scale(0.84);
+    transform: translate3d(0, 40px, 0) rotateX(-20deg) scale(0.88);
     animation-timing-function: cubic-bezier(0.33, 0.6, 0.5, 1);
   }
-  50%,
+  46%,
   to {
     transform: none;
   }
 }
 
-@media (min-width: 1000px) {
+@media (max-width: 760px) {
+  /* Small enough to leave the names on the picture alone. */
+  .final .screen-play .btn {
+    width: 54px;
+    min-height: 54px;
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+  }
+  .win[data-shape="tall"] .win-photos {
+    padding-left: 14vw;
+  }
+  .win[data-shape="pair"] .win-photo + .win-photo {
+    width: 68%;
+    justify-self: end;
+  }
+}
+
+@media (min-width: 761px) {
   .duel-years {
-    width: 560px;
+    width: 520px;
   }
   .board {
-    margin-top: 28px;
+    --name: 4.7cqw;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    column-gap: 3cqw;
+    margin-top: 40px;
   }
-  .duel-view {
-    margin-top: 36px;
+  .board-in {
+    grid-column: 3;
+    margin-bottom: 0.1em;
   }
+  .board-out {
+    margin-bottom: 0.1em;
+  }
+  .board-turn {
+    top: auto;
+    bottom: 0.1em;
+  }
+  .board-score {
+    grid-area: 1 / 2;
+    grid-template-columns: auto auto auto;
+    column-gap: 0.09em;
+    margin: 0;
+    font-size: 21cqw;
+  }
+
+  .wins {
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(110px, 12vw, 190px) 24px;
+  }
+  .win {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+  .win-rank {
+    --top: 11rem;
+  }
+  .win-text {
+    grid-area: 1 / 1 / auto / span 5;
+  }
+  .win-photos {
+    grid-area: 1 / 6 / auto / -1;
+  }
+  .win[data-shape="wide"]:nth-child(even) .win-text {
+    grid-column: 9 / -1;
+  }
+  .win[data-shape="wide"]:nth-child(even) .win-photos {
+    grid-column: 1 / span 7;
+  }
+  .win[data-shape="tall"] .win-photos {
+    grid-column: 2 / span 5;
+  }
+  .win[data-shape="tall"] .win-text {
+    grid-column: 8 / -1;
+  }
+  .win[data-shape="type"] {
+    grid-column: span 6;
+    grid-template-columns: 1fr;
+  }
+  .win[data-shape="type"] .win-text {
+    grid-area: auto;
+    gap: 28px;
+  }
+  .win[data-shape="type"] + .win[data-shape="type"] {
+    margin-top: 11vw;
+  }
+  /* Two shapes at one height, each as wide as its own proportions ask. */
+  .win[data-shape="pair"] .win-photos {
+    display: flex;
+    align-items: end;
+    gap: 24px;
+  }
+  .win[data-shape="pair"] .win-photo {
+    flex: var(--r) 1 0;
+    min-width: 0;
+  }
+  .win[data-shape="pair"] .win-photo + .win-photo {
+    margin-bottom: -5vw;
+  }
+}
+@media (min-width: 1000px) {
   .final {
     grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
-    gap: 24px 40px;
+    gap: 24px 44px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .turn {
+  .turn,
+  .turn-pin {
     height: auto;
+    min-height: 0;
   }
   .turn-pin {
-    position: static;
-    height: auto;
+    position: relative;
+    min-height: 86svh;
   }
-  .turn .wrap {
-    grid-template-rows: auto;
-    gap: 24px;
-    padding-block: 32px 40px;
+  .turn-say {
+    grid-auto-flow: row;
+    gap: 12px 40px;
   }
-  .turn .scrub {
-    animation-play-state: paused;
-    animation-timeline: auto;
-    animation-duration: 0.5s;
-    animation-delay: -1s;
+  .turn-say p {
+    grid-area: auto;
+    max-width: 26ch;
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    line-height: 1.2;
+    opacity: 1 !important;
+    transform: none !important;
   }
-  .turn p.scrub,
-  .cup-photos > .scrub {
+  .final {
+    opacity: 1;
+  }
+  .final,
+  .win-photo > .scrub {
+    transform: none;
     animation: none;
   }
   .tape-line i,
   .tape-head,
   .tape-head span {
     transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 761px) {
+  .turn-say {
+    grid-template-columns: 1fr 1fr;
   }
 }

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { asset, both, hex, https, photo, same, text } from "./both";
 import { stack } from "./esports";
-import recordingData from "./recordings.json";
+import { recordings, type Recording } from "./recordings";
 
 const GH = "https://github.com/xvierpalopo";
 
@@ -18,12 +18,13 @@ const workSchema = z.object({
   links: z.array(z.object({ label: both, href: https, download: z.boolean().optional() })),
   /** Plain words where a download button would be, for anything that isn’t out yet. */
   soon: both.optional(),
-  /** Real screens only. */
+  /** The picture of a film before it plays. */
   cover: z.object({ src: asset, video: asset.optional(), width: z.number(), height: z.number(), alt: both }).optional(),
   why: z.array(both).min(1),
   steps: z.array(z.object({ name: both, text: both })).min(3).max(6),
   proof: z.array(z.object({ value: both, label: both, source: both })),
-  figures: z.array(photo),
+  /** Real screens. The page uses them until a recording brings its own stills. */
+  figures: z.array(photo).default([]),
   /** From the day itself. */
   photos: z.array(photo).default([]),
   lesson: both.optional(),
@@ -56,7 +57,6 @@ export const works = z.array(downloadable).length(9).parse([
       { label: { id: "Lihat kodenya", en: "See the code" }, href: `${GH}/putaranfile` },
     ],
     soon: { id: "Versi Windows segera hadir", en: "Windows version coming soon" },
-    cover: { src: "/assets/work/putaranfile-donut.webp", width: 1520, height: 1000, alt: { id: "Cincin kaca PutaranFile terbuka di atas beberapa file di desktop", en: "The PutaranFile glass ring open over a few files on the desktop" } },
     why: [
       { id: "Situs hapus latar yang benar-benar gratis sudah hampir habis, dan yang tersisa mengembalikan gambar yang sudah dikecilkan. Bawaan macOS hasilnya kasar dan tidak bisa buat video.", en: "Truly free background removers have almost disappeared, and the ones left hand back a shrunken image. The one built into macOS is rough and can’t do video." },
       { id: "PutaranFile mengerjakan semuanya tanpa internet. Tahan Option, seret file, cincin kaca muncul di kursor. Lepas di salah satu irisan buat hapus latar, kecilkan ukuran, atau ubah format.", en: "PutaranFile does all of it offline. Hold Option, drag a file, and a glass ring opens at the cursor. Drop it on a slice to remove the background, shrink it or convert it." },
@@ -73,7 +73,9 @@ export const works = z.array(downloadable).length(9).parse([
       { value: same("7"), label: { id: "ukuran video, dari asli sampai 144p", en: "video sizes, from original down to 144p" }, source: { id: "Rilis v0.4.0", en: "v0.4.0 release" } },
     ],
     figures: [
+      { src: "/assets/work/putaranfile-donut.webp", width: 1520, height: 1000, alt: { id: "Cincin kaca PutaranFile terbuka di atas beberapa file di desktop", en: "The PutaranFile glass ring open over a few files on the desktop" }, caption: { id: "Cincinnya terbuka tepat di kursor.", en: "The ring opens right at the cursor." } },
       { src: "/assets/work/putaranfile-control.webp", width: 1600, height: 1098, alt: { id: "Jendela Control Center dengan pengaturan cincin dan pratinjau", en: "Control Center window with ring settings and a preview" }, caption: { id: "Control Center, tempat memilih dan mengurutkan irisan.", en: "Control Center, where you choose and order the slices." } },
+      { src: "/assets/rekaman/putaranfile-2.webp", width: 1920, height: 1080, alt: { id: "Sisi kedua cincin untuk sebuah video: 720p, WEBM, M4A, dan MKV", en: "The second side of the ring for a video: 720p, WEBM, M4A and MKV" }, caption: { id: "Sisi baliknya, untuk video.", en: "The other side, for a video." } },
     ],
     lesson: { id: "Python, FFmpeg, dan model fotonya ikut di dalam aplikasi. Orang tidak akan pasang Homebrew cuma buat mengecilkan foto.", en: "Python, FFmpeg and the photo model ship inside the app. Nobody installs Homebrew just to shrink a photo." },
     limits: { id: "Aplikasinya belum punya tanda tangan berbayar, jadi macOS dan Windows memberi peringatan saat pertama dibuka. Versi Windows tertinggal satu rilis dan belum diuji dengan GPU sungguhan.", en: "The builds aren’t signed with a paid certificate, so macOS and Windows warn you on first launch. Windows is one release behind and hasn’t been tested on a real GPU." },
@@ -92,7 +94,6 @@ export const works = z.array(downloadable).length(9).parse([
       { label: { id: "Belajar bahasanya", en: "Learn the language" }, href: "https://dugongin-inggris.vercel.app" },
       { label: { id: "Lihat kodenya", en: "See the code" }, href: `${GH}/dugonginaja` },
     ],
-    cover: { src: "/assets/work/dugong-aja.webp", width: 1452, height: 840, alt: { id: "Halaman depan DugonginAja dengan lima karakter di atas judul Nyanyi lagu asing semudah baca Indonesia", en: "DugonginAja home screen with five characters above a headline about singing foreign songs as easily as reading Indonesian" } },
     why: [
       { id: "Tulisan Indonesia dibaca persis seperti ejaannya. Kalau bisa membaca “Cintaku”, pasti bisa mengucapkannya. Lirik Korea, Prancis, atau Arab tidak begitu, dan ejaan Latin yang beredar dibuat untuk penutur bahasa Inggris.", en: "Indonesian is read the way it’s spelled. If you can read “Cintaku”, you can say it. Korean, French or Arabic lyrics don’t give you that, and the usual romanisation is written for English speakers." },
       { id: "DugonginAja mengubah lirik asing jadi ejaan santai, seperti yang diketik teman di chat. Semuanya diproses di HP, jadi tidak ada biaya per lagu dan teksnya tidak ke mana-mana. DugonginBahasa pakai mesin yang sama buat belajar bicara 16 bahasa.", en: "DugonginAja turns foreign lyrics into the casual spelling a friend would text you. It all runs on the phone, so a song costs nothing to process and the text stays put. DugonginBahasa uses the same engine to teach speaking in 16 languages." },
@@ -108,9 +109,7 @@ export const works = z.array(downloadable).length(9).parse([
       { value: { id: "327.799", en: "327,799" }, label: { id: "parameter di model yang dipakai", en: "parameters in the shipped model" }, source: { id: "Laporan ML v2.1", en: "ML v2.1 report" } },
       { value: { id: "240 ms", en: "240 ms" }, label: { id: "rata-rata untuk lagu 50 baris", en: "average for a 50-line song" }, source: { id: "Uji lokal", en: "Local benchmark" } },
     ],
-    figures: [
-      { src: "/assets/work/dugong-bahasa.webp", width: 1368, height: 770, alt: { id: "Halaman DugonginBahasa dengan latihan menyusun kalimat di layar HP", en: "DugonginBahasa page with a sentence-building exercise on a phone" }, caption: { id: "DugonginBahasa, aplikasi belajar dari mesin yang sama.", en: "DugonginBahasa, the lesson app built on the same engine." } },
-    ],
+    figures: [],
     lesson: { id: "Lonjakan terbesarnya datang dari membetulkan aturan bahasa. Dari situ saja soal yang benar naik dari 218 ke 375, sebelum modelnya dilatih ulang.", en: "The biggest jump came from fixing the language rules. That alone took it from 218 to 375 correct answers, before the model was retrained." },
     limits: { id: "Bahasa Arab tanpa harakat masih paling lemah: 14 dari 20 di soal tersulit. Pemutaran lewat Spotify Premium belum diuji di HP sungguhan.", en: "Arabic without vowel marks is still the weakest: 14 of 20 on the hardest set. Spotify Premium playback hasn’t been tested on a physical phone." },
   },
@@ -128,7 +127,6 @@ export const works = z.array(downloadable).length(9).parse([
       { label: { id: "Buka demonya", en: "Open the demo" }, href: "https://toolmate-stack2026.vercel.app/demo" },
       { label: { id: "Lihat kodenya", en: "See the code" }, href: `${GH}/toolmate-stack2026` },
     ],
-    cover: { src: "/assets/media/toolmate.jpg", video: "/assets/media/toolmate.mp4", width: 1280, height: 804, alt: { id: "Tiga layar ToolMate: memotret AC bocor, laporan keamanan, dan teknisi terdekat", en: "Three ToolMate screens: photographing a leaking AC, the safety report, and nearby technicians" } },
     why: [
       { id: "Biasanya kita cari tukang lewat tetangga dan baru tahu harganya di depan pintu. ToolMate mempertemukan pemilik rumah dengan teknisi AC, pipa, dan listrik, tapi bahayanya dicek dulu.", en: "In Indonesia you usually find a repair person through a neighbour and learn the price at the door. ToolMate connects homeowners with AC, plumbing and electrical technicians, and checks for danger first." },
       { id: "Bagian saya: aplikasi Next.js, API, basis data Supabase, dan pengujian aturan keamanannya.", en: "My part: the Next.js app, the API, the Supabase database and the tests for the safety rules." },
@@ -164,7 +162,6 @@ export const works = z.array(downloadable).length(9).parse([
       { label: { id: "Lihat kodenya", en: "See the code" }, href: `${GH}/LumiLite` },
     ],
     soon: { id: "Versi Windows segera hadir", en: "Windows version coming soon" },
-    cover: { src: "/assets/work/lumi-lite-panel.webp", width: 1600, height: 900, alt: { id: "Panel Lumi Lite terbuka dari notch MacBook dengan jadwal kelas dan peringatan hujan", en: "Lumi Lite open from the MacBook notch with today’s classes and a rain alert" } },
     why: [
       { id: "Jadwal saya ada di satu situs kampus, tugas di situs lain, dan hujan Depok tidak peduli dua-duanya. Lumi Lite menaruh ketiganya di balik notch.", en: "My schedule lives on one campus site, my assignments on another, and the rain in Depok ignores both. Lumi Lite puts all three behind the notch." },
       { id: "Arahkan kursor, dia terbuka. Pergi, dia melipat lagi jadi strip dengan dua mata piksel yang sesekali melirik. Idenya terinspirasi SeeLumi, tapi proyeknya open source dan berdiri sendiri.", en: "Point at it and it opens. Move away and it folds back into a strip with two pixel eyes that glance around now and then. It’s inspired by SeeLumi, but it’s its own open-source project." },
@@ -198,7 +195,6 @@ export const works = z.array(downloadable).length(9).parse([
       { label: { id: "Pilih kursi", en: "Pick a seat" }, href: "https://ddp1-g-kel14.vercel.app" },
       { label: { id: "Lihat kodenya", en: "See the code" }, href: `${GH}/ddp1-g-kel14` },
     ],
-    cover: { src: "/assets/media/titiket.jpg", video: "/assets/media/titiket.mp4", width: 1280, height: 804, alt: { id: "Denah kursi stadion GBK di sebelah pemandangan 3D dari kursi yang dipilih", en: "Seat map of the GBK stadium beside a 3D view from the selected seat" } },
     why: [
       { id: "Tugasnya cuma bikin proyek Python. Denah kursi selalu datar, jadi orang beli tiket tanpa tahu bakal lihat apa dari sana.", en: "The brief only asked for a Python project. Seat maps are flat, so people buy a ticket without knowing what they’ll see from it." },
       { id: "titiket.com menaruh kamera di kursimu, di bioskop atau stadion GBK, lalu menilai pemandangannya: seberapa banyak panggung yang terlihat, seberapa mendongak lehermu, dan apa yang menghalangi.", en: "titiket.com places a camera at your seat, in a cinema or the GBK stadium, then scores the view: how much stage you see, how far your neck tilts, and what’s in the way." },
@@ -214,10 +210,7 @@ export const works = z.array(downloadable).length(9).parse([
       { value: { id: "234 jadi 1", en: "234 to 1" }, label: { id: "permintaan basis data untuk satu denah", en: "database queries to load one seat map" }, source: REPO },
       { value: same("240"), label: { id: "uji otomatis lolos", en: "automated tests passing" }, source: REPO },
     ],
-    figures: [
-      { src: "/assets/work/titiket-gbk.webp", width: 1120, height: 718, alt: { id: "Denah stadion dengan pemandangan 3D saat senja", en: "Stadium seat map with a 3D view at golden hour" }, caption: { id: "Stadion GBK saat senja, dari kategori 3.", en: "The GBK stadium at golden hour, from category 3." } },
-      { src: "/assets/work/titiket-xxi.webp", width: 1120, height: 718, alt: { id: "Denah bioskop dengan pemandangan 3D ke layar", en: "Cinema seat map with a 3D view of the screen" }, caption: { id: "Versi bioskop, dengan trailer yang diputar di layar 3D.", en: "The cinema version, with a trailer playing on the 3D screen." } },
-    ],
+    figures: [],
     lesson: { id: "Library machine learning bikin ukurannya lewat batas server 250 MB. Akhirnya rekomendasinya saya tulis ulang dari nol, sekalian jadi paham rumusnya.", en: "The machine learning libraries pushed it past the 250 MB server limit. I rewrote the recommender from scratch and finally understood the formula." },
     limits: { id: "Ini tugas kuliah: pembayarannya simulasi dan daftar konsernya contoh.", en: "This is coursework: payments are simulated and the concerts are samples." },
   },
@@ -338,14 +331,22 @@ export const works = z.array(downloadable).length(9).parse([
   },
 ]);
 
-/** Evans’ own screen recordings, by project. `npm run rekaman` writes the file; a project without one shows its demo alone. */
-export const recordings: Partial<Record<string, { src: string; poster: string; width: number; height: number }>> = z
-  .partialRecord(z.enum(["lumi-lite", "putaranfile"]), z.object({ src: asset, poster: asset, width: z.number(), height: z.number() }))
-  .parse(recordingData);
+/**
+ * A silent loop for each project: the recordings of the five products, and three more that live with their pages.
+ * peniruwarna’s is Evans’ own photo through colour tables written by the real engine. SnapBar’s is the app’s own
+ * shelf view with sample screenshots. The skills are text, so their names are the picture.
+ */
+const loop = (video: string, poster: string) => ({ video: `/assets/${video}.mp4`, poster: `/assets/${poster}.webp` });
+export const films: Partial<Record<string, Pick<Recording, "wide" | "tall">>> = {
+  ...recordings,
+  "through-the-clock": { wide: loop("film/artfest", "film/through-the-clock"), tall: loop("film/artfest-sm", "film/through-the-clock") },
+  peniruwarna: { wide: loop("demo/peniruwarna-wide", "demo/peniruwarna-wide"), tall: loop("demo/peniruwarna-tall", "demo/peniruwarna-tall") },
+  "customflow-snapbar": { wide: loop("demo/snapbar-wide", "demo/snapbar-wide"), tall: loop("demo/snapbar-tall", "demo/snapbar-tall") },
+};
 
 export const workBySlug = new Map(works.map((w) => [w.slug, w]));
 
-/** The six skills, for the picker on their page. */
+/** The six skills, by what someone would ask them. */
 export const skills = z.array(z.object({ name: text, task: both, does: both })).length(6).parse([
   { name: "akhirdepan", task: { id: "Rapikan halaman ini", en: "Clean up this page" }, does: { id: "Mengurus tampilan: tata letak, huruf, warna, dan gerak.", en: "Handles the look: layout, type, colour and motion." } },
   { name: "tumpukanfull", task: { id: "Buat fitur dari basis data sampai tombol", en: "Build a feature from database to button" }, does: { id: "Merencanakan dan mengerjakan fitur lintas lapisan, dengan uji di tiap tahap.", en: "Plans and builds features across every layer, with a test at each stage." } },
@@ -356,11 +357,11 @@ export const skills = z.array(z.object({ name: text, task: both, does: both })).
 ]);
 
 export const catalogue = z
-  .object({ tab: both, title: both, lead: both, role: both, status: both, team: both, stack: both, how: both, lesson: both, limits: both, next: both, promo: both, recording: both, tryIt: both, recorded: both })
+  .object({ tab: both, title: both, lead: both, role: both, status: both, team: both, stack: both, how: both, lesson: both, limits: both, next: both, chapters: both, film: both, promo: both, sound: z.object({ on: both, off: both }) })
   .parse({
     tab: { id: "Karya Evans Kano", en: "Work by Evans Kano" },
     title: { id: "Semua karya", en: "All the work" },
-    lead: { id: "Aplikasi, situs, film, dan alat buat diri sendiri. Hampir semuanya bisa dicoba di halamannya.", en: "Apps, sites, a film, and tools I made for myself. You can try nearly all of them right on their page." },
+    lead: { id: "Aplikasi, situs, satu film, dan alat yang saya buat karena saya butuh.", en: "Apps, sites, one film, and tools I made because I needed them." },
     role: { id: "Bagian saya", en: "My part" },
     status: { id: "Sekarang", en: "Right now" },
     team: { id: "Tim", en: "Team" },
@@ -369,8 +370,8 @@ export const catalogue = z
     lesson: { id: "Yang saya pelajari", en: "What I learned" },
     limits: { id: "Yang belum beres", en: "What isn’t finished" },
     next: { id: "Berikutnya", en: "Next" },
-    promo: { id: "Film promonya, 42 detik, saya bikin pakai Remotion. Suaranya bisa dinyalakan.", en: "The 42-second film I made for it in Remotion. You can turn the sound on." },
-    recording: { id: "Rekaman", en: "Recording" },
-    tryIt: { id: "Coba sendiri", en: "Try it yourself" },
-    recorded: { id: "Rekaman layar aplikasinya, pakai data contoh.", en: "The real app, recorded with sample data." },
+    chapters: { id: "Bagian-bagian rekamannya", en: "Parts of the recording" },
+    film: { id: "Rekaman layarnya", en: "Screen recording" },
+    promo: { id: "Film promonya, 42 detik. Saya buat di Remotion.", en: "The 42-second promo film. I made it in Remotion." },
+    sound: { on: { id: "Suara nyala", en: "Sound on" }, off: { id: "Nyalakan suara", en: "Turn sound on" } },
   });

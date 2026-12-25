@@ -1,10 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useRef, ViewTransition, type CSSProperties } from "react";
+import { useEffect, useRef, ViewTransition, type CSSProperties } from "react";
 import { pathFor } from "@/lib/routes";
-import { setSound, useSound } from "@/lib/sound";
-import { sfx } from "./head/sfx";
+import { meter, setSound, useSound } from "@/lib/sound";
+import { REDUCED } from "@/lib/use-media";
 import { Go, Out, T, useSite } from "./site";
 import "./bar.css";
 
@@ -15,7 +15,7 @@ export function Bar() {
   const sheet = useRef<HTMLDialogElement>(null);
   const current = (to: (typeof nav)[number]["to"]) => (pathname.startsWith(pathFor(to, lang)) ? "page" : undefined);
   const language = (
-    <button type="button" lang={lang === "id" ? "en" : "id"} onClick={swap}>
+    <button type="button" data-sound="language" lang={lang === "id" ? "en" : "id"} onClick={(e) => swap(e.currentTarget)}>
       {lang === "id" ? "English" : "Indonesia"}
     </button>
   );
@@ -55,8 +55,8 @@ export function Bar() {
             </div>
           </div>
           <ul className="sheet-links">
-            {nav.map(({ to, label }) => (
-              <li key={to}>
+            {nav.map(({ to, label }, i) => (
+              <li key={to} style={{ "--i": i } as CSSProperties}>
                 <Go to={to} aria-current={current(to)} onClick={close}>
                   <T v={label} />
                 </Go>
@@ -77,37 +77,42 @@ export function Bar() {
   );
 }
 
-/** Place, reach, height at rest and seconds per swing. Three paces that never line up. */
+/** Where each bar stands, how far it reaches and how high it is when nothing plays. One bar per band: low, middle, high. */
 const LEVELS = [
-  [14.4, 4.2, 0.5, 0.92],
-  [18.3, 6.4, 0.62, 1.27],
-  [22.2, 3.6, 0.42, 1.06],
+  [14.4, 6.2, 0.2],
+  [18.3, 8, 0.28],
+  [22.2, 5.6, 0.16],
 ] as const;
 
-/** Music and effects, on every page. Off until it is pressed. */
+/** Music and effects, on every page. Off until it is pressed. The bars show what is really playing. */
 function Sound() {
   const { lang, words } = useSite();
   const on = useSound();
+  const bars = useRef<(SVGLineElement | null)[]>([]);
+
+  useEffect(() => {
+    if (!on || window.matchMedia(REDUCED).matches) return;
+    const heights = LEVELS.map(([, , rest]) => rest);
+    let frame = requestAnimationFrame(function draw() {
+      LEVELS.forEach(([, , rest], i) => {
+        const goal = Math.max(rest, Math.min(1, meter(i as 0 | 1 | 2) * 1.35));
+        // Up at once, down slowly, like the needle of a real meter.
+        heights[i]! += (goal - heights[i]!) * (goal > heights[i]! ? 0.5 : 0.09);
+        bars.current[i]?.style.setProperty("transform", `scaleY(${heights[i]!.toFixed(3)})`);
+      });
+      frame = requestAnimationFrame(draw);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [on]);
+
   return (
-    <button
-      type="button"
-      className="bar-sound"
-      aria-pressed={on}
-      aria-label={words.sound[on ? "on" : "off"][lang]}
-      onClick={() => {
-        setSound(!on);
-        sfx.hello();
-      }}
-    >
+    <button type="button" className="bar-sound" data-sound="none" aria-pressed={on} aria-label={words.sound[on ? "on" : "off"][lang]} onClick={() => setSound(!on)}>
       <svg viewBox="0 0 24 20" width="24" height="20" aria-hidden="true">
         <path d="M2.4 8v4a.6.6 0 0 0 .6.6h2.3l4 3.3a.5.5 0 0 0 .8-.4V4.5a.5.5 0 0 0-.8-.4l-4 3.3H3a.6.6 0 0 0-.6.6Z" fill="currentColor" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-        {LEVELS.map(([x, reach, rest, pace]) => (
-          <line key={x} className="level" x1={x} x2={x} y1={10 - reach} y2={10 + reach} style={{ "--rest": rest, "--dot": (1.2 / (reach + 1.2)).toFixed(3), "--pace": `${pace}s` } as CSSProperties} />
+        {LEVELS.map(([x, reach, rest], i) => (
+          <line key={x} ref={(el) => void (bars.current[i] = el)} className="level" x1={x} x2={x} y1={10 - reach} y2={10 + reach} style={{ "--rest": rest } as CSSProperties} />
         ))}
-        <g>
-          <line x1="1.6" y1="3.4" x2="12.4" y2="16.6" />
-          <line x1="1.6" y1="3.4" x2="12.4" y2="16.6" />
-        </g>
+        <path className="bar-mute" d="m13.6 6.6 6.8 6.8m0-6.8-6.8 6.8" />
       </svg>
     </button>
   );

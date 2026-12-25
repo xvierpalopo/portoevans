@@ -1,0 +1,143 @@
+/* One photo at full size. flight.ts moves it and writes --dim, --round, --near and --paper. */
+.photos {
+  --top: calc(64px + env(safe-area-inset-top));
+  --foot: calc(88px + env(safe-area-inset-bottom));
+  --side: 12px;
+  --dim: 0;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: clip;
+  background: none;
+  color: #fff;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.photos:not([open]) {
+  display: none;
+}
+.photos::backdrop {
+  background: none;
+}
+.photos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0c0806;
+  opacity: calc(var(--dim) * 0.988);
+}
+.photos-strip {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  /* One finger is ours, two can still pinch. */
+  touch-action: pinch-zoom;
+}
+.photos-strip:active {
+  cursor: grabbing;
+}
+.photos-slide {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.photos-photo {
+  --wide: min(100vw - 2 * var(--side), (100dvh - var(--top) - var(--foot)) * var(--r), var(--full));
+  position: absolute;
+  left: calc(50% - var(--wide) / 2);
+  top: calc(var(--top) + (100dvh - var(--top) - var(--foot) - var(--wide) / var(--r)) / 2);
+  width: var(--wide);
+  height: calc(var(--wide) / var(--r));
+  pointer-events: auto;
+  will-change: transform;
+}
+/* The paper it was printed on, seen only near its place on the page. */
+.photos-photo::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--paper, 0px) * -1);
+  border-radius: calc(var(--round, 4px) + var(--paper, 0px) / 4);
+  background: var(--paper-color, transparent);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.5);
+  opacity: var(--near, 0);
+}
+.photos-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--round, 4px);
+}
+.photos-photo img + img {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.photos-photo img + img[data-in] {
+  opacity: 1;
+}
+
+.photos-top,
+.photos-foot {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: var(--margin);
+  opacity: var(--dim);
+  pointer-events: none;
+}
+.photos-top {
+  top: env(safe-area-inset-top);
+  height: 64px;
+  justify-content: space-between;
+}
+.photos-foot {
+  bottom: env(safe-area-inset-bottom);
+  height: 88px;
+}
+.photos:not([data-closing]) .btn {
+  pointer-events: auto;
+}
+.photos-count {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.72);
+}
+.photos-foot .h3 {
+  flex: 1;
+  text-wrap: balance;
+}
+.photos .btn-line {
+  border-color: rgb(255 255 255 / 0.4);
+}
+.photos .btn-line:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--color-ink);
+}
+.photos .btn[aria-disabled="true"] {
+  opacity: 0.35;
+}
+.photos :focus-visible {
+  outline-color: #fff;
+}
+
+/* On the page: the place a photo has left, until it comes back. */
+[data-photo][data-out] {
+  opacity: 0 !important;
+}
+
+@media (min-width: 761px) {
+  .photos {
+    --side: var(--margin);
+  }
+}

@@ -58,6 +58,10 @@ button {
   border-radius: 99px;
 }
 
+:is(.lit, .show, .premiere, .cinema-view) :focus-visible {
+  outline-color: currentColor;
+}
+
 ::selection {
   background: var(--color-ink);
   color: #fff;
@@ -80,8 +84,21 @@ button {
     transition: background-color 0.18s, color 0.18s, transform 0.45s var(--ease-out);
   }
   .btn-line {
+    border-color: currentColor;
     background: transparent;
     color: inherit;
+  }
+  /* The one button that matters on a lit set wears the colour of its lamp. */
+  .btn-key {
+    border-color: var(--key);
+    background: var(--key);
+    color: var(--color-ink);
+  }
+  .lit .btn-line:hover,
+  .show .btn-line:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--color-ink);
   }
   .btn-line:hover {
     background: var(--color-ink);

@@ -1,58 +1,49 @@
 import { Tangent } from "@/components/demos/tangent";
+import { Lit } from "@/components/lit";
 import { Semesters } from "@/components/semesters";
 import { T } from "@/components/site";
 import { Weigh } from "@/components/weigh";
-import { degree, semesters, units } from "@/content/degree";
+import { degree, lastLoad, loads, semesters } from "@/content/degree";
 import { Page } from "./page";
 import "./degree.css";
 
-export const degreeColor = "#B9A2FF";
+type Words = (typeof degree)["title"];
 
-const Versus = ({ rows }: { rows: { name: (typeof degree)["title"]; ai: (typeof degree)["title"]; cs: (typeof degree)["title"] }[] }) => (
-  <table className="versus">
-    <thead>
-      <tr>
-        <td />
-        <th scope="col">
-          <T v={degree.ai} />
-        </th>
-        <th scope="col">
-          <T v={degree.cs} />
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      {rows.map((row) => (
-        <tr key={row.name.en}>
-          <th scope="row">
-            <T v={row.name} />
-          </th>
-          <td>
-            <b>
-              <T v={degree.ai} />
-            </b>
-            <T v={row.ai} />
-          </td>
-          <td>
-            <b>
-              <T v={degree.cs} />
-            </b>
-            <T v={row.cs} />
-          </td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+/** Both degrees next to each other, one question per row. `big` is for answers of two words, the other for paragraphs. */
+const Versus = ({ rows, big }: { rows: { name: Words; ai: Words; cs: Words }[]; big?: boolean }) => (
+  <dl className="vs" data-big={big || undefined}>
+    {rows.map((row) => (
+      <div key={row.name.en}>
+        <dt>
+          <T v={row.name} />
+        </dt>
+        {(["ai", "cs"] as const).map((side) => (
+          <dd key={side} data-side={side}>
+            <span>
+              <T v={degree[side]} />
+            </span>
+            <p>
+              <T v={row[side]} />
+            </p>
+          </dd>
+        ))}
+      </div>
+    ))}
+  </dl>
 );
 
 export const DegreePage = () => (
-  <Page color={degreeColor} tab={degree.tab} title={degree.title} lead={degree.lead}>
+  <Page
+    tone="degree"
+    lamp={["22%", "0%"]}
+    tab={degree.tab}
+    title={degree.title}
+    lead={degree.lead}
+    extra={<Weigh loads={loads} last={lastLoad} names={{ ai: degree.ai, cs: degree.cs }} credits={degree.credits} semester={degree.semester} words={degree.weigh} />}
+  >
     <section className="white">
       <div className="wrap">
-        <Weigh units={units} names={{ ai: degree.ai, cs: degree.cs }} credits={degree.credits} words={degree.weigh} />
-        <div className="versus-big">
-          <Versus rows={degree.answer.map(({ q, ai, cs }) => ({ name: q, ai, cs }))} />
-        </div>
+        <Versus big rows={degree.answer.map(({ q, ai, cs }) => ({ name: q, ai, cs }))} />
 
         <h2 className="h1">
           <T v={degree.planTitle} />
@@ -64,61 +55,60 @@ export const DegreePage = () => (
         <p className="note">
           <T v={degree.legend} />
         </p>
+      </div>
+    </section>
 
+    <Lit tone="degree" lamp={["78%", "0%"]} className="bend">
+      <div className="wrap bend-text">
+        <h2 className="h1">
+          <T v={degree.zoom.title} />
+        </h2>
+        <p className="lead">
+          <T v={degree.zoom.text} />
+        </p>
+      </div>
+      <Tangent words={degree.zoom} />
+    </Lit>
+
+    <section className="white">
+      <div className="wrap">
         <h2 className="h1">
           <T v={degree.changesTitle} />
         </h2>
         <Versus rows={degree.changes} />
-      </div>
-    </section>
 
-    <section className="band" style={{ background: degreeColor }}>
-      <div className="wrap">
-        <div className="intro-row">
-          <h2 className="h1">
-            <T v={degree.zoom.title} />
-          </h2>
-          <p className="lead">
-            <T v={degree.zoom.text} />
-          </p>
-        </div>
-        <Tangent words={degree.zoom} />
-      </div>
-    </section>
-
-    <section className="white">
-      <div className="wrap">
         <h2 className="h1">
           <T v={degree.ratingsTitle} />
         </h2>
         <p className="lead">
           <T v={degree.ratingsText} />
         </p>
-        <ul className="ratings">
+        <ul className="hard">
           {degree.ratings.map((r) => (
             <li key={r.name.en}>
-              <h3 className="h3">
-                <T v={r.name} />
-              </h3>
-              <p className="ratings-score">
-                <span aria-hidden="true">
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <i key={n} data-on={n <= r.score || undefined} />
-                  ))}
-                </span>
-                {r.score} <T v={degree.hard} />
+              <p className="hard-score" data-score={r.score}>
+                <b>{r.score}</b> <T v={degree.hard} />
               </p>
-              <p>
-                <T v={r.why} />
-              </p>
+              <div>
+                <h3 className="h2">
+                  <T v={r.name} />
+                </h3>
+                <p>
+                  <T v={r.why} />
+                </p>
+              </div>
             </li>
           ))}
         </ul>
+      </div>
+    </section>
 
-        <h2 className="h1">
+    <Lit tone="degree" lamp={["30%", "10%"]} className="instead">
+      <div className="wrap">
+        <h2 className="lead">
           <T v={degree.deeperTitle} />
         </h2>
-        <ul className="h2 deeper">
+        <ul>
           {degree.deeper.map((d) => (
             <li key={d.en}>
               <T v={d} />
@@ -129,6 +119,6 @@ export const DegreePage = () => (
           <T v={degree.sources} />
         </p>
       </div>
-    </section>
+    </Lit>
   </Page>
 );

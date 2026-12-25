@@ -1,17 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { createContext, useContext, useEffect, useMemo, useState, type ComponentProps, type ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import type { Both, Lang } from "@/content/both";
+import { flushSync } from "react-dom";
 import { inLang, pathFor, places, type Place } from "@/lib/routes";
 import { resumeSound } from "@/lib/sound";
+import { REDUCED } from "@/lib/use-media";
 import { Arrivals } from "./arrivals";
 import { sfx } from "./head/sfx";
 import { Scrub } from "./scrub";
 
 type Words = { menu: Both; close: Both; outside: Both; play: Both; pause: Both; sound: { on: Both; off: Both } };
-type Site = { lang: Lang; swap: () => void; nav: { to: Place; label: Both }[]; links: { label: string; href: string }[]; email: string; words: Words };
+type Site = { lang: Lang; home: Lang; swap: (from?: HTMLElement) => void; nav: { to: Place; label: Both }[]; links: { label: string; href: string }[]; email: string; words: Words };
 
 const Context = createContext<Site | null>(null);
 export const useSite = () => useContext(Context)!;
@@ -25,27 +27,51 @@ export const useSay = () => {
 const whole = (text: string) => text.replace(/(?<!\p{L})(\p{L}{2,})-(?=\1)/giu, "$1\u2011");
 
 /** Holds the language. Switching swaps the words in place and rewrites the address, without a reload. */
-export function SiteProvider({ first, children, ...rest }: Omit<Site, "lang" | "swap"> & { first: Lang; children: ReactNode }) {
+export function SiteProvider({ first, children, ...rest }: Omit<Site, "lang" | "home" | "swap"> & { first: Lang; children: ReactNode }) {
   const [lang, setLang] = useState(first);
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
   useEffect(() => resumeSound(".bar-sound"), []);
+  const pathname = usePathname();
+  // After a switch the visitor stays in the document they arrived in, so a page can come in under its other address.
+  useLayoutEffect(() => {
+    const other = lang === "id" ? "en" : "id";
+    const want = inLang(pathname, lang);
+    if (want !== pathname && inLang(pathname, other) === pathname) window.history.replaceState(null, "", want + window.location.hash);
+  }, [pathname, lang]);
   const { nav, links, email, words } = rest;
   const value = useMemo<Site>(
     () => ({
       lang,
+      home: first,
       nav,
       links,
       email,
       words,
-      swap() {
+      swap(from) {
         const next = lang === "id" ? "en" : "id";
-        window.history.replaceState(null, "", inLang(window.location.pathname, next) + window.location.hash);
-        setLang(next);
+        const turn = () => {
+          window.history.replaceState(null, "", inLang(window.location.pathname, next) + window.location.hash);
+          setLang(next);
+        };
+        // An open menu lies above everything a transition can show, so there the words simply change.
+        if (!document.startViewTransition || window.matchMedia(REDUCED).matches || document.querySelector("dialog[open]")) return turn();
+        const box = from?.getBoundingClientRect();
+        if (box) {
+          document.documentElement.style.setProperty("--lang-x", `${box.x + box.width / 2}px`);
+          document.documentElement.style.setProperty("--lang-y", `${box.y + box.height / 2}px`);
+        }
+        const update = () => flushSync(turn);
+        try {
+          document.startViewTransition({ update, types: ["lang"] });
+        } catch {
+          // Older browsers take only the function.
+          document.startViewTransition(update);
+        }
       },
     }),
-    [lang, nav, links, email, words],
+    [lang, first, nav, links, email, words],
   );
   return (
     <Context value={value}>
@@ -89,11 +115,8 @@ function aim(link: HTMLElement, spot?: Spot | null) {
   const W = window.innerWidth;
   const H = window.innerHeight;
   const screen = link.querySelector("[data-screen]") ?? link.closest("section, li")?.querySelector("[data-screen]");
-  // A project that is still small inside its device: the whole device screen, not just the demo on it.
-  const device = link.closest(".dive")?.querySelector(".dive-in")?.getBoundingClientRect();
-  const small = device && device.width < W * 0.96 ? device : null;
-  const box = small ?? (screen ?? link).getBoundingClientRect();
-  let { x, y, w, h } = spot ?? { x: box.x, y: box.y, w: box.width, h: small ? (small.width * H) / W : box.height };
+  const box = (screen ?? link).getBoundingClientRect();
+  let { x, y, w, h } = spot ?? { x: box.x, y: box.y, w: box.width, h: box.height };
   // Only the part that can be seen, and never a sliver.
   const left = Math.max(0, x);
   const top = Math.max(0, y);
@@ -116,14 +139,29 @@ function aim(link: HTMLElement, spot?: Spot | null) {
 }
 
 export function Go({ to, slug, hash = "", spot, onClick, ...rest }: GoProps) {
-  const { lang } = useSite();
+  const { lang, home } = useSite();
   const pathname = usePathname();
+  const router = useRouter();
   const way = heading(pathname, to, slug);
+  /*
+   * Each language has its own document, and Next loads a new one when a link crosses over. Every page holds both
+   * languages, so after a switch the link opens the same page on this side instead, and SiteProvider fixes the address.
+   */
+  const near = lang === home ? null : pathFor(to, home, slug) + hash;
+  useEffect(() => {
+    if (near) router.prefetch(near);
+  }, [near, router]);
   return (
     <Link
       href={pathFor(to, lang, slug) + hash}
       {...rest}
       transitionTypes={[way]}
+      prefetch={near ? false : undefined}
+      onNavigate={(event) => {
+        if (!near) return;
+        event.preventDefault();
+        router.push(near, { transitionTypes: [way] });
+      }}
       onClick={(event) => {
         if (slug) aim(event.currentTarget, spot?.());
         if (way === "into") sfx.enter();

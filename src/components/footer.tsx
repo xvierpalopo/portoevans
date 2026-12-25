@@ -1,13 +1,15 @@
+import Image from "next/image";
 import { site } from "@/content/site";
+import { Lit } from "./lit";
 import { Go, Out, T } from "./site";
 
 export const Footer = () => (
-  <footer className="foot-page">
+  <Lit as="footer" tone="home" className="foot-page">
     <div className="wrap foot-grid">
-      <div>
-        <h2 className="h2">
-          <T v={site.contact.title} />
-        </h2>
+      <h2 className="h0">
+        <T v={site.contact.title} />
+      </h2>
+      <div className="foot-say">
         <p className="lead">
           <T v={site.contact.text} />
         </p>
@@ -20,29 +22,24 @@ export const Footer = () => (
           </a>
         </div>
       </div>
-      <nav aria-label="Footer">
-        <ul>
-          <li>
-            <Go to="home">
-              <T v={site.home} />
-            </Go>
-          </li>
-          {site.nav.map(({ to, label }) => (
-            <li key={to}>
-              <Go to={to}>
-                <T v={label} />
-              </Go>
-            </li>
-          ))}
-        </ul>
-        <ul>
-          {site.links.map(({ label, href }) => (
-            <li key={label}>
-              <Out href={href}>{label}</Out>
-            </li>
-          ))}
-        </ul>
+      <nav className="foot-links" aria-label="Footer">
+        <span className="foot-peek" aria-hidden="true">
+          <Image src="/assets/cast/peek-vanvan.svg" alt="" width={424} height={400} unoptimized />
+        </span>
+        <Go to="home">
+          <T v={site.home} />
+        </Go>
+        {site.nav.map(({ to, label }) => (
+          <Go key={to} to={to}>
+            <T v={label} />
+          </Go>
+        ))}
+        {site.links.map(({ label, href }) => (
+          <Out key={label} href={href}>
+            {label}
+          </Out>
+        ))}
       </nav>
     </div>
-  </footer>
+  </Lit>
 );

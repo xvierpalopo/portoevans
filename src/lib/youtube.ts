@@ -7,12 +7,12 @@ export const stillUrl = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefa
 
 const HOST = "https://www.youtube-nocookie.com";
 
-/** Muted, because phones only start a video by themselves when it is silent. YouTube’s own controls turn the sound on. */
-export const embedUrl = (id: string, at: number) =>
+/** Muted unless someone asked for sound: phones only start a video by themselves when it is silent. */
+export const embedUrl = (id: string, at: number, loud = false) =>
   `${HOST}/embed/${id}?${new URLSearchParams({
     start: String(at),
     autoplay: "1",
-    mute: "1",
+    ...(loud ? {} : { mute: "1" }),
     playsinline: "1",
     rel: "0",
     enablejsapi: "1",

@@ -1,77 +1,37 @@
+import { Lit } from "@/components/lit";
 import { MatchReel } from "@/components/match-reel";
 import { T } from "@/components/site";
 import { esports, finals, results } from "@/content/esports";
-import { objects } from "@/content/objects";
+import { photoWords } from "@/content/roll";
 import { Page } from "./page";
-import { Reversal } from "./reversal";
-import { Wall } from "./wall";
+import { Turn } from "./reversal";
+import { Wins } from "./wins";
 import "./esports.css";
 
-export const esportsColor = objects.find((o) => o.id === "trophy")!.color;
-
-const Cups = ({ kind }: { kind: (typeof results)[number]["kind"] }) => (
-  <ul className="cups">
-    {results
-      .filter((r) => r.kind === kind)
-      .map((r) => (
-        <li key={r.event}>
-          <div>
-            <h3 className="h2">
-              <T v={r.rank} />
-            </h3>
-            <p className="lead">{r.event}</p>
-            <p>
-              <T v={r.when} />
-            </p>
-            <p>
-              <T v={r.what} />
-            </p>
-            <p>
-              <T v={r.detail} />
-            </p>
-          </div>
-          {r.photos.length ? (
-            <div className="cup-photos" data-scrub="cover">
-              <div className="scrub">
-                <Wall photos={r.photos} />
-              </div>
-            </div>
-          ) : null}
-        </li>
-      ))}
-  </ul>
-);
+const years: [string, string] = [finals[0]!.year, finals[1]!.year];
 
 export const EsportsPage = () => (
-  <Page color={esportsColor} tab={esports.tab} title={esports.title} lead={esports.lead}>
-    <section className="turn" style={{ background: esportsColor }} data-scrub="pin">
-      <div className="turn-pin">
-        <div className="wrap">
-          <p className="h3">
-            <T v={esports.lost} />
-          </p>
-          <Reversal scrub />
-          <p className="h3 scrub">
-            <T v={esports.won} />
-          </p>
-        </div>
-      </div>
-    </section>
-    <section className="band" style={{ background: esportsColor }}>
+  <Page tone="esports" lamp={["24%", "-10%"]} tab={esports.tab} title={esports.title} lead={esports.lead}>
+    <Turn lost={esports.lost} won={esports.won} years={years} />
+    <Lit tone="esports" className="band arena">
       <div className="wrap">
-        <MatchReel matches={finals} words={{ play: esports.play, from: esports.from, youtube: esports.youtube }} name={<Reversal />} />
+        <MatchReel matches={finals} words={{ play: esports.play, from: esports.from, youtube: esports.youtube }} />
       </div>
-    </section>
-    <section className="white">
+    </Lit>
+    <Lit tone="esports" className="band arena arena-rest">
       <div className="wrap">
-        <h2 className="h1">
+        <h2 className="h2">
           <T v={esports.others} />
         </h2>
-        <Cups kind="esports" />
-        <h2 className="h1">
+        <Wins rows={results.filter((r) => r.kind === "esports")} words={photoWords} />
+      </div>
+    </Lit>
+    <section className="white">
+      <div className="wrap">
+        <h2 className="h2">
           <T v={esports.brains} />
         </h2>
-        <Cups kind="other" />
+        <Wins rows={results.filter((r) => r.kind === "other")} words={photoWords} />
       </div>
     </section>
   </Page>

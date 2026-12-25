@@ -9,6 +9,7 @@ import { pathFor, type Place } from "@/lib/routes";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 import "./pages.css";
+import "./lit.css";
 import "@/components/demos/demos.css";
 
 const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight" });

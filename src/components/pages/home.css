@@ -1,0 +1,113 @@
+.more .wrap {
+  display: grid;
+  gap: 18px;
+}
+.white.more .wrap > * + * {
+  margin-top: 0;
+}
+.more .lead {
+  max-width: 46ch;
+}
+
+/* The film, then its name in the dark. */
+.premiere {
+  --key: #b6dd9c;
+  background: #050604;
+  color: #fff;
+}
+.premiere-text {
+  display: grid;
+  gap: 28px;
+  padding-block: clamp(36px, 5vw, 72px) clamp(72px, 9vw, 140px);
+}
+.premiere .h0 {
+  font-size: clamp(3.25rem, 10.4vw, 10rem);
+}
+.premiere-text .row {
+  margin-top: 22px;
+}
+
+.wins-end {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+/* His name for the city, behind and in front of his own photo. */
+.origin {
+  padding-block: clamp(80px, 9vw, 150px);
+}
+.origin-grid {
+  display: grid;
+  gap: 32px;
+}
+.origin-photo {
+  justify-self: center;
+  width: min(100%, 400px);
+}
+.origin .block img,
+.campus .block img {
+  border-radius: var(--round);
+}
+
+.campus {
+  display: grid;
+  gap: 36px;
+}
+.white > .wrap.campus > * + * {
+  margin-top: 0;
+}
+.campus-photo {
+  width: min(78%, 340px);
+}
+.statement {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 28px;
+}
+
+@media (min-width: 761px) {
+  .premiere-text {
+    grid-template-columns: 1fr minmax(260px, 24vw);
+    align-items: end;
+    gap: 48px;
+  }
+  .wins-end {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .origin-grid {
+    grid-template-columns: repeat(12, 1fr);
+    align-items: end;
+    gap: 0 20px;
+  }
+  .origin-grid .h0 {
+    grid-area: 1 / 1 / 2 / 9;
+    align-self: start;
+    position: relative;
+    z-index: 1;
+  }
+  .origin-photo {
+    grid-area: 1 / 8 / 3 / 13;
+    width: 100%;
+    max-width: 470px;
+    justify-self: end;
+  }
+  .origin-grid .prose {
+    grid-area: 2 / 1 / 3 / 7;
+    margin-top: clamp(80px, 14vw, 220px);
+  }
+  .campus {
+    grid-template-columns: repeat(12, 1fr);
+    align-items: center;
+    gap: 20px;
+  }
+  .campus-photo {
+    grid-column: 1 / 5;
+    width: 100%;
+  }
+  .campus .statement {
+    grid-column: 6 / 13;
+  }
+}

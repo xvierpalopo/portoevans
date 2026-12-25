@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 import { Figure, artMaterial, canvasTexture, loadCast } from "./art";
 import { Flick } from "@/lib/spring";
-import { studio, type GlassShared } from "./glass";
+import { glassMaterial, studio, type GlassShared } from "./glass";
 import type { Sfx } from "./sfx";
 import { GLASS, build, type Thing } from "./things";
 
@@ -113,8 +113,8 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
   const scene = new THREE.Scene();
   const env = studio(renderer);
   scene.environment = env.soft;
-  scene.environmentIntensity = 0.72;
-  const sun = new THREE.DirectionalLight("#ffffff", 1.45);
+  scene.environmentIntensity = 0.62;
+  const sun = new THREE.DirectionalLight("#fff6e6", 2.1);
   sun.position.set(-3, 7, 8);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(phone ? 1024 : 2048);
@@ -122,6 +122,10 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
   sun.shadow.normalBias = 0.012;
   sun.shadow.radius = 3;
   scene.add(sun);
+  // Draws a bright line around metal and seats from behind, so they come off the wall.
+  const rim = new THREE.DirectionalLight("#fff0c2", 1.5);
+  rim.position.set(6, 3, -4);
+  scene.add(rim);
 
   const camera = new THREE.PerspectiveCamera(FOV, 1, 4, 24);
   camera.position.z = CAMERA;
@@ -145,6 +149,42 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     }),
   );
   const ground = new THREE.Color("#FFD21F");
+  // The wall he stands against: painted in the ground colour, lit from the upper left, darker and warmer where the lamp
+  // doesn’t reach, with a floor that catches light at his feet. Glass bends all of this too.
+  const paper = {
+    paint: { value: ground },
+    ratio: { value: 1 },
+    lamp: { value: new THREE.Vector2(0.34, 0.86) },
+    time: { value: 0 },
+  };
+  const wallpaper = new FullScreenQuad(
+    new THREE.ShaderMaterial({
+      uniforms: paper,
+      depthTest: false,
+      depthWrite: false,
+      vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 1.0, 1.0); }",
+      fragmentShader: /* glsl */ `
+        varying vec2 vUv;
+        uniform vec3 paint;
+        uniform vec2 lamp;
+        uniform float ratio, time;
+        float speck(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+        void main() {
+          vec2 at = vec2(vUv.x * ratio, vUv.y);
+          float d = distance(at, vec2(lamp.x * ratio, lamp.y)) / max(ratio, 0.9);
+          float pool = 1.0 - smoothstep(0.05, 1.02, d);
+          // The backdrop curves into the floor near the bottom and turns its face up to the lamp.
+          float curve = smoothstep(0.24, 0.0, vUv.y);
+          float light = pool * 0.92 + curve * 0.34;
+          // Paint in shadow is deeper, not greyer.
+          vec3 shade = pow(paint, vec3(1.8)) * 0.66;
+          vec3 lit = mix(paint * 1.03, vec3(1.0, 0.97, 0.86), 0.055 * pool * pool);
+          vec3 c = mix(shade, lit, clamp(light, 0.0, 1.0));
+          c *= 1.0 + (speck(gl_FragCoord.xy + floor(fract(time) * 24.0) * 17.0) - 0.5) * 0.045;
+          gl_FragColor = vec4(c, 1.0);
+        }`,
+    }),
+  );
   const groundTo = ground.clone();
   const mixed = new THREE.Color();
 
@@ -257,7 +297,7 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
   };
 
   // ---- the things in his head ----
-  const things = build({ shared, font, still, casts: { dugong, handy } });
+  const things = build({ glass: (look) => glassMaterial(shared, look), depth: shared.tDepth, font, still, casts: { dugong, handy } });
   const blobMaterial = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -900,6 +940,11 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     renderer.setRenderTarget(picture);
     renderer.setClearColor(ground, 1);
     renderer.clear();
+    paper.ratio.value = view.W / view.H;
+    paper.time.value = now % 4;
+    // The lamp leans a little towards the pointer, so the whole wall answers it.
+    paper.lamp.value.set(0.34 + me.yaw.x * 0.05, 0.86);
+    wallpaper.render(renderer);
     camera.layers.set(0);
     renderer.render(scene, camera);
     renderer.setRenderTarget(null);
@@ -1066,6 +1111,7 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
         for (const m of [n.material].flat() as THREE.Material[]) m.dispose();
       });
       picture.dispose();
+      wallpaper.dispose();
       env.cube.dispose();
       env.soft.dispose();
       copy.dispose();

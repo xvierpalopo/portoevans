@@ -21,6 +21,8 @@ export function createProgram(gl: WebGL2RenderingContext, vertex: string, fragme
     return known.get(name)!;
   };
   return {
+    /** Which texture unit a sampler reads. */
+    unit: (name: string, index: number) => gl.uniform1i(at(name), index),
     set(name: string, ...v: number[]) {
       if (v.length === 1) gl.uniform1f(at(name), v[0]!);
       else if (v.length === 2) gl.uniform2f(at(name), v[0]!, v[1]!);

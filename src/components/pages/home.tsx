@@ -1,127 +1,85 @@
-import type { ComponentProps } from "react";
-import { demos } from "@/components/demos";
-import { Dive } from "@/components/dive";
+import { Cinema } from "@/components/cinema";
 import { Footer } from "@/components/footer";
 import { Stage } from "@/components/head/stage";
-import { Arrow, Film, Photo } from "@/components/media";
+import { Block, Lit } from "@/components/lit";
+import { Arrow, Photo } from "@/components/media";
 import { Go, Out, T, Title } from "@/components/site";
-import { results } from "@/content/esports";
+import { Roll } from "@/components/roll/roll";
+import { Show } from "@/components/studio/show";
 import { home } from "@/content/home";
 import { YELLOW, copy, objects } from "@/content/objects";
+import { recordings } from "@/content/recordings";
 import { story } from "@/content/story";
 import { workBySlug } from "@/content/work";
 import { Results } from "./results";
-import { Wall } from "./wall";
+import "./home.css";
 
-/** How each project comes in. The colour around it is always the one before. */
-const entrances: Record<string, Omit<ComponentProps<typeof Dive>, "id" | "from" | "color" | "children">> = {
-  putaranfile: { kind: "laptop", peek: "vanvan" },
-  "bahasa-dugong": { kind: "slab", peek: "dugong" },
-  toolmate: { kind: "slab", peek: "handy", turn: -1 },
-  "lumi-lite": { kind: "laptop", eyes: true },
-  titiket: { kind: "cinema" },
-};
+const film = workBySlug.get("through-the-clock")!;
+const campus = story.now.photos[0]!;
+const five = home.picks.map(({ slug, hint }) => {
+  const { name, line, links } = workBySlug.get(slug)!;
+  const { wide, tall } = recordings[slug]!;
+  return { slug, name: name.id, line, hint, link: links[0] ? { label: links[0].label, href: links[0].href } : null, wide, tall };
+});
 
-export function Home() {
-  const film = workBySlug.get("through-the-clock")!;
-  const shown = ["STACK 2026", "IRGL 2025", "Stivofest 2025"].map((event) => results.find((r) => r.event === event)!.photos[0]!);
-  const campus = story.now.photos[0]!;
-  return (
-    <>
-      <Title v={copy.title} />
-      <main>
-        <Stage objects={objects} copy={copy} ground={YELLOW} next="#main" />
+export const Home = () => (
+  <>
+    <Title v={copy.title} />
+    <main>
+      <Stage objects={objects} copy={copy} ground={YELLOW} next="#karya" />
 
-        <section id="main" className="white">
-          <div className="wrap intro-row">
+      <div id="karya">
+        <Show items={five} see={home.see} label={home.work.label} />
+      </div>
+
+      <section className="white more">
+        <div className="wrap">
+          <Go to="work" className="big-link">
+            <T v={home.work.all} />
+            <Arrow />
+          </Go>
+          <p className="lead">
+            <T v={home.work.more} />
+          </p>
+        </div>
+      </section>
+
+      <section className="premiere" aria-labelledby="film">
+        <Cinema video="/assets/film/artfest.mp4" small="/assets/film/artfest-sm.mp4" poster="/assets/film/through-the-clock.webp" title={film.name} sound={home.film.sound} youtube="bYup-YE8e2g" />
+        <div className="wrap premiere-text">
+          <h2 id="film" className="h0">
+            <T v={home.film.title} />
+          </h2>
+          <div>
+            <p className="lead">
+              <T v={home.film.text} />
+            </p>
+            <div className="row">
+              <Go className="btn btn-key" to="work" slug={film.slug}>
+                <T v={home.film.more} />
+              </Go>
+              <Out className="btn btn-line" href={film.links[0]!.href}>
+                YouTube
+              </Out>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Roll />
+
+      <section className="white">
+        <div className="wrap">
+          <div className="intro-row">
             <h2 className="h1">
-              <T v={home.work.title} />
+              <T v={home.wins.title} />
             </h2>
             <p className="lead">
-              <T v={home.work.text} />
+              <T v={home.wins.text} />
             </p>
           </div>
-        </section>
-
-        {home.picks.map(({ slug, hint }, i) => {
-          const work = workBySlug.get(slug)!;
-          const before = home.picks[i - 1];
-          return (
-            <Dive key={slug} id={slug} color={work.color} from={before ? workBySlug.get(before.slug)!.color : "#fff"} {...entrances[slug]!}>
-              <div className="band">
-              <div className="wrap play">
-                <div className="play-text">
-                  <div>
-                    <h2 id={slug} className="h2">
-                      <T v={work.name} />
-                    </h2>
-                    <p className="lead">
-                      <T v={work.line} />
-                    </p>
-                  </div>
-                  <p className="play-hint">
-                    <T v={hint} />
-                  </p>
-                  <div className="row">
-                    <Go className="btn" to="work" slug={slug}>
-                      <T v={home.see} />
-                    </Go>
-                    {work.links[0] ? (
-                      <Out className="btn btn-line" href={work.links[0].href}>
-                        <T v={work.links[0].label} />
-                      </Out>
-                    ) : null}
-                    {work.soon ? (
-                      <span className="soon">
-                        <T v={work.soon} />
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-                <div data-screen>{demos[slug]}</div>
-              </div>
-              </div>
-            </Dive>
-          );
-        })}
-
-        <section className="white">
-          <div className="wrap">
-            <Go to="work" className="big-link">
-              <T v={home.work.all} />
-              <Arrow />
-            </Go>
-          </div>
-        </section>
-
-        <Dive id="film" color={film.color} from="#fff" kind="slab" turn={-1}>
-          <div className="band">
-          <div className="wrap">
-            <div className="intro-row">
-              <h2 id="film" className="h1">
-                <T v={home.film.title} />
-              </h2>
-              <p className="lead">
-                <T v={home.film.text} />
-              </p>
-            </div>
-            <div data-screen><Film video="bYup-YE8e2g" still={film.cover!.src} title={film.name} label={home.film.play} /></div>
-          </div>
-          </div>
-        </Dive>
-
-        <section className="white">
-          <div className="wrap">
-            <div className="intro-row">
-              <h2 className="h1">
-                <T v={home.wins.title} />
-              </h2>
-              <p className="lead">
-                <T v={home.wins.text} />
-              </p>
-            </div>
-            <Results />
-            <Wall photos={shown} />
+          <Results />
+          <div className="wins-end">
             <p className="after">
               <T v={home.wins.more} />
             </p>
@@ -129,42 +87,46 @@ export function Home() {
               <T v={home.wins.link} />
             </Go>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="band" style={{ background: story.palopo.color }}>
-          <div className="wrap split split-photo split-flip">
-            <div className="prose">
-              <h2 className="h1">
-                <T v={home.story.title} />
-              </h2>
-              {home.story.text.map((p) => (
-                <p key={p.en}>
-                  <T v={p} />
-                </p>
-              ))}
-              <Go to="story" className="btn">
-                <T v={home.story.link} />
-              </Go>
-            </div>
-            <Photo {...story.photo} sizes="(max-width: 760px) 100vw, 400px" />
-          </div>
-        </section>
-
-        <section className="white">
-          <div className="wrap split split-photo split-flip">
-            <div className="statement">
-              <p className="h2">
-                <T v={home.degree.text} />
+      <Lit tone="story" lamp={["78%", "-6%"]} className="origin">
+        <div className="wrap origin-grid">
+          <h2 className="h0">
+            <T v={home.story.title} />
+          </h2>
+          <Block className="origin-photo" data-screen>
+            <Photo {...story.photo} sizes="(max-width: 760px) 100vw, 34vw" />
+          </Block>
+          <div className="prose">
+            {home.story.text.map((p) => (
+              <p key={p.en}>
+                <T v={p} />
               </p>
-              <Go to="degree" className="btn">
-                <T v={home.degree.link} />
-              </Go>
-            </div>
-            <Photo {...campus} sizes="(max-width: 760px) 100vw, 400px" />
+            ))}
+            <Go to="story" className="btn btn-key">
+              <T v={home.story.link} />
+            </Go>
           </div>
-        </section>
-      </main>
-      <Footer />
-    </>
-  );
-}
+        </div>
+      </Lit>
+
+      <section className="white">
+        <div className="wrap campus">
+          <Block className="campus-photo">
+            <Photo {...campus} caption={undefined} sizes="(max-width: 760px) 100vw, 30vw" />
+          </Block>
+          <div className="statement">
+            <p className="h2">
+              <T v={home.degree.text} />
+            </p>
+            <Go to="degree" className="btn">
+              <T v={home.degree.link} />
+            </Go>
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </>
+);

@@ -3,33 +3,34 @@ import { both, same, text } from "./both";
 
 export const home = z
   .object({
-    work: z.object({ title: both, text: both, all: both }),
+    work: z.object({ label: both, all: both, more: both }),
     /** The five on the front page, in order. */
     picks: z.array(z.object({ slug: text, hint: both })).length(5),
     see: both,
-    film: z.object({ title: both, text: both, play: both }),
+    film: z.object({ title: both, text: both, more: both, sound: z.object({ on: both, off: both }) }),
     wins: z.object({ title: both, text: both, more: both, link: both }),
     story: z.object({ title: both, text: z.array(both), link: both }),
     degree: z.object({ text: both, link: both }),
   })
   .parse({
     work: {
-      title: { id: "Coba dulu, baca belakangan", en: "Try first, read later" },
-      text: { id: "Lima karya ini bisa langsung dimainkan di sini.", en: "You can play with these five right here." },
+      label: { id: "Lima karya", en: "Five projects" },
       all: { id: "Lihat semua karya", en: "See all the work" },
+      more: { id: "Ada empat lagi: teaser film, panel After Effects, dua otomasi, dan aturan kerja buat AI saya.", en: "Four more: a film teaser, an After Effects panel, two automations and the house rules for my AI tools." },
     },
     picks: [
-      { slug: "putaranfile", hint: { id: "Seret gambarnya, lepas di salah satu irisan.", en: "Drag the picture and drop it on a slice." } },
-      { slug: "bahasa-dugong", hint: { id: "Geser jarimu di sepanjang liriknya.", en: "Slide your finger along the lyric." } },
-      { slug: "toolmate", hint: { id: "Ketuk layarnya buat lanjut.", en: "Tap the screen to move on." } },
-      { slug: "lumi-lite", hint: { id: "Ketuk sepasang mata di atas layar.", en: "Tap the pair of eyes at the top of the screen." } },
-      { slug: "titiket", hint: { id: "Pilih kursi, lihat layarnya dari sana.", en: "Pick a seat and see the screen from there." } },
+      { slug: "putaranfile", hint: { id: "Hapus latar, kompres, dan ubah 270+ format. Semuanya jalan tanpa internet.", en: "Cut out backgrounds, compress, convert 270+ formats. All of it works offline." } },
+      { slug: "bahasa-dugong", hint: { id: "보고 싶어요 jadi “bogo sipoyo”. Bisa 16 bahasa.", en: "보고 싶어요 becomes “bogo sipoyo”. It handles 16 languages." } },
+      { slug: "toolmate", hint: { id: "Kalau bahaya, langsung dicarikan teknisi terdekat. Top 10 STACK 2026.", en: "If it is, the nearest technician is one tap away. Top 10 at STACK 2026." } },
+      { slug: "lumi-lite", hint: { id: "Arahkan kursor, muncul kelas, tugas, dan cuaca hari ini.", en: "Move the pointer there for today’s classes, tasks and weather." } },
+      { slug: "titiket", hint: { id: "Stadion GBK dalam 3D, lengkap 30.247 kursinya.", en: "The GBK stadium in 3D, all 30,247 seats of it." } },
     ],
     see: { id: "Buka ceritanya", en: "Open the full story" },
     film: {
       title: same("Through The Clock"),
       text: { id: "Teaser Artfest 2025, acara seni di SMA saya. Saya yang rekam, saya yang edit.", en: "The teaser for Artfest 2025, my senior high school’s arts festival. I shot it and I cut it." },
-      play: { id: "Putar dengan suara", en: "Play it with sound" },
+      more: { id: "Di balik layarnya", en: "Behind the scenes" },
+      sound: { on: { id: "Matikan suara", en: "Turn sound off" }, off: { id: "Nyalakan suara", en: "Turn sound on" } },
     },
     wins: {
       title: { id: "Menang, kalah, ikut lagi", en: "Won some, lost some, signed up again" },

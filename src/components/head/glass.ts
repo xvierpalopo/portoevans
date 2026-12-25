@@ -43,7 +43,7 @@ export function studio(renderer: THREE.WebGLRenderer) {
 
 export type GlassShared = { tScene: THREE.IUniform; tDepth: THREE.IUniform; tEnv: THREE.IUniform; res: THREE.IUniform<THREE.Vector2>; reach: THREE.IUniform<number> };
 
-type Look = {
+export type GlassLook = {
   tint: string;
   /** How much of the tint the glass soaks up, 0 to 1. */
   body: number;
@@ -57,7 +57,7 @@ type Look = {
 };
 
 /** Bends the finished picture behind it, one wavelength at a time, then lays the studio on top. */
-export function glassMaterial(shared: GlassShared, { tint, body, thick, prism, milk = 0, shine = 1 }: Look) {
+export function glassMaterial(shared: GlassShared, { tint, body, thick, prism, milk = 0, shine = 1 }: GlassLook) {
   return new THREE.ShaderMaterial({
     uniforms: { ...shared, tint: { value: new THREE.Color(tint) }, body: { value: body }, milk: { value: milk }, thick: { value: thick }, prism: { value: prism }, shine: { value: shine } },
     vertexShader: /* glsl */ `

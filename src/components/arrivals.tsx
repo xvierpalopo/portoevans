@@ -5,10 +5,10 @@ import { useEffect } from "react";
 import { REDUCED } from "@/lib/use-media";
 
 /** Each block that comes in on its own. A list inside a block comes in item by item. */
-const BLOCKS = ":is(.white, .band):not(.dive *) > .wrap > *, .foot-grid > *";
-const LISTS = ".intro-row, .split, .pair, .results, .cups, .how, .proof, .subjects, .kit, .wall, .dishes, .play-text";
+const BLOCKS = ".white > .wrap > *";
+const LISTS = ".intro-row";
 /** Pictures and things to play with travel further than words. */
-const HEAVY = ".media, .screen, .demo";
+const HEAVY = ".media, .block";
 
 /**
  * Brings every block in once, the first time it is scrolled to. The page is complete without this: a block is only
@@ -36,7 +36,7 @@ export function Arrivals() {
       for (const { isIntersecting, target, boundingClientRect } of entries) {
         if (!isIntersecting) continue;
         io.unobserve(target);
-        const heavy = target.matches(HEAVY) || target.firstElementChild?.matches(".media");
+        const heavy = target.matches(HEAVY) || target.firstElementChild?.matches(HEAVY);
         const way = boundingClientRect.top < 0 ? -1 : 1;
         target.animate([{ opacity: 0, transform: `translate3d(0, ${way * (heavy ? 72 : 34)}px, 0) scale(${heavy ? 0.965 : 1})` }, { opacity: 1, transform: "none" }], {
           duration: (heavy ? 950 : 760) * (fast ? 0.55 : 1),

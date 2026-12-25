@@ -1,14 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
 import type { esports, finals } from "@/content/esports";
-import { Flick, settle } from "@/lib/spring";
-import { REDUCED } from "@/lib/use-media";
+import { feels, Flick, settle } from "@/lib/spring";
+import { REDUCED, tick } from "@/lib/use-media";
 import { embedUrl, stillUrl, watchUrl, whenPlaying } from "@/lib/youtube";
-import { Play } from "./media";
-import { Out, T, useSay } from "./site";
 import { sfx } from "./head/sfx";
+import { Block } from "./lit";
+import { Play } from "./media";
+import { Reversal } from "./pages/reversal";
+import { Out, T, useSay } from "./site";
 
 type Match = (typeof finals)[number];
 type Words = Pick<typeof esports, "play" | "from" | "youtube">;
@@ -48,7 +50,7 @@ function useTurn(count: number) {
       setIndex(to);
       if (window.matchMedia(REDUCED).matches) return draw(to);
       const w = width();
-      stop = settle((t - to) * w, speed, (x) => draw(to + x / w), ...((slow ? [52, 13] : [150, 23]) as [number, number]));
+      stop = settle((t - to) * w, speed, (x) => draw(to + x / w), slow ? { response: 0.87, damping: 0.9 } : feels.snap);
     };
     /** A pull that would coast a fifth of the way turns to the other match. */
     const drop = (speed: number) => {
@@ -130,9 +132,7 @@ const Digit = ({ from, to }: { from: string; to: string }) => (
   </b>
 );
 
-type Props = { matches: Match[]; words: Words; /** Spartan, ready to turn into Natraps. */ name: ReactNode };
-
-export function MatchReel({ matches, words, name }: Props) {
+export function MatchReel({ matches, words }: { matches: Match[]; words: Words }) {
   const { index, root, view, go, touch } = useTurn(matches.length);
   const [before, after] = matches as [Match, Match];
   const scores = matches.map((m) => m.score.split("–")) as [string[], string[]];
@@ -148,7 +148,7 @@ export function MatchReel({ matches, words, name }: Props) {
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         io.disconnect();
-        stop = settle(400, 0, roll, 38, 11);
+        stop = settle(400, 0, roll, { response: 1, damping: 0.89 });
       },
       { rootMargin: "0px 0px -28%" },
     );
@@ -182,17 +182,23 @@ export function MatchReel({ matches, words, name }: Props) {
         <p className="sr-only">
           {matches[index]!.team} {matches[index]!.score} {matches[index]!.opponent}
         </p>
+        {/* Evans’ team on the left, the other one on the right. Spartan crosses over between the two years. */}
         <div className="board" aria-hidden="true">
           <span className="board-out">{before.team}</span>
-          <span className="board-turn">{name}</span>
           <span className="board-in">{after.opponent}</span>
-          <Digit from={scores[0][0]!} to={scores[1][0]!} />
-          <Digit from={scores[0][1]!} to={scores[1][1]!} />
+          <span className="board-turn">
+            <Reversal />
+          </span>
+          <div className="board-score">
+            <Digit from={scores[0][0]!} to={scores[1][0]!} />
+            <i>–</i>
+            <Digit from={scores[0][1]!} to={scores[1][1]!} />
+          </div>
         </div>
         <div ref={view} className="duel-view">
           <div className="duel-track">
             {matches.map((match, i) => (
-              <Final key={match.video} match={match} words={words} live={i === index} />
+              <Final key={match.video} match={match} words={words} side={i} live={i === index} />
             ))}
           </div>
         </div>
@@ -202,11 +208,12 @@ export function MatchReel({ matches, words, name }: Props) {
 }
 
 /** One broadcast. Every moment gets its own fresh player over the broadcast’s still, so nothing can go blank. */
-function Final({ match, words, live }: { match: Match; words: Words; live: boolean }) {
+function Final({ match, words, side, live }: { match: Match; words: Words; side: number; live: boolean }) {
   const say = useSay();
   /** Counts up on every press, so choosing the same moment twice starts it again. */
   const [take, setTake] = useState<{ at: number; id: number } | null>(null);
   const [moving, setMoving] = useState(0);
+  const [direct, setDirect] = useState(false);
   const tape = useRef<HTMLDivElement>(null);
   const time = useRef<HTMLSpanElement>(null);
   const [wasLive, setWasLive] = useState(live);
@@ -243,47 +250,85 @@ function Final({ match, words, live }: { match: Match; words: Words; live: boole
 
   const first = match.moments[0]!.at;
   const place = (at: number) => `${((at / match.length) * 100).toFixed(2)}%`;
-  /** A press on the tape goes to the closest moment. */
-  const nearest = (e: MouseEvent<HTMLDivElement>) => {
+
+  /**
+   * The tape is pulled like the scrubber of any player. It clicks into a moment when it gets close, and the broadcast
+   * starts from there when the finger lets go.
+   */
+  const pull = useRef<{ id: number; at: number; stuck: number } | null>(null);
+  const seek = (e: PointerEvent<HTMLDivElement>) => {
     const { left, width } = e.currentTarget.getBoundingClientRect();
-    const at = ((e.clientX - left) / width) * match.length;
-    play(match.moments.reduce((a, b) => (Math.abs(b.at - at) < Math.abs(a.at - at) ? b : a)).at);
+    const raw = Math.min(1, Math.max(0, (e.clientX - left) / width)) * match.length;
+    const near = match.moments.find((m) => Math.abs(m.at - raw) < (match.length * 16) / width)?.at ?? -1;
+    if (near >= 0 && near !== pull.current!.stuck) {
+      tick();
+      sfx.tick(near / match.length);
+    }
+    pull.current!.stuck = near;
+    pull.current!.at = near >= 0 ? near : Math.min(raw, match.length - 20);
+    head(pull.current!.at);
+  };
+  const scrub = {
+    onPointerDown(e: PointerEvent<HTMLDivElement>) {
+      if (!e.isPrimary || e.button !== 0) return;
+      // The match itself is swiped sideways too. This pull is not for that.
+      e.stopPropagation();
+      pull.current = { id: e.pointerId, at: first, stuck: -1 };
+      e.currentTarget.setPointerCapture(e.pointerId);
+      seek(e);
+      e.currentTarget.dataset.held = "";
+    },
+    onPointerMove(e: PointerEvent<HTMLDivElement>) {
+      if (pull.current?.id === e.pointerId) seek(e);
+    },
+    onPointerUp(e: PointerEvent<HTMLDivElement>) {
+      if (pull.current?.id !== e.pointerId) return;
+      delete e.currentTarget.dataset.held;
+      play(Math.floor(pull.current.at));
+      pull.current = null;
+    },
+    onPointerCancel(e: PointerEvent<HTMLDivElement>) {
+      if (!pull.current) return;
+      delete e.currentTarget.dataset.held;
+      pull.current = null;
+      head(take?.at ?? first);
+    },
   };
 
   return (
-    <article className="final" inert={!live} aria-label={`${match.year}, ${match.team} ${match.score} ${match.opponent}`}>
+    <article className="final" style={{ "--i": side } as CSSProperties} inert={!live} aria-label={`${match.year}, ${match.team} ${match.score} ${match.opponent}`}>
       <div className="final-main">
-        <div className="screen" data-moving={(take && moving === take.id) || undefined}>
-          <Image src={stillUrl(match.video)} alt="" fill sizes="(max-width: 999px) 100vw, 62vw" loading="eager" fetchPriority="low" draggable={false} />
-          {take ? (
-            <iframe
-              key={take.id}
-              onLoad={(event) => whenPlaying(event.currentTarget, () => setMoving(take.id))}
-              src={embedUrl(match.video, take.at)}
-              title={`Kosayu Olympic League ${match.year}, ${say(words.from)} ${clock(take.at)}`}
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-          ) : (
-            <button type="button" className="screen-play" onClick={() => play(first)}>
-              <span className="btn">
-                <Play />
-                <T v={words.play} />
-              </span>
-            </button>
-          )}
-        </div>
+        <Block tilt={2.5}>
+          <div className="screen" data-moving={(take && moving === take.id) || undefined}>
+            {/* If our own server can’t fetch the still in time, the browser asks YouTube for it directly. */}
+            <Image src={stillUrl(match.video)} alt="" fill sizes="(max-width: 999px) 100vw, 62vw" loading="eager" fetchPriority="low" draggable={false} unoptimized={direct} onError={() => setDirect(true)} />
+            {take ? (
+              <iframe
+                key={take.id}
+                onLoad={(event) => whenPlaying(event.currentTarget, () => setMoving(take.id))}
+                src={embedUrl(match.video, take.at)}
+                title={`Kosayu Olympic League ${match.year}, ${say(words.from)} ${clock(take.at)}`}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            ) : (
+              <button type="button" className="screen-play" onClick={() => play(first)}>
+                <span className="btn btn-key">
+                  <Play />
+                  <T v={words.play} />
+                </span>
+              </button>
+            )}
+          </div>
+        </Block>
         {/* The same moments as the list, at their true places in the broadcast. */}
-        <div ref={tape} className="tape" aria-hidden="true" onClick={nearest} style={{ "--at": ((first / match.length) * 100).toFixed(3) } as CSSProperties}>
+        <div ref={tape} className="tape" aria-hidden="true" {...scrub} style={{ "--at": ((first / match.length) * 100).toFixed(3), "--five": place(300) } as CSSProperties}>
           <div className="tape-line">
             {match.moments.map((m) => (
               <i key={m.at} style={{ left: place(m.at) }} data-on={take?.at === m.at || undefined} />
             ))}
             <div className="tape-head">
-              <span ref={time}>
-                {clock(first)}
-              </span>
+              <span ref={time}>{clock(first)}</span>
             </div>
           </div>
           <span>00:00</span>

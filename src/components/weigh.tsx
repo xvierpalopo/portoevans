@@ -2,36 +2,34 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Both } from "@/content/both";
-import type { degree } from "@/content/degree";
-import { REDUCED } from "@/lib/use-media";
-import { T, useSay } from "./site";
+import type { degree, loads } from "@/content/degree";
+import { REDUCED, tick } from "@/lib/use-media";
+import { T, useSay, useSite } from "./site";
+import type { Scale } from "./studio/scale";
 import { sfx } from "./head/sfx";
 
-const SIDE = 12;
-const ALL = SIDE * SIDE;
-type Props = { units: { ai: number[]; cs: number[] }; names: { ai: Both; cs: Both }; credits: Both; words: (typeof degree)["weigh"] };
+type Load = (typeof loads)["ai"][number];
+type Props = { loads: { ai: Load[]; cs: Load[] }; last: number; names: { ai: Both; cs: Both }; credits: Both; semester: Both; words: (typeof degree)["weigh"] };
+const SIDES = ["ai", "cs"] as const;
+/** In screens: how long the opening stays, and how much scrolling one semester takes. */
+const OPENING = 0.42;
+const EACH = 0.36;
 
-/** Every credit that isn’t about AI, as one shape. Credits fill the square from the bottom, semester by semester. */
-const rest = (ai: number[]) =>
-  Array.from({ length: ALL }, (_, i) => i)
-    .filter((i) => !ai.includes(i))
-    .map((i) => `M${(i % SIDE) * 10 + 0.6} ${(SIDE - 1 - Math.floor(i / SIDE)) * 10 + 0.6}h8.8v8.8h-8.8z`)
-    .join("");
+const sum = (list: { credits: number }[]) => list.reduce((all, x) => all + x.credits, 0);
 
 /** A number that runs to its new value. */
-function useCount(to: number) {
+function Count({ to }: { to: number }) {
   const [shown, setShown] = useState(to);
-  const from = useRef(to);
+  const now = useRef(to);
   useEffect(() => {
-    if (from.current === to) return;
-    const start = from.current;
-    from.current = to;
-    if (window.matchMedia(REDUCED).matches) return setShown(to);
+    if (now.current === to) return;
+    if (window.matchMedia(REDUCED).matches) return setShown((now.current = to));
+    const start = now.current;
+    const t0 = performance.now() + 180;
     let frame = 0;
-    const t0 = performance.now() + 250;
-    const run = (now: number) => {
-      const t = Math.min(1, Math.max(0, (now - t0) / 700));
-      setShown(Math.round(start + (to - start) * (1 - (1 - t) ** 3)));
+    const run = (ms: number) => {
+      const t = Math.min(1, Math.max(0, (ms - t0) / 650));
+      setShown((now.current = Math.round(start + (to - start) * (1 - (1 - t) ** 3))));
       if (t < 1) frame = requestAnimationFrame(run);
     };
     frame = requestAnimationFrame(run);
@@ -40,89 +38,180 @@ function useCount(to: number) {
   return shown;
 }
 
-const Total = ({ value }: { value: number }) => <strong>{useCount(value)}</strong>;
-
-/** Two degrees on one plank. With everything on it they balance; with only the AI courses left it goes straight down. */
-export function Weigh({ units, names, credits, words }: Props) {
+/**
+ * A precision balance behind the opening words. All 144 credits of both degrees hold it level. Scrolling on takes
+ * them off and puts the compulsory AI courses back, one semester at a time. The list at the end says the same in words.
+ */
+export function Weigh({ loads, last, names, credits, semester, words }: Props) {
   const say = useSay();
-  const [only, setOnly] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
-  const touched = useRef(false);
+  const { lang } = useSite();
+  const root = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const pin = useRef<HTMLDivElement>(null);
+  const engine = useRef<Scale | null>(null);
+  const [step, setStep] = useState(0);
+  /** The title has left, and the numbers take its place. */
+  const [open, setOpen] = useState(false);
+  const [picked, setPicked] = useState<Load | null>(null);
+  const [state, setState] = useState<"" | "ready" | "plain">("");
+  const go = useRef<(next: number) => void>(() => {});
 
-  // It tips by itself once, a moment after someone has seen it level.
   useEffect(() => {
-    if (window.matchMedia(REDUCED).matches) return;
-    let timer = 0;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        window.clearTimeout(timer);
-        if (!entry?.isIntersecting || touched.current) return;
-        timer = window.setTimeout(() => {
-          io.disconnect();
-          if (!touched.current) setOnly(true);
-        }, 1100);
-      },
-      { threshold: 0.75 },
-    );
-    io.observe(box.current!);
-    return () => {
-      window.clearTimeout(timer);
-      io.disconnect();
+    const still = window.matchMedia(REDUCED).matches;
+    const head = root.current!.parentElement!;
+    // A new one every time: a canvas gives out only one context, and this effect can run twice.
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    pin.current!.prepend(canvas);
+    let gone = false;
+    let at = still ? last : 0;
+    let scrolled = 0;
+    const show = (next: number) => {
+      at = next;
+      setStep(next);
+      setPicked(null);
+      engine.current?.set(next);
     };
-  }, []);
-  const pick = (next: boolean) => {
-    touched.current = true;
-    setOnly(next);
-    if (next) sfx.bonk(0.5);
-    else sfx.drop();
-  };
+    go.current = show;
+    const read = () => {
+      const far = -track.current!.getBoundingClientRect().top / window.innerHeight;
+      engine.current?.place(far / 0.5);
+      setOpen(far >= OPENING);
+      // A semester someone tapped stays until they scroll on to another one.
+      const next = far < OPENING ? 0 : Math.min(last, 1 + Math.floor((far - OPENING) / EACH));
+      if (next !== scrolled) {
+        scrolled = next;
+        if (next !== at) show(next);
+      }
+    };
+    void import("./studio/scale")
+      .then(({ mountScale }) => {
+        if (gone) return null;
+        return mountScale({
+          canvas,
+          pin: pin.current!,
+          words: { title: head.querySelector("h1")!, lead: head.querySelector<HTMLElement>(".lead")! },
+          loads,
+          credits,
+          lang: document.documentElement.lang === "en" ? "en" : "id",
+          still,
+          onPick: setPicked,
+        });
+      })
+      .then((made) => {
+        if (gone || !made) return made?.destroy();
+        engine.current = made;
+        made.set(at);
+        if (still) setStep(last);
+        else read();
+        setState("ready");
+      })
+      .catch((error: unknown) => {
+        // Without WebGL the list says it all.
+        console.info("The scale stays put away on this device.", error);
+        if (!gone) setState("plain");
+      });
+    if (!still) window.addEventListener("scroll", read, { passive: true });
+    return () => {
+      gone = true;
+      window.removeEventListener("scroll", read);
+      engine.current?.destroy();
+      engine.current = null;
+      canvas.remove();
+    };
+  }, [loads, last, credits]);
 
+  useEffect(() => engine.current?.speak(lang), [lang]);
+
+  const upTo = (side: "ai" | "cs", n: number) => loads[side].filter((x) => x.semester <= n);
+  const now = SIDES.flatMap((side) => loads[side].filter((x) => x.semester === step).map((x) => ({ ...x, side })));
   return (
-    <div className="weigh" data-only={only || undefined}>
-      <div className="weigh-pick" role="group">
-        <button type="button" aria-pressed={!only} onClick={() => pick(false)}>
-          <T v={words.all} />
-        </button>
-        <button type="button" aria-pressed={only} onClick={() => pick(true)}>
-          <T v={words.only} />
-        </button>
-      </div>
-      <dl className="weigh-totals">
-        {(["ai", "cs"] as const).map((side) => (
-          <div key={side}>
-            <dt>
-              <T v={names[side]} />
-            </dt>
-            <dd>
-              <Total value={only ? units[side].length : ALL} /> <T v={credits} />
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <div ref={box} className="weigh-scene" aria-hidden="true">
-        <div className="weigh-plank">
-          {(["ai", "cs"] as const).map((side) => (
-            <div key={side} className="weigh-pile">
-              <svg viewBox="0 0 120 120">
-                <path d={rest(units[side])} />
-              </svg>
-              {units[side].map((unit, i) => {
-                const x = unit % SIDE;
-                const y = Math.floor(unit / SIDE);
-                // Where it ends up once everything under it is gone. The few on the right stand in the middle.
-                const inset = units[side].length < SIDE ? (SIDE - units[side].length) / 2 : 0;
-                return (
-                  <i key={unit} style={{ left: `${(x / SIDE) * 100}%`, bottom: `${(y / SIDE) * 100}%`, "--dx": (i % SIDE) + inset - x, "--dy": y - Math.floor(i / SIDE), "--i": i } as CSSProperties} />
-                );
-              })}
+    <div ref={root} className="weigh" data-state={state || undefined}>
+      <div ref={track} className="weigh-track" style={{ "--steps": OPENING + EACH * last + 0.2 } as CSSProperties}>
+        <div ref={pin} className="weigh-pin">
+          <div className="weigh-ui" data-on={open || undefined} inert={!open}>
+            <dl className="weigh-totals" aria-hidden="true">
+              {SIDES.map((side) => (
+                <div key={side}>
+                  <dt>
+                    <T v={names[side]} />
+                  </dt>
+                  <dd>
+                    <strong>
+                      <Count to={step ? sum(upTo(side, step)) : 144} />
+                    </strong>{" "}
+                    <T v={credits} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="weigh-say" aria-hidden="true">
+              <div key={picked ? picked.name.en : step}>
+                {picked ? (
+                  <>
+                    <b>{say(picked.name)}</b>
+                    <span>
+                      {picked.credits} <T v={credits} />, <T v={semester} /> {picked.semester}
+                    </span>
+                  </>
+                ) : step === 0 ? (
+                  <b>{say(words.level)}</b>
+                ) : now.length ? (
+                  <>
+                    <b>{step === last ? say(words.tipped) : `${say(semester)} ${step}`}</b>
+                    <span>
+                      {step === last ? `${say(semester)} ${step}: ` : ""}
+                      {now.map((x) => say(x.name)).join(", ")}
+                    </span>
+                    {step === last ? <span>{say(words.hint)}</span> : null}
+                  </>
+                ) : (
+                  <b>{say(words.none)}</b>
+                )}
+              </div>
             </div>
-          ))}
+            <div className="weigh-rail" role="group" aria-label={say(semester)}>
+              {Array.from({ length: last + 1 }, (_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-pressed={i === step}
+                  aria-label={i ? `${say(semester)} ${i}` : say(words.all)}
+                  onClick={() => {
+                    go.current(i);
+                    tick();
+                    sfx.tick(i / last);
+                  }}
+                >
+                  {i || 144}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="weigh-foot" />
       </div>
-      <p className="lead" aria-live="polite">
-        {say(only ? words.tipped : words.level)}
-      </p>
+      {/* The same thing in words: for screen readers, and for everyone when nothing may move or the scale can’t open. */}
+      <div className="weigh-plain">
+        <p>{say(words.level)}</p>
+        <p>{say(words.tipped)}</p>
+        {SIDES.map((side) => (
+          <section key={side}>
+            <h2>
+              <T v={names[side]} />: {sum(loads[side])} <T v={credits} />
+            </h2>
+            <ul>
+              {loads[side].map((x) => (
+                <li key={x.name.en} style={{ "--credits": x.credits } as CSSProperties}>
+                  <T v={x.name} />
+                  <span>
+                    {x.credits} <T v={credits} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

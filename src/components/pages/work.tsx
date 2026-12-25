@@ -1,311 +1,360 @@
-import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
-import { demos } from "@/components/demos";
-import { Device, LaptopBase, Lean, Takes, type DeviceKind } from "@/components/device";
-import { Arrow, Clip, Film, Photo } from "@/components/media";
-import { Go, Out, T } from "@/components/site";
-import type { Both } from "@/content/both";
-import { home } from "@/content/home";
-import { YELLOW } from "@/content/objects";
-import { catalogue, recordings, skills, works, type Work } from "@/content/work";
-import { Page } from "./page";
-import { Wall } from "./wall";
+import type { ReactNode } from "react";
+import { Cinema } from "@/components/cinema";
+import { Footer } from "@/components/footer";
+import { Block, Lit } from "@/components/lit";
+import { Photo } from "@/components/media";
+import { T, Title } from "@/components/site";
+import { Catalogue as Reels, type Entry } from "@/components/work/catalogue";
+import { Chapters, Loud } from "@/components/work/film";
+import { Grade } from "@/components/work/grade";
+import { After, How, Name, Next, Open, Proof, Spread, Way, Why } from "@/components/work/parts";
+import { Stand } from "@/components/work/stand";
+import type { Both, Photograph } from "@/content/both";
+import { grade, screens, shelf, songs, stadium } from "@/content/demos";
+import { recordings } from "@/content/recordings";
+import { catalogue as words, films, skills, works, type Work } from "@/content/work";
+import { fit } from "@/lib/ems";
+import { toneOf } from "@/lib/tones";
 import "./work.css";
 
-/** What each project looks like from outside, on the thing it runs on. Real screens, stills and Evans’ own photo. */
-type Face = { kind: DeviceKind; src: string; width: number; height: number };
-const faces: Record<string, Face> = {
-  putaranfile: { kind: "laptop", src: "/assets/film/putaranfile.webp", width: 1280, height: 720 },
-  "bahasa-dugong": { kind: "laptop", src: "/assets/work/dugong-aja.webp", width: 1452, height: 840 },
-  toolmate: { kind: "phone", src: "/assets/work/toolmate-scan.webp", width: 420, height: 909 },
-  "lumi-lite": { kind: "laptop", src: "/assets/work/lumi-lite-panel.webp", width: 1600, height: 900 },
-  titiket: { kind: "laptop", src: "/assets/work/titiket-gbk.webp", width: 1120, height: 718 },
-  "through-the-clock": { kind: "screen", src: "/assets/film/through-the-clock.webp", width: 1280, height: 720 },
-  peniruwarna: { kind: "screen", src: "/assets/photos/shanghai-skyline.webp", width: 1446, height: 808 },
-};
+const Frame = ({ tone, tab, children }: { tone: string; tab: Both; children: ReactNode }) => (
+  <>
+    <style>{`:root{--ground:${toneOf(tone).deep}}`}</style>
+    <Title v={tab} />
+    <main>{children}</main>
+    <Footer />
+  </>
+);
 
-const FaceOf = ({ work, sizes, first }: { work: Work; sizes: string; first?: boolean }) => {
-  const face = faces[work.slug];
-  if (face)
-    return (
-      <Device kind={face.kind} ratio={face.width / face.height}>
-        <Image src={face.src} alt="" width={face.width} height={face.height} sizes={sizes} preload={first} />
-      </Device>
-    );
-  // SnapBar is a window from the menu bar, so it stands on its own.
-  if (work.slug === "customflow-snapbar")
-    return (
-      <span className="face-window" data-screen>
-        <Image src="/assets/demo/snapbar-2.webp" alt="" width={700} height={900} sizes={sizes} />
-      </span>
-    );
-  // The skills are text files. Their names are the picture.
-  return (
-    <Device kind="laptop">
-      <span className="face-names">
-        {skills.map((skill) => (
-          <span key={skill.name}>{skill.name}</span>
-        ))}
-      </span>
-    </Device>
-  );
-};
-const kindOf = (work: Work) => faces[work.slug]?.kind ?? (work.slug === "customflow-snapbar" ? "window" : "laptop");
+const entries: Entry[] = works.map(({ slug, name, kind, line }) => ({ slug, name, kind, line, size: fit(name.id, name.en), film: films[slug] ?? null }));
 
 export const Catalogue = () => (
-  <Page color={YELLOW} tab={catalogue.tab} title={catalogue.title} lead={catalogue.lead}>
-    <Lean>
-      <ul className="works">
-        {works.map((work, i) => (
-          <li key={work.slug} data-scrub="cover" data-kind={kindOf(work)} style={{ background: work.color }}>
-            <Go to="work" slug={work.slug} data-lean="">
-              <span className="works-words">
-                <span className="h1">
-                  <T v={work.name} />
-                </span>
-                <span className="works-line">
-                  <strong>
-                    <T v={work.kind} />
-                  </strong>
-                  <span>
-                    <T v={work.line} />
-                  </span>
-                </span>
+  <Frame tone={works[0]!.slug} tab={words.tab}>
+    <Reels items={entries} title={words.title} lead={words.lead} extra={skills.map(({ name }) => name)} />
+  </Frame>
+);
+
+/** The recording of one of the five products, with its parts to jump to. */
+const Take = ({ work, tilt, className }: { work: Work; tilt?: number; className?: string }) => (
+  <Chapters film={recordings[work.slug]!} alt={{ id: `${work.name.id}: ${words.film.id}`, en: `${work.name.en}: ${words.film.en}` }} label={words.chapters} tilt={tilt} className={className} />
+);
+/** Fresh stills from the recording, or the screens the project already had. */
+const stillsOf = (work: Work): Photograph[] => {
+  const { stills } = recordings[work.slug]!;
+  return stills.length ? stills : work.figures;
+};
+
+/*
+ * Every project gets its own composition out of the same parts. What stays the same is the type, the margins and the
+ * way things move.
+ */
+
+/** The ring opens over whatever is on the desktop, so the film stands in front of the name. */
+const PutaranFile = ({ work }: { work: Work }) => (
+  <>
+    <Open work={work} cut="over">
+      <Name work={work} />
+      <Take work={work} />
+      <Way work={work} />
+    </Open>
+    <Why work={work} cut="side" />
+    <Stand make="ring" tone={work.slug} alt={{ id: "Cincin kaca PutaranFile", en: "The PutaranFile glass ring" }} className="stand-list">
+      <h2>
+        <T v={words.how} />
+      </h2>
+      <ol>
+        {work.steps.map((step) => (
+          <li key={step.name.en}>
+            <h3>
+              <T v={step.name} />
+            </h3>
+            <p>
+              <T v={step.text} />
+            </p>
+          </li>
+        ))}
+      </ol>
+    </Stand>
+    <Spread photos={stillsOf(work)} cut="a" />
+    <section className="cinema promo">
+      <Loud video="/assets/film/putaranfile.mp4" poster="/assets/film/putaranfile.webp" title={words.promo} sound={words.sound} />
+      <p className="in">
+        <T v={words.promo} />
+      </p>
+    </section>
+    <Proof work={work} cut="over" lamp={["72%", "0%"]} />
+    <After work={work} />
+  </>
+);
+
+/** Two lines of name, the film on the second, and then the thing itself: lines you can read out loud. */
+const Dugong = ({ work }: { work: Work }) => (
+  <>
+    <Open work={work} cut="step" lamp={["78%", "0%"]}>
+      <Name work={work} />
+      <Take work={work} />
+      <Way work={work} />
+    </Open>
+    <section className="white songs">
+      <div className="in">
+        <h2>
+          <T v={songs.title} />
+        </h2>
+        <ul>
+          {songs.lines.map((line) => (
+            <li key={line.code}>
+              <span lang={line.code} className="songs-text">
+                {line.text}
               </span>
-              <span className="works-face">
-                <span className="works-rise scrub">
-                  <span className="works-lean">
-                    <FaceOf work={work} sizes="(max-width: 760px) 74vw, 34vw" first={!i} />
-                  </span>
-                </span>
+              <span className="songs-read" lang="id">
+                {line.read}
               </span>
-            </Go>
+              <span className="songs-means">
+                <T v={line.language} />. <T v={line.means} />
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="spread-note">
+          <T v={songs.note} />
+        </p>
+      </div>
+    </section>
+    <Proof work={work} cut="over" lamp={["24%", "0%"]} />
+    <Why work={work} cut="wide" />
+    <Spread photos={stillsOf(work)} cut="b" />
+    <How work={work} cut="row" tone={work.slug} />
+    <After work={work} />
+  </>
+);
+
+/** A phone app, so everything stands up. */
+const ToolMate = ({ work }: { work: Work }) => (
+  <>
+    <Open work={work} cut="tall" lamp={["70%", "0%"]}>
+      <Name work={work} />
+      <Take work={work} />
+      <Way work={work} />
+    </Open>
+    <Why work={work} cut="low" />
+    <Lit tone={work.slug} className="phones" lamp={["50%", "0%"]}>
+      <div className="in">
+        <h2>
+          <T v={words.how} />
+        </h2>
+        <ol>
+          {work.steps.map((step, i) => (
+            <li key={step.name.en}>
+              <Block tilt={6}>
+                <Photo {...screens[i]!} width={1170} height={2532} sizes="(max-width: 760px) 70vw, 22vw" />
+              </Block>
+              <h3>
+                <T v={step.name} />
+              </h3>
+              <p>
+                <T v={step.text} />
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Lit>
+    <Spread photos={work.photos} cut="c" />
+    <Proof work={work} lead={1} cut="side" />
+    <After work={work} />
+  </>
+);
+
+/** It hides at the top of the screen, so here it hangs from the top of the page and the name stands below. */
+const LumiLite = ({ work }: { work: Work }) => (
+  <>
+    <Open work={work} cut="hang" lamp={["50%", "-10%"]}>
+      <Take work={work} tilt={3} />
+      <Name work={work} />
+      <Way work={work} />
+    </Open>
+    <Why work={work} cut="wide" />
+    <Stand make="pill" tone={work.slug} alt={{ id: "Lumi Lite yang terlipat, dengan dua mata piksel", en: "Lumi Lite folded up, with its two pixel eyes" }} className="stand-list stand-row">
+      <h2>
+        <T v={words.how} />
+      </h2>
+      <ol>
+        {work.steps.map((step) => (
+          <li key={step.name.en}>
+            <h3>
+              <T v={step.name} />
+            </h3>
+            <p>
+              <T v={step.text} />
+            </p>
+          </li>
+        ))}
+      </ol>
+    </Stand>
+    <Spread photos={stillsOf(work)} cut="c" />
+    <Proof work={work} cut="steps" lamp={["76%", "0%"]} />
+    <After work={work} />
+  </>
+);
+
+/** The view from a seat: the film lies down like a pitch and stands up as you come closer. Then all the seats. */
+const Titiket = ({ work }: { work: Work }) => (
+  <>
+    <Open work={work} cut="seat" lamp={["50%", "0%"]}>
+      <Name work={work} />
+      <Way work={work} />
+      <Take work={work} tilt={2} />
+    </Open>
+    <Why work={work} cut="side" />
+    <Stand make="seats" tone={work.slug} alt={stadium.alt} className="stand-number">
+      <p className="stand-value" style={fit(work.proof[0]!.value.id)}>
+        <T v={work.proof[0]!.value} />
+      </p>
+      <p className="stand-text">
+        <T v={stadium.note} />
+      </p>
+    </Stand>
+    <How work={work} cut="words" />
+    <Spread photos={stillsOf(work)} cut="b" />
+    <Proof work={{ ...work, proof: work.proof.slice(1) }} cut="over" lamp={["70%", "0%"]} />
+    <After work={work} />
+  </>
+);
+
+/** A film doesn’t need a page around it. The lights go down, it plays, and then the people who were there. */
+const Clock = ({ work }: { work: Work }) => (
+  <>
+    <Open work={work} cut="film" lamp={["40%", "0%"]}>
+      <Name work={work} />
+    </Open>
+    <section className="cinema">
+      <Cinema video="/assets/film/artfest.mp4" small="/assets/film/artfest-sm.mp4" poster={work.cover!.src} title={work.name} sound={words.sound} youtube="bYup-YE8e2g" />
+    </section>
+    <Lit tone={work.slug} className="credits" lamp={["66%", "0%"]}>
+      <div className="in">
+        <Way work={work} />
+        <ol>
+          {work.steps.map((step) => (
+            <li key={step.name.en}>
+              <h3>
+                <T v={step.name} />
+              </h3>
+              <p>
+                <T v={step.text} />
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Lit>
+    <Why work={work} cut="low" />
+    <Spread photos={work.photos} cut="d" tone={work.slug} />
+  </>
+);
+
+/** The page opens on the thing the panel does, with the panel’s own output. */
+const Peniruwarna = ({ work }: { work: Work }) => (
+  <>
+    <Open work={work} cut="grade" lamp={["20%", "0%"]}>
+      <Grade words={grade} name={<Name work={work} />} way={<Way work={work} />} />
+    </Open>
+    <Why work={work} cut="low" />
+    <Stand make="cube" tone={work.slug} alt={grade.cube.alt} tables={grade.looks.map(({ table }) => table)} className="stand-cube">
+      <h2>
+        <T v={grade.cube.title} />
+      </h2>
+      <p className="stand-text">
+        <T v={grade.cube.text} />
+      </p>
+    </Stand>
+    <How work={work} cut="list" />
+    <Proof work={work} cut="side" lamp={["80%", "0%"]}>
+      <ol className="layers">
+        {grade.layers.map(({ name, text }) => (
+          <li key={name}>
+            <strong>{name}</strong>
+            <span>
+              <T v={text} />
+            </span>
+          </li>
+        ))}
+      </ol>
+    </Proof>
+    <After work={work} />
+  </>
+);
+
+/** Two tools that never meet, so each one gets half of everything. */
+const Pair = ({ work }: { work: Work }) => (
+  <>
+    <Open work={work} cut="pair" lamp={["76%", "0%"]}>
+      <Name work={work} />
+      <div className="shelves">
+        {shelf.shots.map((shot) => (
+          <Block key={shot.src} tilt={7} data-screen>
+            <Photo {...shot} sizes="(max-width: 760px) 60vw, 26vw" />
+          </Block>
+        ))}
+      </div>
+      <Way work={work} />
+      <p className="spread-note">
+        <T v={shelf.note} />
+      </p>
+    </Open>
+    <Why work={work} cut="low" />
+    <How work={work} cut="words" tone={work.slug} />
+    <After work={work} />
+    <Proof work={work} lead={1} cut="over" lamp={["30%", "0%"]} />
+  </>
+);
+
+/** Text files. The names are the picture. */
+const Skills = ({ work }: { work: Work }) => (
+  <>
+    <Open work={work} cut="names" lamp={["30%", "0%"]}>
+      <Name work={work} />
+      <Way work={work} />
+      <ul className="names">
+        {skills.map(({ name, task, does }) => (
+          <li key={name}>
+            <strong style={fit(name)}>{name}</strong>
+            <span>
+              <b>
+                <T v={task} />
+                {/* A question already has its mark. */}
+                {task.id.endsWith("?") ? null : "."}
+              </b>{" "}
+              <T v={does} />
+            </span>
           </li>
         ))}
       </ul>
-    </Lean>
-  </Page>
+    </Open>
+    <Why work={work} cut="wide" />
+    <How work={work} cut="row" tone={work.slug} />
+    <After work={work} />
+    <Proof work={work} lead={1} cut="side" />
+  </>
 );
 
-const Fact = ({ name, value }: { name: Both; value: Both | string }) => (
-  <div>
-    <dt>
-      <T v={name} />
-    </dt>
-    <dd>{typeof value === "string" ? value : <T v={value} />}</dd>
-  </div>
-);
-
-/** The two Mac apps run on a Mac here too: their demo is the screen, and the keyboard goes under it. */
-const OnMac = ({ children }: { children: ReactNode }) => (
-  <div className="on-mac device" data-kind="laptop">
-    <div className="device-scene">
-      {children}
-      <LaptopBase />
-    </div>
-  </div>
-);
-
-/** What you can do or watch, first thing on the page. */
-function Stage({ work }: { work: Work }) {
-  if (work.slug === "through-the-clock") return <Film video="bYup-YE8e2g" still={work.cover!.src} title={work.name} label={home.film.play} />;
-  const mac = work.slug === "putaranfile" || work.slug === "lumi-lite";
-  const demo = mac ? <OnMac>{demos[work.slug]}</OnMac> : demos[work.slug];
-  const recording = recordings[work.slug];
-  if (!recording) return demo;
-  const { src, poster, width, height } = recording;
-  return (
-    <Takes
-      words={{ recording: catalogue.recording, try: catalogue.tryIt }}
-      demo={demo}
-      recording={
-        <figure className="recorded">
-          <Device kind="laptop" ratio={width / height}>
-            <Clip video={src} poster={poster} width={width} height={height} alt={{ id: `${work.name.id}: ${catalogue.recorded.id}`, en: `${work.name.en}: ${catalogue.recorded.en}` }} />
-          </Device>
-          <figcaption className="note">
-            <T v={catalogue.recorded} />
-          </figcaption>
-        </figure>
-      }
-    />
-  );
-}
+const pages: Record<string, (props: { work: Work }) => ReactNode> = {
+  putaranfile: PutaranFile,
+  "bahasa-dugong": Dugong,
+  toolmate: ToolMate,
+  "lumi-lite": LumiLite,
+  titiket: Titiket,
+  "through-the-clock": Clock,
+  peniruwarna: Peniruwarna,
+  "customflow-snapbar": Pair,
+  "agent-skills": Skills,
+};
 
 export function WorkPage({ work }: { work: Work }) {
-  const next = works[(works.indexOf(work) + 1) % works.length]!;
-  const { cover } = work;
-  const film = work.slug === "through-the-clock";
-  const words = catalogue;
-  const promo = work.slug === "putaranfile";
+  const Body = pages[work.slug]!;
   return (
-    <Page
-      color={work.color}
-      tab={{ id: `${work.name.id}, Evans Kano`, en: `${work.name.en}, Evans Kano` }}
-      title={work.name}
-      lead={work.line}
-      extra={
-        <div className="row">
-          {work.links.map((link, i) => (
-            <Out key={link.href} className={i ? "btn btn-line" : "btn"} href={link.href}>
-              <T v={link.label} />
-            </Out>
-          ))}
-          {work.soon ? (
-            <span className="soon">
-              <T v={work.soon} />
-            </span>
-          ) : null}
-        </div>
-      }
-    >
-      <section className="band band-top work-stage" style={{ background: work.color }}>
-        <div className="wrap">
-          <Stage work={work} />
-        </div>
-      </section>
-
-      <section className="white">
-        <div className="wrap split split-top">
-          <div className="prose prose-big work-why">
-            {work.why.map((p) => (
-              <p key={p.en}>
-                <T v={p} />
-              </p>
-            ))}
-          </div>
-          <dl className="facts">
-            <Fact name={words.role} value={work.role} />
-            <Fact name={words.status} value={work.status} />
-            {work.team ? <Fact name={words.team} value={work.team} /> : null}
-            <Fact name={words.stack} value={work.stack.join(", ")} />
-          </dl>
-        </div>
-      </section>
-
-      {cover && !film ? (
-        <section className="band work-show" style={{ background: work.color }}>
-          <div className="wrap">
-            {promo ? (
-              <figure className="work-promo" data-scrub="cover">
-                <div className="work-tilt scrub">
-                  <Device kind="screen" ratio={16 / 9}>
-                    <video src="/assets/film/putaranfile.mp4" poster="/assets/film/putaranfile.webp" width={1280} height={720} controls muted playsInline preload="metadata" />
-                  </Device>
-                </div>
-                <figcaption className="note">
-                  <T v={words.promo} />
-                </figcaption>
-              </figure>
-            ) : null}
-            <div className="work-cover" data-scrub="cover">
-              <div className="work-tilt scrub">
-                {/* Three phones side by side already are the picture. */}
-                {work.slug === "toolmate" ? (
-                  <Clip video={cover.video!} poster={cover.src} width={cover.width} height={cover.height} alt={cover.alt} />
-                ) : (
-                  <Device kind="laptop" ratio={cover.width / cover.height}>
-                    {cover.video ? (
-                      <Clip video={cover.video} poster={cover.src} width={cover.width} height={cover.height} alt={cover.alt} />
-                    ) : (
-                      <Photo src={cover.src} width={cover.width} height={cover.height} alt={cover.alt} sizes="(max-width: 760px) 90vw, 70vw" />
-                    )}
-                  </Device>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      <section className="white">
-        <div className="wrap">
-          <div className="work-how">
-            <h2 className="h1">
-              <T v={words.how} />
-            </h2>
-            <ol>
-              {work.steps.map((step) => (
-                <li key={step.name.en} data-scrub="cover">
-                  <i className="work-rule scrub" aria-hidden="true" />
-                  <h3 className="h2">
-                    <T v={step.name} />
-                  </h3>
-                  <p>
-                    <T v={step.text} />
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          {work.photos.length ? <Wall photos={work.photos} /> : null}
-          {work.figures.length ? (
-            <div className="pair work-figures">
-              {work.figures.map((f) => (
-                <Photo key={f.src} {...f} sizes={work.figures.length > 1 ? "(max-width: 760px) 100vw, 45vw" : "(max-width: 760px) 100vw, 90vw"} />
-              ))}
-            </div>
-          ) : null}
-
-          {work.proof.length ? (
-            <dl className="work-proof">
-              {work.proof.map((p) => (
-                <div key={p.label.en}>
-                  <dt>
-                    <T v={p.label} />
-                    <small>
-                      <T v={p.source} />
-                    </small>
-                  </dt>
-                  <dd>
-                    <T v={p.value} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
-
-          {work.lesson && work.limits ? (
-            <div className="work-after">
-              {([[words.lesson, work.lesson], [words.limits, work.limits]] as const).map(([name, value], i) => (
-                <div key={name.en} style={i ? undefined : ({ background: work.color } as CSSProperties)}>
-                  <h2 className="h3">
-                    <T v={name} />
-                  </h2>
-                  <p>
-                    <T v={value} />
-                  </p>
-                </div>
-              ))}
-            </div>
-          ) : null}
-        </div>
-      </section>
-
-      <Lean>
-        <Go to="work" slug={next.slug} className="onward" data-lean="" data-scrub="cover" data-kind={kindOf(next)} style={{ background: next.color }}>
-          <span className="wrap">
-            <span className="onward-words">
-              <span>
-                <T v={words.next} />
-              </span>
-              <span className="h1">
-                <T v={next.name} />
-                <Arrow />
-              </span>
-              <span className="lead">
-                <T v={next.line} />
-              </span>
-            </span>
-            <span className="onward-face scrub">
-              <span className="works-lean">
-                <FaceOf work={next} sizes="(max-width: 760px) 90vw, 55vw" />
-              </span>
-            </span>
-          </span>
-        </Go>
-      </Lean>
-    </Page>
+    <Frame tone={work.slug} tab={{ id: `${work.name.id}, Evans Kano`, en: `${work.name.en}, Evans Kano` }}>
+      <Body work={work} />
+      <Next work={works[(works.indexOf(work) + 1) % works.length]!} />
+    </Frame>
   );
 }

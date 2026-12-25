@@ -1,21 +1,6 @@
-import { T } from "@/components/site";
 import { results } from "@/content/esports";
+import { Tally } from "./tally";
+import "./results.css";
 
-export const Results = () => (
-  <ul className="results">
-    {results.map((r) => (
-      <li key={r.event + r.when.en}>
-        <span>
-          <T v={r.when} />
-        </span>
-        <strong>
-          <T v={r.rank} />
-        </strong>
-        <span>{r.event}</span>
-        <span>
-          <T v={r.what} />
-        </span>
-      </li>
-    ))}
-  </ul>
-);
+/** Every result on the site, newest first. */
+export const Results = () => <Tally rows={results} />;

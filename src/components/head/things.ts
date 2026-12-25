@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { Figure, artMaterial, canvasTexture, dotMaterial, raster, type Cast } from "./art";
-import { glassMaterial, pill, ringSlice, slab, type GlassShared } from "./glass";
+import { pill, ringSlice, slab, type GlassLook } from "./glass";
 
 const TAU = Math.PI * 2;
 /** Meshes on this layer are drawn after the picture behind them is finished. */
@@ -34,8 +34,11 @@ export type Thing = {
   destroy?: () => void;
 };
 
-type Kit = {
-  shared: GlassShared;
+export type Kit = {
+  /** The first screen bends its own finished picture; the studio uses physical glass. */
+  glass: (look: GlassLook) => THREE.Material;
+  /** Only the first screen draws glass after everything else and has to compare depths itself. */
+  depth?: THREE.IUniform;
   font: string;
   still: boolean;
   casts: { dugong: Cast; handy: Cast };
@@ -44,7 +47,7 @@ type Kit = {
 const gold = () => new THREE.MeshStandardMaterial({ color: "#FFD27A", metalness: 1, roughness: 0.2 });
 const steel = () => new THREE.MeshStandardMaterial({ color: "#C9CCD2", metalness: 1, roughness: 0.2 });
 
-function glass(geometry: THREE.BufferGeometry, material: THREE.ShaderMaterial) {
+function glass(geometry: THREE.BufferGeometry, material: THREE.Material) {
   const m = new THREE.Mesh(geometry, material);
   m.layers.set(GLASS);
   return m;
@@ -65,20 +68,20 @@ function letters(kit: Kit, text: string, size: number, color = "#fff") {
   c.textAlign = "center";
   c.textBaseline = "middle";
   lines.forEach((l, i) => c.fillText(l, canvas.width / 2, canvas.height / 2 + (i - (lines.length - 1) / 2) * px * 1.02));
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry((canvas.width / px) * size, (canvas.height / px) * size), artMaterial(canvasTexture(canvas), 1, kit.shared.tDepth));
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry((canvas.width / px) * size, (canvas.height / px) * size), artMaterial(canvasTexture(canvas), 1, kit.depth));
   mesh.layers.set(GLASS);
   return mesh;
 }
 
 /* ---------- PutaranFile: the ring, cut from violet glass ---------- */
 
-function putaranfile(kit: Kit): Thing {
+export function putaranfile(kit: Kit): Thing {
   const root = new THREE.Group();
   const names = ["Hapus\nlatar", "Kompres", "PNG", "WEBP", "PDF"];
   const slices = names.map((name, i) => {
     const mid = Math.PI / 2 - (i * TAU) / 5;
     const g = new THREE.Group();
-    g.add(glass(ringSlice(mid, TAU / 10, 0.28, 0.69, 0.02, 0.13), glassMaterial(kit.shared, { tint: "#7440FF", body: 0.4, milk: 0.5, thick: 0.62, prism: 0.34, shine: 1.15 })));
+    g.add(glass(ringSlice(mid, TAU / 10, 0.28, 0.69, 0.02, 0.13), kit.glass({ tint: "#7440FF", body: 0.4, milk: 0.5, thick: 0.62, prism: 0.34, shine: 1.15 })));
     const label = letters(kit, name, name.length > 5 ? 0.07 : 0.112);
     label.position.set(Math.cos(mid) * 0.485, Math.sin(mid) * 0.485, 0.14);
     g.add(label);
@@ -100,18 +103,18 @@ function putaranfile(kit: Kit): Thing {
 
 /* ---------- Lumi Lite: a pill of dark liquid glass with two pixel eyes ---------- */
 
-function lumi(kit: Kit): Thing {
+export function lumi(kit: Kit): Thing {
   const root = new THREE.Group();
   const w = 1.34;
   const r = 0.29;
-  root.add(glass(pill(w, r, 0.2), glassMaterial(kit.shared, { tint: "#07070D", body: 0.9, milk: 0.8, thick: 0.9, prism: 0.3, shine: 0.62 })));
+  root.add(glass(pill(w, r, 0.2), kit.glass({ tint: "#07070D", body: 0.9, milk: 0.8, thick: 0.9, prism: 0.3, shine: 0.62 })));
   // The same five pixels per eye as the app draws.
   const u = 0.07;
   const cells = [[0, 0], [1, 0], [1, 1], [2, 1], [3, 1]] as const;
   const eyes = [-1, 1].map((s) => {
     const g = new THREE.Group();
     for (const [c, l] of cells) {
-      const px = new THREE.Mesh(new THREE.PlaneGeometry(u * 0.96, u * 0.96), dotMaterial("#ffffff", kit.shared.tDepth));
+      const px = new THREE.Mesh(new THREE.PlaneGeometry(u * 0.96, u * 0.96), dotMaterial("#ffffff", kit.depth));
       px.position.set(s * (1.5 - c) * u, (0.5 - l) * u, 0);
       px.layers.set(GLASS);
       g.add(px);
@@ -136,7 +139,7 @@ function lumi(kit: Kit): Thing {
 
 /* ---------- titiket: a block of cinema seats, one of them yours ---------- */
 
-function titiket(): Thing {
+export function titiket(): Thing {
   const root = new THREE.Group();
   const model = new THREE.Group();
   root.add(model);
@@ -223,7 +226,7 @@ function charm(kit: Kit, cast: Cast, unit: number) {
   const [hx, hy, hr] = cast.hole!;
   const hole = new THREE.Vector2((hx - c) * unit, (c - hy) * unit);
   shape.holes.push(new THREE.Path().absarc(hole.x, hole.y, hr * unit, 0, TAU, true));
-  const plate = glass(slab(shape, 0.05, 0.02, 5, 20), glassMaterial(kit.shared, { tint: "#F4FBFF", body: 0.2, thick: 0.3, prism: 0.16, shine: 0.55 }));
+  const plate = glass(slab(shape, 0.05, 0.02, 5, 20), kit.glass({ tint: "#F4FBFF", body: 0.2, thick: 0.3, prism: 0.16, shine: 0.55 }));
   // White board under the print, the way real charms are cut.
   const board = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(cast.board!.map(([x, y]) => new THREE.Vector2((x - c) * unit, (c - y) * unit)))), new THREE.MeshBasicMaterial({ color: "#fff", side: THREE.DoubleSide }));
   board.position.z = -0.022;
@@ -236,7 +239,7 @@ function charm(kit: Kit, cast: Cast, unit: number) {
   return { root, size: box.getSize(new THREE.Vector2()), ring };
 }
 
-function dugong(kit: Kit): Thing {
+export function dugong(kit: Kit): Thing {
   const cast = kit.casts.dugong;
   const unit = 1.28 / cast.size;
   const { root, size } = charm(kit, cast, unit);
@@ -278,7 +281,7 @@ function dugong(kit: Kit): Thing {
   };
 }
 
-function toolmate(kit: Kit): Thing {
+export function toolmate(kit: Kit): Thing {
   const cast = kit.casts.handy;
   const unit = 1.34 / cast.size;
   const { root, size } = charm(kit, cast, unit);

@@ -62,7 +62,7 @@ export const degree = z
     cs: both,
     answer: z.array(z.object({ q: both, ai: both, cs: both })).min(3),
     /** The scale: the same 144 credits balance until only the AI ones are left on it. */
-    weigh: z.object({ all: both, only: both, level: both, tipped: both }),
+    weigh: z.object({ all: both, only: both, level: both, none: both, tipped: both, hint: both }),
     planTitle: both,
     planText: both,
     semester: both,
@@ -96,6 +96,8 @@ export const degree = z
     weigh: {
       all: { id: "Semua 144 sks", en: "All 144 credits" },
       only: { id: "Kuliah AI wajib saja", en: "Compulsory AI only" },
+      none: { id: "Semester 1, dua-duanya belum ada kuliah AI wajib.", en: "Semester 1: no compulsory AI course on either side yet." },
+      hint: { id: "Pemberatnya bisa diambil, lalu dilempar.", en: "You can pick the weights up and throw them." },
       level: { id: "Ditimbang semua, dua-duanya sama berat.", en: "Weigh everything and they balance." },
       tipped: { id: "Sisakan kuliah AI wajibnya, langsung jomplang.", en: "Keep only the compulsory AI courses and it tips right over." },
     },
@@ -160,6 +162,8 @@ export const degree = z
 
 export const semesters = plan;
 
-/** Which of the 144 credits, counted from semester 1, belong to compulsory AI courses. */
-const aiUnits = (side: "ai" | "cs") => plan.flatMap((s) => s[side]).flatMap((x) => Array.from({ length: x.credits }, () => x.ai === true)).flatMap((ai, i) => (ai ? [i] : []));
-export const units = { ai: aiUnits("ai"), cs: aiUnits("cs") };
+/** The compulsory AI courses of one degree, with the semester they are taken in. */
+const aiCourses = (side: "ai" | "cs") => plan.flatMap((s, i) => s[side].filter((x) => x.ai).map(({ name, credits }) => ({ name, credits, semester: i + 1 })));
+export const loads = { ai: aiCourses("ai"), cs: aiCourses("cs") };
+/** The last semester with a compulsory AI course in it. After that nothing changes on the scale. */
+export const lastLoad = Math.max(...[...loads.ai, ...loads.cs].map((x) => x.semester));

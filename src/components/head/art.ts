@@ -66,16 +66,21 @@ export function artMaterial(map: THREE.Texture | null, opacity = 1, behind?: THR
 }
 
 /** One flat colour that still hides behind whatever stands in front of it. */
-export function dotMaterial(color: string, behind: THREE.IUniform) {
+export function dotMaterial(color: string, behind?: THREE.IUniform) {
   return new THREE.ShaderMaterial({
     ...blending,
-    uniforms: { color: { value: new THREE.Color(color) }, tDepth: behind },
+    defines: behind ? { BEHIND: 1 } : {},
+    uniforms: { color: { value: new THREE.Color(color) }, ...(behind ? { tDepth: behind } : {}) },
     vertexShader: vertex,
     fragmentShader: /* glsl */ `
       uniform vec3 color;
-      uniform highp sampler2D tDepth;
+      #ifdef BEHIND
+        uniform highp sampler2D tDepth;
+      #endif
       void main() {
-        if (texelFetch(tDepth, ivec2(gl_FragCoord.xy), 0).r < gl_FragCoord.z - 0.0004) discard;
+        #ifdef BEHIND
+          if (texelFetch(tDepth, ivec2(gl_FragCoord.xy), 0).r < gl_FragCoord.z - 0.0004) discard;
+        #endif
         gl_FragColor = vec4(color, 1.0);
         #include <colorspace_fragment>
       }`,
