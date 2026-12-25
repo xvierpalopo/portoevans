@@ -93,11 +93,14 @@ export function layTable(view: HTMLElement, { current, reach }: Hooks) {
     phone = W < 760;
     const edge = parseFloat(getComputedStyle(view).paddingLeft);
     const gap = phone ? 18 : 36;
+    // A new occasion starts clear of everything before it, with more room than there is between two photos.
+    let from = 0;
     cards.forEach((c, i) => {
       c.w = c.el.offsetWidth;
       c.h = c.el.offsetHeight;
       c.y = c.el.offsetTop;
-      c.x = 0;
+      if (i && c.el.dataset.starts) from = Math.max(...cards.slice(0, i).map((o) => o.x + o.w)) + gap * 3;
+      c.x = from;
       // Up against whatever already lies at that height. Low ones slide in under high ones.
       for (const o of cards.slice(0, i)) if (o.y < c.y + c.h && c.y < o.y + o.h) c.x = Math.max(c.x, o.x + o.w + gap);
       const over = cards[i - 1];

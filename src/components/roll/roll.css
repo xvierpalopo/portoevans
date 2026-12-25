@@ -149,6 +149,16 @@ li:has([data-out]) .print-shadow {
 .roll-foot .h2 span {
   display: block;
 }
+/* The occasion the photo belongs to. */
+.roll-foot small {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--key);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
 .roll-foot .btn-line {
   border-color: rgb(255 255 255 / 0.4);
 }
@@ -179,7 +189,7 @@ li:has([data-out]) .print-shadow {
     font-size: 1.5rem;
     line-height: 1.1;
     letter-spacing: -0.03em;
-    min-height: 2.2em;
+    min-height: calc(2.2em + 30px);
   }
 }
 

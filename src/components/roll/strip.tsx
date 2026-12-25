@@ -43,6 +43,9 @@ export function Strip({ prints, words }: { prints: Print[]; words: PhotoWords })
       </div>
       <div className="wrap roll-foot">
         <p className="h2" aria-live="polite">
+          <small>
+            <T v={prints[now]!.group} />
+          </small>
           <span key={now}>
             <T v={prints[now]!.caption} />
           </span>
@@ -63,7 +66,7 @@ type CardProps = { print: Print; on: boolean; soon: boolean; "data-photo": strin
 
 const Card = memo(function Card({ print, on, soon, ...bind }: CardProps) {
   const say = useSay();
-  const { src, width, height, alt, caption, tint, top, tall, layer } = print;
+  const { src, width, height, alt, caption, tint, top, tall, layer, starts } = print;
   const r = width / height;
   const img = useRef<HTMLImageElement>(null);
   const show = useCallback(() => {
@@ -78,7 +81,7 @@ const Card = memo(function Card({ print, on, soon, ...bind }: CardProps) {
     if (img.current?.complete) show();
   }, [show]);
   return (
-    <li data-layer={layer} style={{ "--r": r, "--y": top, "--tall": tall, "--tint": tint } as CSSProperties}>
+    <li data-layer={layer} data-starts={starts || undefined} style={{ "--r": r, "--y": top, "--tall": tall, "--tint": tint } as CSSProperties}>
       <span className="print-shadow" aria-hidden="true" />
       <button type="button" className="print" tabIndex={on ? 0 : -1} {...bind}>
         <Image
