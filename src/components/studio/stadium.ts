@@ -1,10 +1,11 @@
 import * as THREE from "three";
 import type { Thing } from "@/components/head/things";
+import { gbk } from "./gbk";
 
 type Seats = { count: number; layout: Record<"x" | "y" | "z" | "section", { offset: number; length: number }>; quantisation: { scale: number }; sections: { index: number; color: string }[] };
 
-/** Metres to room units: the bowl is 216 m wide in the app. */
-const SCALE = 0.0118;
+/** Metres to room units. */
+const SCALE = 0.0104;
 
 /**
  * Every seat of the GBK stadium, exactly where titiket.com puts it: 30,247 of them, in the colours of its own price
@@ -14,6 +15,8 @@ export function stadium(onReady: () => void): Thing {
   const root = new THREE.Group();
   const bowl = new THREE.Group();
   root.add(bowl);
+  // The building is there at once, the seats come in when their positions have arrived.
+  bowl.add(gbk());
   const time = { value: 0 };
   let gone = false;
 
@@ -62,18 +65,15 @@ export function stadium(onReady: () => void): Thing {
     seats.frustumCulled = false;
     bowl.add(seats);
 
-    // The pitch and the stage the seats look at.
-    const pitch = new THREE.Mesh(new THREE.CircleGeometry(1, 72).rotateX(-Math.PI / 2).scale(62, 1, 80), new THREE.MeshStandardMaterial({ color: "#06302e", roughness: 0.55 }));
-    pitch.position.set(0, 0.6, 10);
     // The white shapes on the app’s own map: the stage, the runway and the small round stage at its end.
     const deck = new THREE.MeshStandardMaterial({ color: "#e9fffa", roughness: 0.42, emissive: "#bdf3e6", emissiveIntensity: 0.22 });
     const stage = new THREE.Mesh(new THREE.BoxGeometry(46, 2.4, 20), deck);
-    stage.position.set(0, 1.8, -64);
+    stage.position.set(0, 2, -64);
     const runway = new THREE.Mesh(new THREE.BoxGeometry(5, 1.8, 48), deck);
     runway.position.set(0, 1.5, -32);
     const round = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 1.8, 48), deck);
     round.position.set(0, 1.5, -8);
-    bowl.add(pitch, stage, runway, round);
+    bowl.add(stage, runway, round);
     onReady();
   })().catch(() => {});
 

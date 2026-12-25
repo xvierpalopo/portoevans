@@ -10,10 +10,10 @@ import { tick } from "@/lib/use-media";
 export type StandName = "ring" | "pill" | "seats" | "cube";
 
 /** How each one stands: size against the shorter side of the view, tilt towards the camera, and how it turns by itself. */
-const poses: Record<StandName, { size: number; x: number; y: number; right: number; lift: number; drift: number; spin: "around" | "sway" }> = {
+const poses: Record<StandName, { size: number; x: number; y: number; right: number; lift: number; drift: number; spin: "around" | "sway"; phone?: number }> = {
   ring: { size: 0.46, x: -0.12, y: -0.5, right: 0.2, lift: 0.1, drift: 0, spin: "sway" },
   pill: { size: 0.6, x: -0.06, y: 0.4, right: 0, lift: 0.36, drift: 0, spin: "sway" },
-  seats: { size: 0.46, x: 0.52, y: 0.3, right: 0, lift: 0.42, drift: 0.09, spin: "around" },
+  seats: { size: 0.37, x: 0.5, y: 0.3, right: 0, lift: 0.46, drift: 0.09, spin: "around", phone: 0.66 },
   cube: { size: 0.3, x: 0.1, y: 0, right: 0.2, lift: 0.14, drift: 0.16, spin: "around" },
 };
 
@@ -123,7 +123,7 @@ export async function mountStand({ canvas, tone, name, tables = [], still }: { c
   room.fit(() => {
     const { w, h, W } = room.view;
     const wide = W > 760;
-    size = (wide ? Math.min(w * 0.44, h * 0.9) : Math.min(w, h) * 1.02) * pose.size;
+    size = (wide ? Math.min(w * 0.44, h * 0.9) : Math.min(w, h) * 1.02 * (pose.phone ?? 1)) * pose.size;
     turn.position.set(wide ? w * pose.right : 0, wide ? h * pose.lift * 0.5 : h * 0.06, 0.2);
     void thing.draw?.(room.view.px * Math.min(devicePixelRatio, 2) * size)?.then(room.draw);
   });

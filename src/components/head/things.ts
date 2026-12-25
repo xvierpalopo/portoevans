@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { Figure, artMaterial, canvasTexture, dotMaterial, raster, type Cast } from "./art";
+import { blocks, gbk } from "@/components/studio/gbk";
 import { pill, ringSlice, slab, type GlassLook } from "./glass";
 
 const TAU = Math.PI * 2;
@@ -137,82 +138,50 @@ export function lumi(kit: Kit): Thing {
   };
 }
 
-/* ---------- titiket: a block of cinema seats, one of them yours ---------- */
+/* ---------- titiket: the whole stadium, small enough to throw, and one seat that is yours ---------- */
 
 export function titiket(): Thing {
   const root = new THREE.Group();
+  const tilt = new THREE.Group();
   const model = new THREE.Group();
-  root.add(model);
-  const seat = mergeGeometries([
-    new RoundedBoxGeometry(0.084, 0.034, 0.078, 3, 0.014).translate(0, 0.03, 0.014),
-    new RoundedBoxGeometry(0.084, 0.108, 0.026, 3, 0.012).rotateX(-0.16).translate(0, 0.075, -0.035),
-  ])!;
-  const spots: THREE.Matrix4[] = [];
-  const at = new THREE.Object3D();
-  const step = new THREE.MeshStandardMaterial({ color: "#F6F6F2", roughness: 0.55 });
-  const rows = 6;
-  for (let row = 0; row < rows; row++) {
-    const r = 0.6 + row * 0.135;
-    const y = row * 0.066;
-    const spread = 0.74 - row * 0.012;
-    const count = Math.floor((2 * spread * r) / 0.101);
-    for (let k = 0; k < count; k++) {
-      // An aisle down the middle.
-      const a = ((k - (count - 1) / 2) / count) * 2 * spread;
-      if (count % 2 && k === (count - 1) / 2) continue;
-      at.position.set(Math.sin(a) * r, y, -Math.cos(a) * r);
-      at.rotation.y = -a;
-      at.updateMatrix();
-      spots.push(at.matrix.clone());
-    }
-    const arc = new THREE.Shape();
-    const s = spread + 0.035;
-    arc.absarc(0, 0, r + 0.066, Math.PI / 2 - s, Math.PI / 2 + s, false);
-    arc.absarc(0, 0, r - 0.069, Math.PI / 2 + s, Math.PI / 2 - s, true);
-    arc.closePath();
-    const tier = new THREE.Mesh(slab(arc, y + 0.05, 0.005, 2, 40), step);
-    tier.rotation.x = -Math.PI / 2;
-    tier.position.y = (y - 0.05) / 2;
-    model.add(tier);
-  }
-  const seats = new THREE.InstancedMesh(seat, new THREE.MeshPhysicalMaterial({ color: "#fff", roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.3 }), spots.length);
-  const teal = new THREE.Color("#0FA595");
-  const deep = new THREE.Color("#0B8478");
+  model.scale.setScalar(0.0049);
+  model.add(gbk({ fine: false }));
+  const { spots, colors } = blocks();
+  const seats = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 1.7, 2.2), new THREE.MeshStandardMaterial({ roughness: 0.5 }), spots.length);
   const yours = new THREE.Color("#FFC400");
   spots.forEach((m, i) => {
     seats.setMatrixAt(i, m);
-    seats.setColorAt(i, i % 7 === 3 ? deep : teal);
+    seats.setColorAt(i, colors[i]!);
   });
   model.add(seats);
-  model.position.set(0, -0.17, 0.92);
-  root.rotation.order = "YXZ";
-  const tilt = new THREE.Group();
   tilt.add(model);
-  tilt.rotation.x = 0.62;
+  tilt.rotation.x = 0.72;
+  root.rotation.order = "YXZ";
   root.add(tilt);
   tilt.traverse((n) => {
     if (n instanceof THREE.Mesh) n.castShadow = n.receiveShadow = true;
   });
   let mine = -1;
   const lift = new THREE.Matrix4();
+  const grow = new THREE.Matrix4().makeScale(2.6, 3.4, 2.6);
   return {
     root,
-    shadow: [1.5, 0.95],
+    shadow: [1.6, 1.1],
     act({ t, awake, burst }) {
-      const next = Math.floor(t / (awake ? 0.55 : 1.8)) * 17 % spots.length;
+      const next = (Math.floor(t / (awake ? 0.55 : 1.8)) * 397) % spots.length;
       if (next !== mine) {
         if (mine >= 0) {
-          seats.setColorAt(mine, mine % 7 === 3 ? deep : teal);
+          seats.setColorAt(mine, colors[mine]!);
           seats.setMatrixAt(mine, spots[mine]!);
         }
         mine = next;
         seats.setColorAt(mine, yours);
         seats.instanceColor!.needsUpdate = true;
+        seats.setMatrixAt(mine, lift.copy(spots[mine]!).multiply(grow));
+        seats.instanceMatrix.needsUpdate = true;
       }
-      seats.setMatrixAt(mine, lift.makeTranslation(0, 0.035, 0).multiply(spots[mine]!));
-      seats.instanceMatrix.needsUpdate = true;
-      tilt.rotation.x = 0.62 + burst * 0.5;
-      tilt.rotation.y = burst * 0.5;
+      tilt.rotation.x = 0.72 + burst * 0.5;
+      model.rotation.y = 2.8 + t * 0.12 + burst * 0.8;
     },
   };
 }

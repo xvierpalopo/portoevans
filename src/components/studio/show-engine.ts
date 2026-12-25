@@ -297,7 +297,7 @@ export async function mountShow({ canvas, track, pin, acts, doors, still, onAct 
         root.scale.setScalar(s.scale);
         const spin = still ? 0 : t;
         if (s.act.slug === "titiket") {
-          root.position.set(view.wide ? s.spot.x - bx * 0.62 : 0, room.floor + (view.wide ? 0.3 : 0.24), view.wide ? 1.7 : 1.9);
+          root.position.set(view.wide ? s.spot.x - bx * 0.62 : 0, room.floor + (view.wide ? 0.68 : 0.62), view.wide ? 1.7 : 1.9);
           root.rotation.set(view.wide ? 0.3 : 0.42, spin * 0.1 + x * 2.2 + s.lean.x.x * 0.5, 0);
         } else {
           // It hovers just above the floor, in front of a corner of the block.
