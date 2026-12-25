@@ -6,13 +6,17 @@ Personal portfolio of Evans Kano. This file is the design system. It wins over a
 
 Evans, as the mascot he drew himself, stands in the middle and the things he makes circle his head. Visitors grab them, spin them, throw them at him and open them. The first screen is for strangers arriving from Instagram, so it has to be understood in five seconds and fun in ten. It is never a CV.
 
-The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do not bring back their layout, colours, ribbon, drum or notch.
+Everything after it is one photo studio. Each project and each page stands on its own lit set: a painted seamless backdrop in a deep colour, one key lamp from the upper left, a coloured rim lamp, a floor that reflects, fine grain. Bright reading surfaces come in between.
+
+Retired, do not bring back: Desqueeze, House lights, the fake notch, flat pastel bands, projects inside drawn devices, and imitation mini apps. Evans rejected all of them.
 
 ## The character and the photos
 
 - The character is “vanvan”, the vector Evans drew for Bahasa Dugong. It is shown exactly as drawn: same shapes, same colours, same emblem. It moves in 2.5D because the original layers (pupils, lids, glasses, brows, hair, arms) sit at different depths. All expressions come from the original rig.
 - Never model people, animals, food or anything organic from code primitives, in Blender or in Three.js. Evans rejected that look: it reads as plastic clip art.
-- Three.js and shaders are for things that are geometric or optical and can look expensive: the PutaranFile glass ring, the Lumi Lite liquid glass pill, the titiket seats.
+- Three.js and shaders are for things that are geometric or optical and can look expensive: glass, metal, machined letters, a precision balance, the 30,247 seats of the GBK stadium. They always stand in the studio from `room.ts`, with real light, shadow and reflection.
+- Never draw hardware. No laptop, phone, tablet, keyboard or notch in CSS, SVG or 3D. A recording is shown on an acrylic block, on a set, or full width.
+- Never build an imitation of an app. Show the real one, filmed.
 - Everything else is a sharp 2.5D artefact: original vectors inside clear acrylic, thin enamel pins, or real footage in a frame.
 - Photos of Evans are shown whole, in a clean frame, at a size their resolution allows. No background removal, no retouching, no AI expressions.
 - Photos taken by someone else never stand next to words about Evans’ own camera work. If he didn’t take it and it isn’t about him, it stays off the site.
@@ -20,9 +24,10 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 
 ## Colour
 
-- The first screen is jacket yellow `#FFD21F`. When an object is held or opened, the ground changes to that object’s colour. Object colours live in `src/content/objects.ts`.
-- Text is always ink `#141414` on those grounds, at 4.5:1 or better. White is for reading surfaces inside pages.
-- Flat grounds only: no gradients, no glow, no texture. One theme, no dark-mode toggle.
+- `src/lib/tones.ts` holds one tone per project and page: `deep` (the unlit corner), `mid` (the paint), `key` (lamp, lines, the one important button), `label` (coloured text, 4.5:1 on the brightest patch), `ink`.
+- Text on a set is white, on the yellow first screen it is ink `#141414`. 4.5:1 or better, measured on the lit part.
+- Sets have light in them: a pool, a falloff, a floor, grain at a few 8-bit steps. No neon, no glowing blobs, no purple-to-blue gradients.
+- One theme, no dark-mode toggle.
 
 ## Type
 
@@ -31,31 +36,33 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 
 ## Layout and phones
 
-- Phones are designed first, at 375 to 430px. Same scene, its own composition.
+- Phones are designed first, at 375 to 430px. Same scene, its own composition, and recordings cut separately in 4:5.
 - Nothing floats over content. The top bar scrolls away with the page, and phones open the same links in a full sheet.
-- The page scrolls from anywhere on the first screen. Only a finger exactly on an object holds it still.
-- Under the first screen come flat full-width bands, one colour per project, with white bands for reading.
+- The page scrolls from anywhere. Only a finger exactly on an object of the first screen holds it still.
+- A film may stand on the foot of its project’s name, never over it: the name stays readable at every window size.
+- One very large thing per screen, then small calm text. Margins come from `--margin`.
 - Every project opens inside this site first. Links to other sites are the second button.
 - Only PutaranFile and Lumi Lite, both for Mac, have a download button. Everything else that installs says in plain words that it isn’t out yet (`soon` in `work.ts`). The build fails when another project gets a download link. Web apps keep their button.
 - Media keeps its own proportions and is never cropped to fit a box.
-- Targets are 44px or taller. Horizontal drags use `touch-action: pan-y` so the page still scrolls.
+- Targets are 44px or taller. Horizontal drags use `touch-action: pan-y` plus a non-passive `touchmove` once the axis is locked, so the page still scrolls and Safari doesn’t change its mind.
 
 ## Motion and sound
 
-- The site is one camera. Going into a project flies into the screen that was tapped (`into`), coming back pulls out of it (`out`), and moving between pages slides sideways like switching apps (`left`, `right`). `Go` in `site.tsx` picks the direction, the movement lives in `pages.css`.
-- On the front page every project starts inside a device with the visitor’s own screen proportions, and the camera moves in until the frame has left the view: `src/components/dive.tsx`. The section is the real thing the whole way, never a picture of it.
-- Whatever a link should fly into carries `data-screen`.
-- Scroll-linked movement is CSS on a scroll timeline, holding still is `position: sticky`. Never move the page for the visitor. Browsers without timelines get the same keyframes through `scrub.tsx`.
-- One physics model for every object: springs, throws, collisions with the head. Objects always come home.
-- Glass bends the finished picture behind it, headline included. That is why the headline is copied into the scene glyph by glyph while the real `h1` stays in the page.
-- `transform` and `opacity` for the DOM. Entrance easing `cubic-bezier(.22,1,.36,1)`.
-- `prefers-reduced-motion`: objects stand in a tidy grid and nothing moves by itself.
-- Without WebGL the same list of objects works as plain buttons.
-- Sound is off until the visitor turns it on.
+- The site is one camera. Going into a project flies into the screen that was tapped (`into`), coming back pulls out of it (`out`), and moving between pages slides sideways like switching apps (`left`, `right`). `Go` in `site.tsx` picks the direction, the movement lives in `pages.css`. Whatever a link should fly into carries `data-screen`.
+- Home walks through five sets in one pinned room (`src/components/studio/show-engine.ts`): scrolling moves the visitor on, and so does a sideways swipe. The lamps go down between two sets and come up in the next colour.
+- Every spring has a name in `feels`, `src/lib/spring.ts`. A throw uses `project` and `glide`, an edge uses `rubber`. Held things follow the finger 1:1.
+- Scroll-linked movement in the DOM is CSS on a scroll timeline, holding still is `position: sticky`. Browsers without timelines get the same keyframes through `scrub.tsx`.
+- Never move the page for the visitor. The one exception is a swipe or a button in the show, which puts the page where they asked to be.
+- One physics model for every object on the first screen: springs, throws, collisions with the head. Objects always come home.
+- Glass on the first screen bends the finished picture behind it, headline included. That is why the headline is copied into the scene glyph by glyph while the real `h1` stays in the page.
+- `transform`, `opacity` and `clip-path` for the DOM. Entrance easing `cubic-bezier(.22,1,.36,1)`.
+- `prefers-reduced-motion`: everything is there, nothing moves by itself.
+- Without WebGL the same content works as plain DOM.
+- Sound is off until the visitor turns it on, and nothing is downloaded before that. The API is `src/lib/sound.ts`.
 
 ## Languages
 
-- Indonesian at `/`, English at `/en`. Addresses live in `src/lib/routes.ts`. Switching never reloads the page. Every visible string exists in both, written for each language rather than translated word by word.
+- Indonesian at `/`, English at `/en`. Addresses live in `src/lib/routes.ts`. Switching never reloads the page, and neither does the next link after it (`Go` and `SiteProvider` in `site.tsx`). Every visible string exists in both, written for each language rather than translated word by word.
 - Run the `manusiakan` pass on anything visible.
 - Indonesian is relaxed but spelled properly. On the front page, Cerita, Esports and Alat, “nggak”, “buat”, “pakai”, “aja” and “bareng” are fine. Project pages keep “tidak”. No chat abbreviations, no swearing, no emoji, no comment-section voice. `warganetizer` in filtered mode helps find stiff lines; its rules about dropping capitals and full stops don’t apply here.
 
@@ -74,10 +81,10 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 ## Media
 
 - No AI-generated video or photos anywhere on the site. Evans removed the Google Flow clips on 25 December 2026. An empty slot gets a real photo or type, never a generated stand-in.
-- Screen recordings of Lumi Lite and PutaranFile are Evans’ own. Dropping one into `inbox/rekaman/` and running `npm run rekaman` puts it in the laptop on its project page. Without one nothing is missing.
+- Product recordings live in `public/assets/rekaman/`: `<slug>-wide.mp4` (16:9), `<slug>-tall.mp4` (4:5, its own cut for phones), posters, stills. They are filmed from the real apps with sample data and listed in `src/content/recordings.ts`.
 - Raw material stays out of git: `referensimotionsites/`, `references/`, `inbox/`, `public/assets/inbox/`, `public/assets/staging/`.
 - Files in `inbox/perlu-info/` named `PRIVAT` never go on the site.
-- Demo recordings use dummy folders and sample data only. A replica or a simulation says so in the note under it.
+- Recordings use dummy folders and sample data only.
 - Every `<video>` has `muted`, `playsInline`, a poster and `preload="metadata"`.
 - YouTube goes through `src/lib/youtube.ts`: one fresh no-cookie iframe per tap.
 
@@ -85,10 +92,11 @@ The earlier concepts (Desqueeze, House lights, the fake notch) are retired. Do n
 
 - Next.js App Router, React 19, TypeScript strict, Tailwind 4 tokens in `src/app/globals.css`.
 - Content lives in `src/content/*.ts` and is parsed by Zod at build time. Client components take it as props and only `import type` from there.
-- The engine owns every Three.js object and exposes `mount → { destroy }`. React does not touch meshes.
-- `src/components/pages/` holds one component per page, used by both languages. `src/components/demos/` holds what people can play with.
-- `src/components/head/`: `scene.ts` (loop, physics, reactions), `things.ts` (the eight objects), `glass.ts` (studio light and refraction), `art.ts` (vector layers), `stage.tsx` (words and buttons).
-- Page styles sit next to their page in `src/components/pages/*.css`. What every page shares stays in `src/app/pages.css`.
+- Engines own every Three.js object and expose `mount → { destroy }`. React does not touch meshes. They are imported when the visitor comes near.
+- `src/components/studio/room.ts` is the studio every 3D scene below the first screen stands in: lamps, backdrop, reflection, shadow, grain, pointer, adaptive resolution. `block.ts` is glass and the acrylic block with a film in it. The one exception is Cerita (`pages/trip-engine.ts`): it needs a horizon, a moving sun and a camera that travels.
+- `src/components/lit.tsx` and `src/app/lit.css` are the same light in plain CSS, for everything that is DOM.
+- `src/components/pages/` holds one component per page, used by both languages, with its styles next to it. What every page shares stays in `src/app/pages.css`.
+- `src/components/head/`: the first screen. `scene.ts` (loop, physics, reactions), `things.ts` (the eight objects), `glass.ts` (studio light and refraction), `art.ts` (vector layers), `stage.tsx` (words and buttons).
 - `tools/cast/build.mjs` splits the mascot vectors into `public/assets/cast/*.json`. It measures and removes, it never redraws.
 - No GLB files.
 - Work happens on `redesign-v2`. `main` is live and changes only after Evans approves.

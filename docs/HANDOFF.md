@@ -1,6 +1,6 @@
 # Handoff
 
-Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, tanpa klip AI. Tiap karya di halaman depan muncul di dalam perangkat dan kameranya masuk ke sana. Tiap halaman dalam punya satu ide gerak sendiri. `main` masih versi lama dan tidak disentuh sampai Evans menyetujui.
+Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, tanpa klip AI, tanpa gambar perangkat, dan tanpa tiruan aplikasi. Lima karya di halaman depan berdiri di satu studio foto 3D, filmnya direkam dari aplikasi aslinya. `main` masih versi lama dan tidak disentuh sampai Evans menyetujui.
 
 - Preview: https://portoevans-git-redesign-v2-palopos.vercel.app (perlu login Vercel)
 - Keputusan dan fakta: `docs/BLUEPRINT.md`. Aturan desain: `CLAUDE.md`. Cara menukar foto: `docs/MEDIA_SWAP_GUIDE.md`.
@@ -10,8 +10,8 @@ Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, ta
 
 | Indonesia | Inggris | Isi |
 | --- | --- | --- |
-| `/` | `/en` | Layar pertama, lima demo di dalam perangkat, Artfest, lomba, cerita, jurusan, kontak |
-| `/karya`, `/karya/[slug]` | `/en/work`, `/en/work/[slug]` | Katalog dan sembilan karya, delapan di antaranya punya demo |
+| `/` | `/en` | Layar pertama, lima karya di studio 3D, Through The Clock, galeri 20 foto, lomba, cerita, jurusan, kontak |
+| `/karya`, `/karya/[slug]` | `/en/work`, `/en/work/[slug]` | Katalog dan sembilan karya, masing-masing dengan susunannya sendiri |
 | `/esports` | `/en/esports` | “Spartan” dibalik jadi “Natraps”, dua final Kosayu Olympic League, turnamen dan lomba lain |
 | `/cerita` | `/en/story` | Satu perjalanan: Palopo, Malang, Depok |
 | `/jurusan` | `/en/degree` | S1 Kecerdasan Artifisial dan S1 Ilmu Komputer di atas satu timbangan |
@@ -26,21 +26,20 @@ Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, ta
 - `touchmove` hanya ditahan kalau jari tepat di objek. Selain itu `touch-action: pan-y` yang bekerja, jadi halaman tetap bisa digulir dari hero.
 - Isi di `src/content/` diperiksa Zod saat build. Komponen klien hanya boleh `import type` dari sana, supaya Zod tidak ikut terunduh.
 - Dua root layout, satu per bahasa. Karena itu 404 ada di `global-not-found.tsx`.
-- Kelas CSS `ring` milik Tailwind. Demo cincin memakai `donut`.
-- Server pengembangan harus dibuka lewat `localhost`. Lewat `127.0.0.1` skripnya diblokir dan demo tidak merespons.
-- Musiknya dibuat `tools/bed/build.mjs` dan baru diunduh setelah tombol suara ditekan. Musik mengalah kalau film diputar dengan suara.
-- `dive.css`: jangan pakai shorthand `animation: none 1s linear both`. Kata `none` dibaca sebagai fill mode, jadi animasinya kembali ke awal setelah selesai.
+- Next memuat ulang dokumen kalau tautan menyeberang ke root layout lain. Setelah ganti bahasa, `Go` membuka halaman yang sama di sisi dokumen awal, lalu `SiteProvider` membetulkan alamatnya. Jangan ganti dengan tautan biasa.
+- Server pengembangan harus dibuka lewat `localhost`. Lewat `127.0.0.1` skripnya diblokir dan halamannya tidak merespons.
+- Musik dan efek suaranya dibuat `tools/bed/build.mjs`, diperiksa `tools/bed/check.mjs`, dan baru diunduh setelah tombol suara ditekan. Musik mengalah kalau film diputar dengan suara.
 - Penyusut CSS membuang `both` dari shorthand tanpa nama, misalnya `animation: 1s linear both`. Tulis nama animasinya di shorthand, atau pakai properti satu per satu.
-- Di `data-scrub="pin"` dan `"dive"`, elemen yang sticky harus anak pertama.
-- Kamera di `dive.css` ditulis `tools/dive/camera.mjs`. Kalau `--hold` berubah, ubah juga `HOLD` di skrip itu dan jalankan lagi.
+- Di `data-scrub="pin"`, elemen yang sticky harus anak pertama.
 - Menguji browser tanpa scroll timeline di Chrome harus dengan mengganti nama propertinya di stylesheet. Menimpanya lewat `!important` membuat animasinya hilang.
 - `src/components/arrivals.tsx` menyembunyikan blok di bawah layar sampai digulir. Tangkapan layar satu halaman penuh harus digulir dulu, atau pakai reduced motion.
+- Kanvas yang konteks WebGL-nya sudah dilepas tidak bisa dipakai lagi. Tiap kali mesin 3D dipasang, kanvasnya baru.
+- Film di `public/assets/rekaman/` diputar satu per satu. File `.json` di sebelahnya menulis asal rekaman dan waktu tiap bagian; `tall` dipakai kalau potongan HP punya waktu sendiri.
 - Uji WebKit tidak bisa menilai kelancaran saat Mac terkunci.
 
 ## Yang masih ditunggu dari Evans
 
 1. Nama baru untuk file di `inbox/perlu-info/`. Daftarnya ada di `_DAFTAR.md` di folder itu, hanya di laptop. File `PRIVAT` tidak untuk situs.
-2. Rekaman layar Lumi Lite dan PutaranFile. Taruh di `inbox/rekaman/`, lalu `npm run rekaman`.
-3. Keputusan soal musik setelah didengar di iPhone: pakai yang ini atau lagu sendiri.
-4. Foto kapurung, pacco, dan dangkot, serta foto kota Palopo.
-5. Persetujuan untuk memindahkan `redesign-v2` ke `main`.
+2. Keputusan soal musik setelah didengar di iPhone: pakai yang ini atau lagu sendiri.
+3. Foto kapurung, pacco, dan dangkot, serta foto kota Palopo.
+4. Persetujuan untuk memindahkan `redesign-v2` ke `main`.

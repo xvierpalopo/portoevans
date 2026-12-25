@@ -5,11 +5,12 @@ Keputusan yang dikunci Evans, 23 Desember 2026.
 ## Home
 
 1. Layar pertama: vanvan (vektor asli, 2.5D), delapan benda mengorbit, kalimat “If you need a specialist, look elsewhere.”
-2. Lima proyek: PutaranFile, Bahasa Dugong, ToolMate, Lumi Lite, titiket.com
-3. Artfest “Through The Clock”
-4. Hasil lomba dan esports, ringkas
-5. Cerita singkat, termasuk satu kalimat soal jurusan
-6. Kontak
+2. Lima proyek di satu studio foto: PutaranFile, Bahasa Dugong, ToolMate, Lumi Lite, titiket.com. Digulir atau digeser ke samping.
+3. Artfest “Through The Clock”, selebar layar, jalan sendiri tanpa suara
+4. Foto-foto asli, bisa digeser dan dibuka
+5. Hasil lomba dan esports, ringkas
+6. Cerita singkat, termasuk satu kalimat soal jurusan
+7. Kontak
 
 Halaman dalam: katalog semua proyek (tambah peniruwarna, CustomFlow dan SnapBar, Agent skills), esports, cerita, jurusan KA dibanding Ilmu Komputer, alat.
 
@@ -55,8 +56,18 @@ Daftar terbarunya di `docs/HANDOFF.md`.
 ## Tambahan 25 Desember 2026
 
 - Semua klip Google Flow dicabut atas permintaan Evans. Slotnya diisi foto asli, atau huruf besar kalau fotonya belum ada (tiga makanan Palopo).
-- Gambar di demo PutaranFile sekarang vanvan, digambar Evans sendiri. Latarnya dihapus dengan mesin PutaranFile 0.4.0 yang terpasang di laptop.
+- Film PutaranFile memakai foto kopi dari film promo Evans. Latarnya dihapus oleh mesin aplikasinya sendiri.
 - Final KOL 2023 dan 2025 disiarkan 8 Desember 2023 dan 4 Desember 2025 di kanal YouTube sekolah. Foto IRGL bertanggal 1 November 2025.
 - Jawaban Evans: MEDSPIN 2025 semifinalis bareng Alula dan Carlene. DBL Dance 2025. Binusian Gaming Tournament 2024; poster 23–24 Oktober 2025 di klipnya adalah edisi lain. Canon 60D kamera lamanya.
 - Empat foto panggung MPLS (16 Juli 2025) bukan jepretan Evans, jadi tidak dipakai. Sony A7 III ikut dicabut dari halaman alat, karena satu-satunya dasarnya data kamera foto itu.
 - PutaranFile v0.4.0 hanya berisi file Mac. Halaman rilis Lumi Lite juga berisi zip Windows, jadi tombolnya langsung ke file `.dmg`.
+
+## Rombakan 25 Desember 2026
+
+Evans menolak tampilan sebelumnya: laptop dan tablet yang digambar dengan CSS, mini-app tiruan, dan balok pastel datar. Penggantinya:
+
+- Satu studio foto untuk seluruh situs. Tiap karya dan halaman punya set, warna cat, dan lampunya sendiri (`src/lib/tones.ts`).
+- Karya diperlihatkan lewat rekaman aplikasi aslinya, bukan tiruan. Rekaman untuk HP dipotong terpisah.
+- Stadion di set titiket.com memakai posisi 30.247 kursi yang dibaca dari aplikasinya sendiri. Caranya tertulis di `public/assets/rekaman/titiket-seats.json`.
+- Angka gerak (pegas, lemparan, tepi) datang dari riset dan dikumpulkan di `feels`, `src/lib/spring.ts`.
+- Cahaya memakai pemetaan nada sendiri. Yang bawaan Three.js membuat warna tua jadi elektrik.

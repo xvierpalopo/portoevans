@@ -12,7 +12,7 @@ Buang data lokasi dulu sebelum memasukkan foto: `cwebp -metadata none foto.jpg -
 | `people/binusian-tournament.webp` | Papan juara 3 Binusian Gaming Tournament | `src/content/esports.ts` |
 | `people/irgl-2025.webp`, `people/nlc-2024.webp` | IRGL dan Schematics NLC | `src/content/esports.ts` |
 | `photos/trophies.webp` | Piala matematika | `src/content/story.ts` |
-| `photos/shanghai-skyline.webp` | Foto di demo peniruwarna | `src/content/demos.ts` |
+| `photos/shanghai-skyline.webp` | Foto di halaman peniruwarna | `src/content/demos.ts` |
 | `film/` | Through The Clock dan film PutaranFile | `src/content/work.ts` |
 | `story/` | Tiga video UTBK | `src/content/story.ts` |
 | `people/stack-2026-team.webp`, `people/chemurgy-2025-team.webp`, `photos/chemurgy-2025-poster.webp` | STACK dan Chemurgy | `src/content/esports.ts` |
@@ -20,20 +20,12 @@ Buang data lokasi dulu sebelum memasukkan foto: `cwebp -metadata none foto.jpg -
 | `people/osis-*.webp` | OSIS | `src/content/story.ts` |
 | `people/rektorat-ui-2026.webp`, `people/pmb-ui-2026.webp`, `people/oh-fasilkom-2026-staff.webp` | UI | `src/content/story.ts` |
 
-## Rekaman layar Lumi Lite dan PutaranFile
+## Film karya
 
-1. Taruh rekamannya di `inbox/rekaman/`. Namanya cukup memuat kata “lumi” atau “putaran”, akhirannya `.mov` atau `.mp4`.
-2. Jalankan `npm run rekaman`.
-3. Halaman karyanya langsung menampilkan rekaman itu di dalam laptop, dengan pilihan “Rekaman” dan “Coba sendiri”.
+Lima produk punya film di `public/assets/rekaman/`, diatur di `src/content/recordings.ts`:
 
-Potongan, percepatan, dan zoom bisa diatur lewat file `.json` bernama sama di folder itu. Formatnya ditulis di bagian atas `tools/rekaman/build.mjs`. Untuk mencabut rekaman dari situs: `npm run rekaman -- --hapus lumi-lite`.
+- `<nama>-wide.mp4`, 1920×1080, untuk layar lebar. `<nama>-tall.mp4`, 1080×1350, potongan sendiri untuk HP.
+- `<nama>-wide.webp` dan `<nama>-tall.webp`, persis bingkai pertama filmnya.
+- `<nama>.json`, asal rekaman dan keterangan tiap bagian dalam dua bahasa.
 
-### Yang perlu direkam
-
-Folder `inbox/rekaman/` tidak ikut ke git, jadi rekaman mentahnya aman.
-
-- Rekam layar penuh dengan `Cmd+Shift+5`. Zoom dan pemotongan dikerjakan belakangan, jadi satu kali rekam panjang tidak masalah.
-- Nyalakan mode Fokus supaya notifikasi tidak masuk. Pakai folder dan file contoh, jangan jadwal atau nama asli.
-- Lumi Lite: sepasang mata saat diam, kursor datang dan panel terbuka, jadwal hari ini, peringatan hujan, kursor pergi dan panel melipat, lalu ditarik ke sisi layar lain.
-- PutaranFile: tahan Option sambil menyeret foto, cincin muncul, lepas di hapus latar, hasilnya muncul di sebelah file asli. Ulangi dengan mengecilkan video.
-- Beri jeda dua detik di awal dan akhir tiap aksi.
+Untuk mengganti film, timpa kelima file itu dengan nama yang sama. Pakai H.264, tanpa suara, 12 sampai 18 detik, dan akhir yang menyambung ke awal. Pakai data contoh, jangan jadwal atau nama asli.
