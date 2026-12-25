@@ -45,5 +45,4 @@ Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, ta
 1. Nama baru untuk file di `inbox/perlu-info/`. Daftarnya ada di `_DAFTAR.md` di folder itu, hanya di laptop. File `PRIVAT` tidak untuk situs.
 2. Keputusan soal musik setelah didengar di iPhone: pakai yang ini atau lagu sendiri.
 3. Foto kapurung, pacco, dan dangkot, serta foto kota Palopo.
-4. Persetujuan untuk memindahkan `redesign-v2` ke `main`.
-5. Satu putaran uji di iPhone asli, termasuk dari dalam Instagram.
+4. Satu putaran uji di iPhone asli, termasuk dari dalam Instagram.

@@ -56,7 +56,7 @@ Retired, do not bring back: Desqueeze, House lights, the fake notch, flat pastel
 - Home walks through five sets in one pinned room (`src/components/studio/show-engine.ts`): scrolling moves the visitor on, and so does a sideways swipe. The lamps go down between two sets and come up in the next colour.
 - Every spring has a name in `feels`, `src/lib/spring.ts`. A throw uses `project` and `glide`, an edge uses `rubber`. Held things follow the finger 1:1.
 - Scroll-linked movement in the DOM is CSS on a scroll timeline, holding still is `position: sticky`. Browsers without timelines get the same keyframes through `scrub.tsx`.
-- Never move the page for the visitor. The one exception is a swipe or a button in the show, which puts the page where they asked to be.
+- Never move the page for the visitor. The one exception is a swipe or a button in the show and in the list of all work, which puts the page where they asked to be. On a touchpad one swipe is one project, however hard it is (`src/lib/steps.ts`).
 - One physics model for every object on the first screen: springs, throws, collisions with the head. Objects always come home.
 - Glass on the first screen bends the finished picture behind it, headline included. That is why the headline is copied into the scene glyph by glyph while the real `h1` stays in the page.
 - `transform`, `opacity` and `clip-path` for the DOM. Entrance easing `cubic-bezier(.22,1,.36,1)`.
@@ -97,6 +97,7 @@ Retired, do not bring back: Desqueeze, House lights, the fake notch, flat pastel
 
 - Next.js App Router, React 19, TypeScript strict, Tailwind 4 tokens in `src/app/globals.css`.
 - Content lives in `src/content/*.ts` and is parsed by Zod at build time. Client components take it as props and only `import type` from there.
+- A mascot is drawn from many layers. They appear together, and a scene waits for them (`draw` returns the promise) before it opens.
 - Nothing works out of sight: rooms stop drawing and pause their films through `room.sleep`, the first screen through `rest`. Before a room opens it is cut to size, waits for what is still loading, then `room.warm()` draws everything once, so nothing reaches the graphics card in the middle of a scroll.
 - Engines own every Three.js object and expose `mount → { destroy }`. React does not touch meshes. They are imported when the visitor comes near.
 - `src/components/studio/room.ts` is the studio every 3D scene below the first screen stands in: lamps, backdrop, reflection, shadow, grain, pointer, adaptive resolution. `block.ts` is glass and the acrylic block with a film in it. `gbk.ts` is the GBK building, with the measurements titiket.com uses; seats never float without it. The one exception is Cerita (`pages/trip-engine.ts`): it needs a horizon, a moving sun and a camera that travels.
