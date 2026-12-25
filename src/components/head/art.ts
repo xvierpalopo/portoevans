@@ -150,6 +150,7 @@ export class Figure {
   parts: Record<string, THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>> = {};
   private textures: { texture: THREE.Texture; name: string; box: readonly number[]; soft: number }[] = [];
   private scale = 0;
+  private drawing: Promise<void> = Promise.resolve();
 
   constructor(
     private cast: Cast,
@@ -212,18 +213,22 @@ export class Figure {
     }
   }
 
-  /** Redraws every layer at `scale` device pixels per drawing unit. */
-  async draw(scale: number) {
-    if (Math.abs(scale - this.scale) / scale < 0.04) return;
-    this.scale = scale;
-    await Promise.all(
-      this.textures.map(async ({ texture, name, box, soft }) => {
-        const canvas = await raster(this.cast.layers[name]!.svg, box, soft ? 0.5 : scale, soft);
-        if (scale !== this.scale) return;
-        texture.dispose();
-        texture.image = canvas;
-        texture.needsUpdate = true;
-      }),
-    );
+  /** Redraws every layer at `scale` device pixels per drawing unit. Resolves once the whole figure is there. */
+  draw(scale: number) {
+    if (Math.abs(scale - this.scale) / scale >= 0.04) {
+      this.scale = scale;
+      this.drawing = this.redraw(scale);
+    }
+    return this.drawing;
+  }
+  private async redraw(scale: number) {
+    const sheets = await Promise.all(this.textures.map(({ name, box, soft }) => raster(this.cast.layers[name]!.svg, box, soft ? 0.5 : scale, soft)));
+    if (scale !== this.scale) return this.drawing;
+    // All in the same frame, so nobody ever sees a face without its eyes.
+    this.textures.forEach(({ texture }, i) => {
+      texture.dispose();
+      texture.image = sheets[i];
+      texture.needsUpdate = true;
+    });
   }
 }

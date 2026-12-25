@@ -337,6 +337,8 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
   // ---- layout, in world units on the z = 0 plane ----
   const view = { w: 1, h: 1, px: 1, wide: true, W: 1, H: 1 };
   const place = { text: 1, u: 0.013, hx: 0, hy: 0, rx: 3, rz: 2, front: -1, back: 1, size: 1 };
+  /** Everything drawn from vectors, at the size it has now. */
+  let drawn: Promise<unknown> = Promise.resolve();
   function layout() {
     const box = canvas.parentElement!.getBoundingClientRect();
     if (!box.width || !box.height) return;
@@ -368,8 +370,7 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
       Object.assign(place, { u, hx: 0, hy: top - 149 * u, rx: view.w * 0.365, rz: 1.7, front: -61 * u, back: 134 * u, size: clamp(view.w * 0.2, 0.44, 0.8) });
     }
     measure();
-    void figure.draw(Math.min(place.u * view.px * dpr * 1.15, 6));
-    for (const b of bodies) void b.thing.draw?.(place.size * (view.wide ? 1.7 : 1.9) * view.px * dpr);
+    drawn = Promise.all([figure.draw(Math.min(place.u * view.px * dpr * 1.15, 6)), ...bodies.map((b) => b.thing.draw?.(place.size * (view.wide ? 1.7 : 1.9) * view.px * dpr))]);
     letter();
   }
 
@@ -1040,9 +1041,10 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     renderer.setRenderTarget(null);
     await Promise.all([first, renderer.compileAsync(only(all), camera, scene)]);
   }
+  layout();
+  await drawn;
   await warm();
 
-  layout();
   if (still) {
     now = 3;
     bodies.forEach((b, i) => {

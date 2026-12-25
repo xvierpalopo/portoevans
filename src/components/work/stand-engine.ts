@@ -120,12 +120,14 @@ export async function mountStand({ canvas, tone, name, tables = [], still }: { c
   let held = false;
   let size = 1;
 
+  let drawn: Promise<unknown> | undefined;
   room.fit(() => {
     const { w, h, W } = room.view;
     const wide = W > 760;
     size = (wide ? Math.min(w * 0.44, h * 0.9) : Math.min(w, h) * 1.02 * (pose.phone ?? 1)) * pose.size;
     turn.position.set(wide ? w * pose.right : 0, wide ? h * pose.lift * 0.5 : h * 0.06, 0.2);
-    void thing.draw?.(room.view.px * Math.min(devicePixelRatio, 2) * size)?.then(room.draw);
+    drawn = thing.draw?.(room.view.px * Math.min(devicePixelRatio, 2) * size);
+    void drawn?.then(room.draw);
   });
 
   room.each((dt, t) => {
@@ -187,7 +189,7 @@ export async function mountStand({ canvas, tone, name, tables = [], still }: { c
   window.addEventListener("grade", swap);
   colours?.look(0);
   // The first picture is ready before anything shows, so scrolling doesn’t stutter.
-  await thing.loaded;
+  await Promise.all([thing.loaded, drawn]);
   await room.warm();
   if (still) room.draw();
   else room.start();
