@@ -36,6 +36,9 @@ Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, ta
 - Kanvas yang konteks WebGL-nya sudah dilepas tidak bisa dipakai lagi. Tiap kali mesin 3D dipasang, kanvasnya baru.
 - Film di `public/assets/rekaman/` diputar satu per satu. File `.json` di sebelahnya menulis asal rekaman dan waktu tiap bagian; `tall` dipakai kalau potongan HP punya waktu sendiri.
 - Uji WebKit tidak bisa menilai kelancaran saat Mac terkunci.
+- Uji HP di 390×664, tinggi yang disisakan Safari iPhone saat dua barnya tampil. Di 390×844 beberapa tabrakan tidak kelihatan.
+- Angka fps dari Chrome tanpa jendela tidak sah kalau beban Mac tinggi. Hitung saja unggahan ke GPU dan shader baru selama scroll: harus nol, selain frame film.
+- Mesin 3D di dekat layar pertama dipasang lewat `hold()`, supaya jadi di balik layar loading dan bukan saat orang mulai menggulir.
 
 ## Yang masih ditunggu dari Evans
 
@@ -43,3 +46,5 @@ Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, ta
 2. Keputusan soal musik setelah didengar di iPhone: pakai yang ini atau lagu sendiri.
 3. Foto kapurung, pacco, dan dangkot, serta foto kota Palopo.
 4. Persetujuan untuk memindahkan `redesign-v2` ke `main`.
+5. Poster PCOS MEDSPIN 2025. Lampirannya tidak pernah sampai dan filenya tidak ada di folder mana pun.
+6. Satu putaran uji di iPhone asli, termasuk dari dalam Instagram.
