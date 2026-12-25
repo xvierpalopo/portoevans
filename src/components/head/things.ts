@@ -32,6 +32,10 @@ export type Thing = {
   reach?: number;
   /** Looks this object switches to later; compiled up front so the switch never stutters. */
   warm?: THREE.Mesh[];
+  /** Parts that are still on their way. Wait for them before warming up, or they compile in the middle of a scroll. */
+  loaded?: Promise<void>;
+  /** The first screen went out of sight, or came back. */
+  rest?: (off: boolean) => void;
   destroy?: () => void;
 };
 
@@ -583,6 +587,10 @@ function artfest(kit: Kit): Thing {
     warm,
     act({ burst }) {
       front.scale.setScalar(1 + burst * 0.03);
+    },
+    rest(off) {
+      if (off) video?.pause();
+      else void video?.play().catch(() => {});
     },
     destroy() {
       video?.pause();

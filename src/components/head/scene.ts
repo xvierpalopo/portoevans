@@ -500,8 +500,22 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     return Math.hypot((tmp.x - headAt.x) / 66, (tmp.y - headAt.y) / 78) < place.u * me.size.x;
   };
 
-  type Drag = { id: number; index: number | null; face: boolean; sx: number; sy: number; lx: number; ly: number; flick: Flick; vx: number; vy: number; moved: boolean; start: number };
+  type Drag = { id: number; index: number | null; face: boolean; sx: number; sy: number; lx: number; ly: number; flick: Flick; vx: number; vy: number; moved: boolean; start: number; sure: boolean; went: boolean };
   let drag: Drag | null = null;
+  /** A finger that rests on an object this long wants the object. A quicker one going up or down wants the page. */
+  const REST = 0.24;
+  let since = 0;
+  const grab = () => {
+    if (!drag || drag.sure) return;
+    drag.sure = true;
+    if (drag.index === null || focus !== null) return;
+    const b = bodies[drag.index]!;
+    b.state = "held";
+    b.since = now;
+    held = drag.index;
+    sfx.grab();
+    onHold(drag.index);
+  };
 
   const track = (e: PointerEvent) => {
     at(e, 2.2, look);
@@ -514,19 +528,13 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     if (drag || (e.pointerType === "mouse" && e.button !== 0)) return;
     const index = pick(e);
     track(e);
-    drag = { id: e.pointerId, index, face: index === null && onFace(e), sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, flick: new Flick(), vx: 0, vy: 0, moved: false, start: e.timeStamp };
+    drag = { id: e.pointerId, index, face: index === null && onFace(e), sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, flick: new Flick(), vx: 0, vy: 0, moved: false, start: e.timeStamp, sure: index === null, went: false };
+    since = 0;
     drag.flick.add(e);
     // A finger on the ring stops it, like a finger on a scrolling page.
     if (index === null && !drag.face) phaseV = 0;
     canvas.setPointerCapture(e.pointerId);
-    if (index !== null && focus === null) {
-      const b = bodies[index]!;
-      b.state = "held";
-      b.since = now;
-      held = index;
-      sfx.grab();
-      onHold(index);
-    }
+    if (e.pointerType !== "touch") grab();
     canvas.style.cursor = "grabbing";
   };
   const move = (e: PointerEvent) => {
@@ -545,6 +553,7 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     const v = drag.flick.speed(e.timeStamp);
     Object.assign(drag, { lx: e.clientX, ly: e.clientY, vx: v.x / view.px, vy: -v.y / view.px });
     if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 8) drag.moved = true;
+    if (!drag.sure) return;
     if (focus !== null) {
       if (drag.index === null) {
         if (drag.moved) onPull(e.clientX - drag.sx);
@@ -578,6 +587,7 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
       turn.vy = (rest - turn.y) * SLOW;
       return;
     }
+    if (!d.sure && !tapped) return;
     if (d.index === null) {
       if (d.moved && !d.face && mode === "orbit" && e.type === "pointerup") {
         phaseV = clamp((d.vx / place.rx) * 0.9, -9, 9);
@@ -619,12 +629,31 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     if (!drag) hover = null;
     pointer.inside = false;
   };
+  const letGo = () => {
+    if (held !== null) {
+      bodies[held]!.state = "home";
+      held = null;
+      onHold(null);
+    }
+    drag = null;
+    canvas.style.cursor = "";
+  };
   /**
-   * Only a finger on an object keeps the page still. Everywhere else `touch-action: pan-y` lets a vertical swipe
-   * scroll, and on his face a sideways pull still stretches him.
+   * A vertical swipe always scrolls, wherever it starts. Going sideways, or resting on an object first, takes the
+   * object, and from then on the page keeps still. On his face a sideways pull still stretches him.
    */
   const hold = (e: TouchEvent) => {
-    if (drag?.index != null) e.preventDefault();
+    if (drag?.index == null) return;
+    if (!drag.went) {
+      const { clientX, clientY } = e.touches[0]!;
+      const [dx, dy] = [Math.abs(clientX - drag.sx), Math.abs(clientY - drag.sy)];
+      if (dx + dy < 3) return;
+      drag.went = true;
+      // The finger’s own clock decides. On a phone that is busy, the object may already be in hand by mistake.
+      if (dy >= dx && e.timeStamp - drag.start < REST * 1000 + 40) return letGo();
+      grab();
+    }
+    if (e.cancelable) e.preventDefault();
   };
   canvas.addEventListener("pointerdown", down);
   canvas.addEventListener("pointermove", move);
@@ -957,12 +986,17 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
     renderer.shadowMap.autoUpdate = cast;
   }
   function tick(ms: number) {
+    // Out of sight it costs nothing at all.
+    if (!seen) return void (frame = last = 0);
     frame = requestAnimationFrame(tick);
     if (!last) last = ms;
     left = Math.min(left + (ms - last) / 1000, 0.05);
     const dt = Math.min(0.05, (ms - last) / 1000);
     last = ms;
-    if (!seen) return;
+    if (drag && !drag.sure && (since += dt) > REST) {
+      grab();
+      navigator.vibrate?.(8);
+    }
     while (left >= STEP) {
       left -= STEP;
       now += STEP;
@@ -1020,6 +1054,8 @@ export async function mountScene({ canvas, headline, intro, ids, tags, sfx, stil
   resize.observe(canvas.parentElement!);
   const watch = new IntersectionObserver(([entry]) => {
     seen = entry!.isIntersecting;
+    for (const b of bodies) b.thing.rest?.(!seen);
+    if (seen) frame ||= requestAnimationFrame(tick);
   });
   watch.observe(canvas);
   // Scrolling away gives the ring a little push.

@@ -147,7 +147,7 @@ export const copy = ui.parse({
     id: "Saya Evans, mahasiswa AI di UI yang bikin aplikasi, rekam film, dan dua kali juara turnamen Mobile Legends.",
     en: "I’m Evans, an AI student at Universitas Indonesia who builds apps, shoots films and has won two Mobile Legends tournaments.",
   },
-  hint: { id: "Ambil satu, lempar ke kepala saya. Ketuk buat lihat isinya.", en: "Grab one and throw it at my head. Tap to see what it is." },
+  hint: { id: "Tahan satu, lempar ke kepala saya. Ketuk buat lihat isinya.", en: "Hold one, throw it at my head. Tap to see what it is." },
   below: { id: "Gulir, isinya masih banyak", en: "Scroll, there’s a lot more" },
   hits: { id: ["Kena 1 kali.", "Kena {n} kali."], en: ["1 hit.", "{n} hits."] },
   tidy: { id: "Rapikan", en: "Tidy up" },
