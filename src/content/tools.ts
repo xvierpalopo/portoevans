@@ -46,6 +46,7 @@ export const tools = z
           { logo: "/assets/icons/premiere.webp", face: "#00005B", ink: "#9999FF", name: "Premiere Pro", use: { id: "Buat proyek bareng yang sudah telanjur di Premiere.", en: "For shared projects that already live in Premiere." } },
           { logo: "/assets/icons/lightroom.webp", face: "#001E36", ink: "#31A8FF", name: "Lightroom", use: { id: "Pilih foto, lalu atur warnanya.", en: "Choosing and colouring photos." } },
           { logo: "/assets/icons/capcut.webp", face: "#FFFFFF", ink: "#141414", name: "CapCut", use: { id: "Video vertikal yang harus cepat jadi.", en: "Vertical videos that are due soon." } },
+          { logo: "/assets/icons/concat.webp", face: "#151718", ink: "#FFFFFF", name: "Concat", use: { id: "Editor video open source yang bisa disambung ke AI lewat MCP.", en: "An open-source video editor that AI can work in through MCP." } },
           { logo: "/assets/icons/remotion.webp", face: "#FFFFFF", ink: "#FFFFFF", name: "Remotion", use: { id: "Film promo PutaranFile, 42 detik yang ditulis pakai React.", en: "The PutaranFile film: 42 seconds written in React." } },
           { logo: "/assets/icons/blender.webp", face: "#333333", ink: "#E06A00", name: "Blender", use: { id: "Eksplorasi dan editing 3D.", en: "Exploring and editing in 3D." } },
           { logo: "/assets/icons/figcraft.webp", face: "#00DC95", ink: "#141414", name: "FigCraft", use: { id: "Tempat gambar antarmuka dan karakter Bahasa Dugong.", en: "Drawing interfaces and the Bahasa Dugong characters." } },
