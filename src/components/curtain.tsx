@@ -3,12 +3,15 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { everything, hold } from "@/lib/ready";
+import { setSound } from "@/lib/sound";
 import { T, useSite } from "./site";
 import "./curtain.css";
 
 /** Nobody waits longer than this, whatever is still missing. curtain.css has a later one for when scripts fail. */
 const ENOUGH = 12_000;
 const SLOW = 5_000;
+/** Someone who said no isn’t asked again after a reload. */
+const QUIET = "quiet";
 
 const Vanvan = () => (
   <span className="waiting-guest">
@@ -18,12 +21,27 @@ const Vanvan = () => (
 
 /**
  * Closed until the page can really be used: its fonts, its first pictures and its 3D scene. He walks along the line as
- * far as the loading has come. It belongs to the document, so it comes once and not again between pages.
+ * far as the loading has come. It belongs to the document, so it comes once and not again between pages. Meanwhile it asks
+ * about the song, because a browser only lets a page make sound after a press. With no answer it opens anyway, in silence.
  */
-export function Curtain() {
+export function Curtain({ ask }: { ask: boolean }) {
   const { words } = useSite();
   const [state, setState] = useState<"shut" | "slow" | "open" | "gone">("shut");
+  const [asking, setAsking] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const question = useRef<HTMLDivElement>(null);
+  const answered = useRef(() => {});
+  const answer = (yes: boolean) => {
+    setAsking(false);
+    if (yes) setSound(true);
+    try {
+      if (yes) sessionStorage.removeItem(QUIET);
+      else sessionStorage.setItem(QUIET, "1");
+    } catch {
+      // Private windows can refuse storage. Then the question comes back after a reload.
+    }
+    answered.current();
+  };
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -41,7 +59,15 @@ export function Curtain() {
     };
     const slow = setTimeout(() => setState((now) => (now === "shut" ? "slow" : now)), SLOW);
     const enough = setTimeout(open, ENOUGH);
-    void everything((part) => el.style.setProperty("--part", part.toFixed(3))).then(open);
+    let quiet = !ask;
+    try {
+      quiet ||= sessionStorage.getItem(QUIET) !== null;
+    } catch {
+      // The same: it simply asks.
+    }
+    const reply = quiet ? null : new Promise<void>((done) => (answered.current = done));
+    if (reply) setAsking(true);
+    void Promise.all([everything((part) => el.style.setProperty("--part", part.toFixed(3))), reply]).then(open);
     // The page behind it stays where it is.
     const stay = (event: Event) => event.preventDefault();
     el.addEventListener("wheel", stay, { passive: false });
@@ -53,7 +79,11 @@ export function Curtain() {
       el.removeEventListener("wheel", stay);
       el.removeEventListener("touchmove", stay);
     };
-  }, []);
+  }, [ask]);
+  // The page behind the curtain can’t be seen, so the keyboard starts here.
+  useEffect(() => {
+    if (asking) question.current!.focus({ preventScroll: true });
+  }, [asking]);
   useEffect(() => {
     if (state !== "open") return;
     const end = setTimeout(() => setState("gone"), 700);
@@ -66,12 +96,30 @@ export function Curtain() {
       <noscript>
         <style>{".curtain{display:none}"}</style>
       </noscript>
-      <div className="waiting" role="status">
+      <div className="waiting">
         <Vanvan />
         <span className="waiting-line" />
-        <p className="lead">
-          <T v={state === "slow" ? words.slow : words.wait} />
-        </p>
+        <div className="waiting-say">
+          {asking ? (
+            <div ref={question} className="waiting-ask" role="group" tabIndex={-1} aria-labelledby="ask">
+              <p id="ask" className="h3">
+                <T v={words.ask} />
+              </p>
+              <div className="row">
+                <button type="button" className="btn" data-sound="none" onClick={() => answer(true)}>
+                  <T v={words.withSong} />
+                </button>
+                <button type="button" className="btn btn-line" data-sound="none" onClick={() => answer(false)}>
+                  <T v={words.noSong} />
+                </button>
+              </div>
+            </div>
+          ) : (
+            <p className="lead" role="status">
+              <T v={state === "slow" ? words.slow : words.wait} />
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

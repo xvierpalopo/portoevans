@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter_Tight } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteProvider } from "@/components/site";
+import { Song } from "@/components/song";
 import type { Both, Lang } from "@/content/both";
 import { YELLOW, copy } from "@/content/objects";
 import { site } from "@/content/site";
@@ -36,14 +37,15 @@ export function pageMetadata(lang: Lang, to: Place, title: Both, description: Bo
   };
 }
 
-const { menu, close, outside, play, pause, wait, slow, retry, back, missing, broken } = site;
+const { ask, withSong, noSong, menu, close, outside, play, pause, wait, slow, retry, back, missing, broken } = site;
 
 export const Shell = ({ lang, lost, children }: { lang: Lang; lost?: boolean; children: ReactNode }) => (
   // Named here, so React keeps the whole page in a page change and not only the parts it tracks.
   <html lang={lang} className={interTight.variable} style={{ viewTransitionName: "root" }}>
     <body>
-      <SiteProvider first={lang} lost={lost} nav={site.nav.filter(({ to }) => !hidden.has(to))} links={site.links} email={site.email} words={{ menu, close, outside, play, pause, wait, slow, retry, back, missing, broken, sound: copy.sound }}>
+      <SiteProvider first={lang} lost={lost} nav={site.nav.filter(({ to }) => !hidden.has(to))} links={site.links} email={site.email} words={{ ask, withSong, noSong, menu, close, outside, play, pause, wait, slow, retry, back, missing, broken, sound: copy.sound }}>
         {children}
+        <Song {...site.song} />
       </SiteProvider>
     </body>
   </html>

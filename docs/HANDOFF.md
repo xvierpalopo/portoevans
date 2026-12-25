@@ -11,8 +11,8 @@ Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, ta
 | Indonesia | Inggris | Isi |
 | --- | --- | --- |
 | `/` | `/en` | Layar pertama, lima karya di studio 3D, Through The Clock, galeri 20 foto, lomba, jurusan, kontak |
-| `/karya`, `/karya/[slug]` | `/en/work`, `/en/work/[slug]` | Katalog dan sembilan karya, masing-masing dengan susunannya sendiri |
-| `/esports` | `/en/esports` | “Spartan” dibalik jadi “Natraps”, dua final Kosayu Olympic League, turnamen dan lomba lain |
+| `/karya`, `/karya/[slug]` | `/en/work`, `/en/work/[slug]` | Tidak ada di menu, dibuka dari halaman depan. Katalog dan sembilan karya, masing-masing dengan susunannya sendiri |
+| `/lomba` | `/en/competitions` | Semua lomba dengan fotonya, lalu dua final Mobile Legends yang bisa diputar. Alamat lama `/esports` diarahkan ke sini |
 | `/cerita` | `/en/story` | Disembunyikan dulu, termasuk bagiannya di halaman depan. Cara membukanya lagi ada di `hidden`, `src/lib/routes.ts` |
 | `/jurusan` | `/en/degree` | S1 Kecerdasan Artifisial dan S1 Ilmu Komputer di atas satu timbangan |
 | `/alat` | `/en/tools` | Perangkat dan aplikasi, bisa diambil dan dilempar di atas meja |
@@ -28,7 +28,7 @@ Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, ta
 - Dua root layout, satu per bahasa. Karena itu 404 ada di `global-not-found.tsx`.
 - Next memuat ulang dokumen kalau tautan menyeberang ke root layout lain. Setelah ganti bahasa, `Go` membuka halaman yang sama di sisi dokumen awal, lalu `SiteProvider` membetulkan alamatnya. Jangan ganti dengan tautan biasa.
 - Server pengembangan harus dibuka lewat `localhost`. Lewat `127.0.0.1` skripnya diblokir dan halamannya tidak merespons.
-- Musik dan efek suaranya dibuat `tools/bed/build.mjs`, diperiksa `tools/bed/check.mjs`, dan baru diunduh setelah tombol suara ditekan. Musik mengalah kalau film diputar dengan suara.
+- Lagunya “Grand Escape” dari unggahan resmi RADWIMPS di YouTube (`song.tsx`). Ditanyakan di layar loading, mulai 3:50, koor masuk di 4:43. Pemutarnya langsung ada di baris paling bawah halaman. Iframe-nya jangan dipindah di DOM, nanti lagunya mulai dari awal. Lagu berhenti kalau film diputar dengan suara. Menguji lagunya harus di Chrome yang dibuka biasa: di Chrome tanpa jendela atau dari Playwright, versi studionya tidak mau dimuat. Efek suaranya dibuat `tools/bed/build.mjs`. `bed.m4a`, musik lama dari alat yang sama, sudah tidak diputar.
 - Penyusut CSS membuang `both` dari shorthand tanpa nama, misalnya `animation: 1s linear both`. Tulis nama animasinya di shorthand, atau pakai properti satu per satu.
 - Di `data-scrub="pin"`, elemen yang sticky harus anak pertama.
 - Menguji browser tanpa scroll timeline di Chrome harus dengan mengganti nama propertinya di stylesheet. Menimpanya lewat `!important` membuat animasinya hilang.
@@ -43,6 +43,6 @@ Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, ta
 ## Yang masih ditunggu dari Evans
 
 1. Nama baru untuk file di `inbox/perlu-info/`. Daftarnya ada di `_DAFTAR.md` di folder itu, hanya di laptop. File `PRIVAT` tidak untuk situs.
-2. Keputusan soal musik setelah didengar di iPhone: pakai yang ini atau lagu sendiri.
+2. Dengarkan tombol suara di iPhone. Kalau Safari menahan lagunya, ketuk sekali di pemutarnya.
 3. Foto kapurung, pacco, dan dangkot, serta foto kota Palopo.
 4. Satu putaran uji di iPhone asli, termasuk dari dalam Instagram.

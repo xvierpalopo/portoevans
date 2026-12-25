@@ -18,7 +18,9 @@ export const embedUrl = (id: string, at: number, loud = false) =>
     enablejsapi: "1",
   })}`;
 
+const ENDED = 0;
 const PLAYING = 1;
+const PAUSED = 2;
 const BUFFERING = 3;
 
 /**
@@ -60,4 +62,64 @@ export function whenPlaying(frame: HTMLIFrameElement, show: () => void) {
     if (waited > 6000 && state !== BUFFERING) finish();
   }, 500);
   window.addEventListener("message", listen);
+}
+
+/**
+ * Plays and pauses a player from outside, and says when someone does the same with YouTube’s own buttons. A song that
+ * has ended goes on from its first second.
+ */
+export function drive(frame: HTMLIFrameElement, { onPlay, onPause }: { onPlay: () => void; onPause: () => void }) {
+  const post = (message: object) => frame.contentWindow?.postMessage(JSON.stringify({ id: 1, channel: "widget", ...message }), HOST);
+  const tell = (func: string, ...args: unknown[]) => post({ event: "command", func, args });
+  let wanted = true;
+  let heard = false;
+  let state: number | undefined;
+  /** An order takes a moment. Until then the player still reports what it did before. */
+  let told = -Infinity;
+  const order = () => {
+    told = performance.now();
+    tell(wanted ? "playVideo" : "pauseVideo");
+  };
+  const listen = ({ source, origin, data }: MessageEvent) => {
+    if (source !== frame.contentWindow || origin !== HOST || typeof data !== "string") return;
+    // Asked to wait before it could listen.
+    if (!heard && !wanted) order();
+    heard = true;
+    let now: number | undefined;
+    try {
+      now = JSON.parse(data).info?.playerState;
+    } catch {
+      return;
+    }
+    if (now === undefined || now === state) return;
+    state = now;
+    if (state === ENDED) {
+      tell("seekTo", 0, true);
+      return order();
+    }
+    if (state === PLAYING && wanted) return onPlay();
+    if (document.hidden || performance.now() - told < 1000) return;
+    if (state === PLAYING) onPlay();
+    else if (state === PAUSED && wanted) onPause();
+  };
+  // Before the player has loaded there is nobody there to say anything to.
+  let timer = 0;
+  const ready = () => {
+    window.clearInterval(timer);
+    timer = window.setInterval(() => (heard ? window.clearInterval(timer) : post({ event: "listening" })), 400);
+  };
+  frame.addEventListener("load", ready);
+  window.addEventListener("message", listen);
+  return {
+    play(next: boolean) {
+      if (next === wanted) return;
+      wanted = next;
+      if (heard) order();
+    },
+    stop() {
+      window.clearInterval(timer);
+      frame.removeEventListener("load", ready);
+      window.removeEventListener("message", listen);
+    },
+  };
 }

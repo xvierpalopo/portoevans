@@ -89,6 +89,23 @@
   min-height: 3em;
   margin-top: 18px;
 }
+/* As high as the question, so nothing moves when it comes or goes. */
+.waiting-say {
+  min-height: 118px;
+}
+.waiting-ask {
+  display: grid;
+  gap: 16px;
+  padding-top: 18px;
+  animation: waiting-in 0.3s backwards;
+}
+/* It only takes the keyboard to the two buttons. */
+.waiting-ask:focus-visible {
+  outline: none;
+}
+.waiting-ask .h3 {
+  font-size: 1.5rem;
+}
 /* A page that takes a moment has no count to show, so the line keeps running. */
 .between .waiting-guest {
   transform: translateX(calc((var(--wide) - var(--tall) * 0.33) / 2));

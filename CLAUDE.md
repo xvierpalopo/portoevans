@@ -22,7 +22,7 @@ Retired, do not bring back: Desqueeze, House lights, the fake notch, flat pastel
 - Photos taken by someone else never stand next to words about Evans’ own camera work. If he didn’t take it and it isn’t about him, it stays off the site.
 - Photos of friends are published only when Evans supplied them for the site. Strip all metadata first, GPS above all.
 - “Memories” on Home runs from newest to oldest, in groups by occasion (`groups` in `src/content/roll.ts`). The portrait in “Dipanggil Palopo” is not repeated there.
-- Captions are labels: the name of the event or who is in the photo (“DnC OH Fasilkom 2026”, “Sekbid 3 Akt 70”). They never describe what the picture already shows, and never read like a CV. The school’s formal night is “Prom Night” in both languages, never “gala”.
+- Captions are labels: the name of the event or who is in the photo (“DnC OH Fasilkom UI 2026”, “Sekbid 3 Akt 70”). They never describe what the picture already shows, and never read like a CV. The school’s formal night is “Prom Night” in both languages, never “gala”.
 - Where he stands as a picture (footer, loading, 404, errors) he is whole and has his shoes on a line. `tools/cast/stand.mjs` puts those files together from his own layers.
 
 ## Colour
@@ -62,23 +62,26 @@ Retired, do not bring back: Desqueeze, House lights, the fake notch, flat pastel
 - `transform`, `opacity` and `clip-path` for the DOM. Entrance easing `cubic-bezier(.22,1,.36,1)`.
 - `prefers-reduced-motion`: everything is there, nothing moves by itself.
 - Without WebGL the same content works as plain DOM.
-- The first load waits behind `curtain.tsx` until fonts, first pictures and 3D are ready. Anything else it should wait for goes through `hold` in `src/lib/ready.ts`. It opens after 12 seconds at the latest and never comes back. Between pages `Go` shows `Waiting` only when the next page takes longer than a third of a second.
+- The first load waits behind `curtain.tsx` until fonts, first pictures and 3D are ready. Anything else it should wait for goes through `hold` in `src/lib/ready.ts`. It stays until the question about the song is answered, but opens after 12 seconds at the latest and never comes back. Between pages `Go` shows `Waiting` only when the next page takes longer than a third of a second.
 - Sound is off until the visitor turns it on, and nothing is downloaded before that. The API is `src/lib/sound.ts`.
+- The loading screen asks whether to play a song, and that press starts it. No answer means silence, and a no is remembered for the visit. The song is “Grand Escape” by RADWIMPS from 3:50, 52 seconds before the choir at 4:43 (`song` in `site.ts`). It plays from their own YouTube upload (`song.tsx`): the player stands in the last strip of the page from the start, next to its play and pause button, and nowhere else. At least 200px each way. Never host the recording or hide the player.
 
 ## Languages
 
 - Indonesian at `/`, English at `/en`. Addresses live in `src/lib/routes.ts`. Switching never reloads the page, and neither does the next link after it (`Go` and `SiteProvider` in `site.tsx`). Every visible string exists in both, written for each language rather than translated word by word.
 - Run the `manusiakan` pass on anything visible.
-- Indonesian is relaxed but spelled properly. On the front page, Cerita, Esports and Alat, “nggak”, “buat”, “pakai”, “aja” and “bareng” are fine. Project pages keep “tidak”. No chat abbreviations, no swearing, no emoji, no comment-section voice. `warganetizer` in filtered mode helps find stiff lines; its rules about dropping capitals and full stops don’t apply here.
+- Indonesian is relaxed but spelled properly. On the front page, Cerita, Lomba and Alat, “nggak”, “buat”, “pakai”, “aja” and “bareng” are fine. Project pages keep “tidak”. No chat abbreviations, no swearing, no emoji, no comment-section voice. `warganetizer` in filtered mode helps find stiff lines; its rules about dropping capitals and full stops don’t apply here.
 
 ## Copy and privacy
 
 - Plain, confident, short. Say what was built and what it does. Dry is fine, forced jokes are not.
 - Every number has a source in a repository, a syllabus or a broadcast. No source, no number.
-- Results live in one list, `results` in `src/content/esports.ts`, newest first, dated by month and year or by year. Ranks come from `ranks`: Juara 1, Juara 2, Juara 3, Top 10, Finalis, Semifinalis. Never “Runner-up” in Indonesian.
+- Results live in one list, `results` in `src/content/esports.ts`, newest first, dated by month and year or by year. Ranks come from `ranks`: Juara 1, Juara 2, Juara 3, Top 10, Finalis, Semifinalis. Never “Runner-up” in Indonesian, never “(tim)” behind a rank.
+- The page is called Lomba and covers every competition, esports is one of them. Keep it to the event, the result and the photo: no story about Spartan and Natraps, no explaining KOL or POR, no counting how often he won.
+- “Karya” is not in the menu. The projects are on Home, and the full list is linked under them.
 - Kosayu Olympic League (KOL) is POR, the sports week of SMA Kolese Santo Yusup. Evans played in 2023 and 2025. In 2024 he was on its committee, from OSIS TA 2024/2025, Sekbid 3 (Seni dan Budaya).
 - Tools carry their real logos, cut from the app’s own icon or the maker’s official account (`public/assets/icons/`). No redrawn marks, no names standing in for a logo.
-- Evans himself writes Python, SQL, HTML and CSS. Everything else is vibe coding with AI, and the site says so.
+- Alat shows names only, no line about what each thing is for. The languages are listed as “di proyek saya”. The site doesn’t mention vibe coding and doesn’t claim he has mastered them.
 - Credit teammates by name for work they did.
 - Evans is from Palopo, South Sulawesi. Malang is where the senior high was.
 - Instagram is `@evanskano` only. Never mention another account.

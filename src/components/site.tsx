@@ -7,7 +7,6 @@ import type { Both, Lang } from "@/content/both";
 import { flushSync } from "react-dom";
 import { inLang, pathFor, places, type Place } from "@/lib/routes";
 import { arrived } from "@/lib/ready";
-import { resumeSound } from "@/lib/sound";
 import { REDUCED } from "@/lib/use-media";
 import { Arrivals } from "./arrivals";
 import { Curtain, Waiting } from "./curtain";
@@ -15,7 +14,7 @@ import { sfx } from "./head/sfx";
 import { Scrub } from "./scrub";
 
 type Trouble = { tab: Both; title: Both; text: Both };
-type Words = Record<"menu" | "close" | "outside" | "play" | "pause" | "wait" | "slow" | "retry" | "back", Both> & { missing: Trouble; broken: Trouble; sound: { on: Both; off: Both } };
+type Words = Record<"ask" | "withSong" | "noSong" | "menu" | "close" | "outside" | "play" | "pause" | "wait" | "slow" | "retry" | "back", Both> & { missing: Trouble; broken: Trouble; sound: { on: Both; off: Both } };
 type Site = { lang: Lang; home: Lang; swap: (from?: HTMLElement) => void; leave: () => void; nav: { to: Place; label: Both }[]; links: { label: string; href: string }[]; email: string; words: Words };
 
 const Context = createContext<Site | null>(null);
@@ -39,7 +38,6 @@ export function SiteProvider({ first, lost, children, ...rest }: Omit<Site, "lan
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
-  useEffect(() => resumeSound(".bar-sound"), []);
   const pathname = usePathname();
   // After a switch the visitor stays in the document they arrived in, so a page can come in under its other address.
   useLayoutEffect(() => {
@@ -97,7 +95,7 @@ export function SiteProvider({ first, lost, children, ...rest }: Omit<Site, "lan
       {children}
       <Arrivals />
       <Scrub />
-      <Curtain />
+      <Curtain ask={!lost} />
       {leaving === pathname ? <Waiting /> : null}
     </Context>
   );

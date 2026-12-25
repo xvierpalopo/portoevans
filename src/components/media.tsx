@@ -27,6 +27,12 @@ export const Play = () => (
   </svg>
 );
 
+export const Pause = () => (
+  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+    <path d="M3.6 1.5h1.8a.9.9 0 0 1 .9.9v11.2a.9.9 0 0 1-.9.9H3.6a.9.9 0 0 1-.9-.9V2.4a.9.9 0 0 1 .9-.9Zm7 0h1.8a.9.9 0 0 1 .9.9v11.2a.9.9 0 0 1-.9.9h-1.8a.9.9 0 0 1-.9-.9V2.4a.9.9 0 0 1 .9-.9Z" />
+  </svg>
+);
+
 export const Arrow = ({ to = "right" }: { to?: "left" | "right" | "down" }) => (
   <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d={{ left: "M13 8H3m4-4L3 8l4 4", right: "M3 8h10M9 4l4 4-4 4", down: "M8 3v10m-4-4 4 4 4-4" }[to]} />

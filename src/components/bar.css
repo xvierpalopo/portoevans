@@ -1,4 +1,4 @@
-/* The sound button. Off: a cross. On: three bars that follow the music. */
+/* The sound button. Off: a cross. On: three bars that move. */
 .bar-sound svg {
   overflow: visible;
   stroke-linecap: round;
@@ -24,6 +24,16 @@
 }
 .bar-sound[aria-pressed="true"] .level {
   opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar-sound[aria-pressed="true"] .level {
+    animation: level 0.62s calc(var(--i) * -0.23s) ease-in-out infinite alternate;
+  }
+}
+@keyframes level {
+  to {
+    transform: scaleY(0.95);
+  }
 }
 .bar-sound[aria-pressed="true"] .bar-mute {
   opacity: 0;

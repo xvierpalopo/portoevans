@@ -1,0 +1,52 @@
+/* The last strip of every page. */
+.song {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+  /* In line with .wrap, on the widest screens too. */
+  padding: 16px max(var(--margin), 50% - 760px + var(--margin)) calc(16px + env(safe-area-inset-bottom));
+  background: var(--color-ink);
+  /* A page is rarely a whole number of pixels high. Without this the ground shows through under the last one. */
+  box-shadow: 0 2px 0 var(--color-ink);
+  color: #fff;
+}
+.song p {
+  min-width: 0;
+  line-height: 1.35;
+}
+.song strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.song .btn {
+  gap: 9px;
+}
+.song .btn-line:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--color-ink);
+}
+.song-place {
+  grid-column: 1 / -1;
+  height: 200px;
+}
+.song iframe {
+  width: 100%;
+  height: 200px;
+  border: 0;
+  border-radius: 14px;
+  background: #000;
+}
+@media (min-width: 761px) {
+  .song:has(.song-place) {
+    grid-template-columns: 356px 1fr auto;
+    gap: 28px;
+  }
+  .song-place {
+    grid-column: auto;
+  }
+}

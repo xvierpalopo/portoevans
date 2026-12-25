@@ -35,9 +35,9 @@ Set `NEXT_PUBLIC_SITE_URL` to the public address so the sitemap and social image
 - `src/content/` holds every word in both languages, checked by Zod during the build.
 - `src/components/studio/` is the studio: one room with a key lamp, a rim lamp, a curved backdrop and a floor that reflects. Everything 3D below the first screen stands in it.
 - `src/content/recordings.ts` lists the films of the products, with a separate cut for phones.
-- `src/lib/sound.ts` runs the music and the small effects behind one button. It is off until you tap it.
+- `src/lib/sound.ts` runs the song and the small effects behind one button. It is off until you tap it. The song plays from the artist’s own YouTube upload.
 - `tools/cast/build.mjs` splits the mascot files into layers. It never redraws them.
-- `tools/bed/build.mjs` writes the background music and every sound effect from scratch, so there is no licence to clear.
+- `tools/bed/build.mjs` writes every sound effect from scratch, so there is no licence to clear. It also wrote the music the site used before the song.
 - `src/components/roll/` is the strip of photos: throw it, open one, pull it down to close.
 
 The mascots come from my own projects: vanvan and the dugong from Bahasa Dugong, Handy from ToolMate, which I built with Jessica Mayta, Grivinie Gwynneth and Farabi Azzam.
