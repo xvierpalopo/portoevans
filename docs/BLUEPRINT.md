@@ -70,5 +70,6 @@ Evans menolak tampilan sebelumnya: laptop dan tablet yang digambar dengan CSS, m
 - Karya diperlihatkan lewat rekaman aplikasi aslinya, bukan tiruan. Rekaman untuk HP dipotong terpisah.
 - Stadion di set titiket.com memakai posisi 30.247 kursi yang dibaca dari aplikasinya sendiri. Caranya tertulis di `public/assets/rekaman/titiket-seats.json`.
 - Jawaban Evans, 25 Desember 2026: nama resminya Azarine DBL Dance Competition 2025–2026, seri East Java–South. Tahun 2024 dia panitia KOL dari OSIS TA 2024/2025. Win rate 100% Granger adalah hitungan Evans sendiri; kill, skor, dan durasinya dibaca dari papan skor di siaran.
+- Permintaan Evans, 25 Desember 2026: galeri urut dari terbaru ke terlama per acara, dan situs menunggu di layar loading sampai siap dipakai. Video dan foto jauh di bawah tetap menyusul saat digulir, supaya HP tidak mengunduh puluhan MB di depan.
 - Angka gerak (pegas, lemparan, tepi) datang dari riset dan dikumpulkan di `feels`, `src/lib/spring.ts`.
 - Cahaya memakai pemetaan nada sendiri. Yang bawaan Three.js membuat warna tua jadi elektrik.

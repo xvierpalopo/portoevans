@@ -21,6 +21,9 @@ Retired, do not bring back: Desqueeze, House lights, the fake notch, flat pastel
 - Photos of Evans are shown whole, in a clean frame, at a size their resolution allows. No background removal, no retouching, no AI expressions.
 - Photos taken by someone else never stand next to words about Evans’ own camera work. If he didn’t take it and it isn’t about him, it stays off the site.
 - Photos of friends are published only when Evans supplied them for the site. Strip all metadata first, GPS above all.
+- “Jarang sendirian” runs from newest to oldest, in groups by occasion (`groups` in `src/content/roll.ts`). The portrait in “Dipanggil Palopo” is not repeated there.
+- Captions sound like a friend showing photos, never like a CV. The school’s formal night is “Prom Night” in both languages, never “gala”.
+- Where he stands as a picture (footer, loading, 404, errors) he is whole and has his shoes on a line. `tools/cast/stand.mjs` puts those files together from his own layers.
 
 ## Colour
 
@@ -58,6 +61,7 @@ Retired, do not bring back: Desqueeze, House lights, the fake notch, flat pastel
 - `transform`, `opacity` and `clip-path` for the DOM. Entrance easing `cubic-bezier(.22,1,.36,1)`.
 - `prefers-reduced-motion`: everything is there, nothing moves by itself.
 - Without WebGL the same content works as plain DOM.
+- The first load waits behind `curtain.tsx` until fonts, first pictures and 3D are ready. Anything else it should wait for goes through `hold` in `src/lib/ready.ts`. It opens after 12 seconds at the latest and never comes back. Between pages `Go` shows `Waiting` only when the next page takes longer than a third of a second.
 - Sound is off until the visitor turns it on, and nothing is downloaded before that. The API is `src/lib/sound.ts`.
 
 ## Languages
