@@ -46,5 +46,4 @@ Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, ta
 2. Keputusan soal musik setelah didengar di iPhone: pakai yang ini atau lagu sendiri.
 3. Foto kapurung, pacco, dan dangkot, serta foto kota Palopo.
 4. Persetujuan untuk memindahkan `redesign-v2` ke `main`.
-5. Poster PCOS MEDSPIN 2025. Lampirannya tidak pernah sampai dan filenya tidak ada di folder mana pun.
-6. Satu putaran uji di iPhone asli, termasuk dari dalam Instagram.
+5. Satu putaran uji di iPhone asli, termasuk dari dalam Instagram.

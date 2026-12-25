@@ -21,8 +21,8 @@ Retired, do not bring back: Desqueeze, House lights, the fake notch, flat pastel
 - Photos of Evans are shown whole, in a clean frame, at a size their resolution allows. No background removal, no retouching, no AI expressions.
 - Photos taken by someone else never stand next to words about Evans’ own camera work. If he didn’t take it and it isn’t about him, it stays off the site.
 - Photos of friends are published only when Evans supplied them for the site. Strip all metadata first, GPS above all.
-- “Jarang sendirian” runs from newest to oldest, in groups by occasion (`groups` in `src/content/roll.ts`). The portrait in “Dipanggil Palopo” is not repeated there.
-- Captions sound like a friend showing photos, never like a CV. The school’s formal night is “Prom Night” in both languages, never “gala”.
+- “Memories” on Home runs from newest to oldest, in groups by occasion (`groups` in `src/content/roll.ts`). The portrait in “Dipanggil Palopo” is not repeated there.
+- Captions are labels: the name of the event or who is in the photo (“DnC OH Fasilkom 2026”, “Sekbid 3 Akt 70”). They never describe what the picture already shows, and never read like a CV. The school’s formal night is “Prom Night” in both languages, never “gala”.
 - Where he stands as a picture (footer, loading, 404, errors) he is whole and has his shoes on a line. `tools/cast/stand.mjs` puts those files together from his own layers.
 
 ## Colour
