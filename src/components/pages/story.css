@@ -874,3 +874,15 @@ main:has(.day) + .foot-page::before {
     transform: translate(-30vw, -44lvh);
   }
 }
+
+/* Nightfall takes half a screen on a phone. A whole empty one feels like something didn’t load. */
+@media (max-width: 760px) {
+  .noon {
+    padding-bottom: 44lvh;
+  }
+  .noon > .hour::before {
+    background:
+      linear-gradient(var(--ground), transparent) 0 0 / 100% 75lvh no-repeat,
+      linear-gradient(transparent, #237580 42%, #0b2a5a 76%, var(--ground-end)) 0 100% / 100% 44lvh no-repeat;
+  }
+}

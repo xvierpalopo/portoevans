@@ -15,6 +15,7 @@ const SIDES = ["ai", "cs"] as const;
 /** In screens: how long the opening stays, and how much scrolling one semester takes. */
 const OPENING = 0.42;
 const EACH = 0.36;
+const STEPS = (last: number) => OPENING + EACH * last + 0.2;
 
 const sum = (list: { credits: number }[]) => list.reduce((all, x) => all + x.credits, 0);
 
@@ -75,7 +76,8 @@ export function Weigh({ loads, last, names, credits, semester, words }: Props) {
     };
     go.current = show;
     const read = () => {
-      const far = -track.current!.getBoundingClientRect().top / window.innerHeight;
+      // One smallest screen, which stays the same while a phone’s address bar comes and goes. The window doesn’t.
+      const far = -track.current!.getBoundingClientRect().top / (head.closest("header")!.offsetHeight / (1 + STEPS(last)));
       engine.current?.place(far / 0.5);
       setOpen(far >= OPENING);
       // A semester someone tapped stays until they scroll on to another one.
@@ -130,7 +132,7 @@ export function Weigh({ loads, last, names, credits, semester, words }: Props) {
   const now = SIDES.flatMap((side) => loads[side].filter((x) => x.semester === step).map((x) => ({ ...x, side })));
   return (
     <div ref={root} className="weigh" data-state={state || undefined}>
-      <div ref={track} className="weigh-track" style={{ "--steps": OPENING + EACH * last + 0.2 } as CSSProperties}>
+      <div ref={track} className="weigh-track" style={{ "--steps": STEPS(last) } as CSSProperties}>
         <div ref={pin} className="weigh-pin">
           <div className="weigh-ui" data-on={open || undefined} inert={!open}>
             <dl className="weigh-totals" aria-hidden="true">

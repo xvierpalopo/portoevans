@@ -649,3 +649,21 @@
     padding-top: 34svh;
   }
 }
+
+/* Eight thumbs wide: on a phone the rail uses the margins too. */
+@media (max-width: 480px) {
+  .terms-rail {
+    margin-inline: calc(8px - var(--margin));
+    padding: 2px;
+  }
+  .terms-rail::before {
+    inset: 2px auto 2px 2px;
+    width: calc((100% - 4px) / var(--count));
+  }
+}
+/* The two readings stand at the bottom, so the curve has faded before it gets there. */
+@media (max-width: 760px) {
+  .bend svg {
+    mask: linear-gradient(transparent, #000 24%, #000 64%, transparent 82%);
+  }
+}
