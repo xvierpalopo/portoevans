@@ -104,7 +104,8 @@ export function layTable(view: HTMLElement, { current, reach }: Hooks) {
       // Up against whatever already lies at that height. Low ones slide in under high ones.
       for (const o of cards.slice(0, i)) if (o.y < c.y + c.h && c.y < o.y + o.h) c.x = Math.max(c.x, o.x + o.w + gap);
       const over = cards[i - 1];
-      if (over && over.x === c.x) c.x += Math.max(0, over.w - c.w) * 0.6;
+      // One above the other, their middles have to differ, or the light can never reach the second.
+      if (over && over.x === c.x) c.x += Math.max(48, over.w - c.w);
       c.mid = c.x + c.w / 2;
     });
     min = first.mid + (W / 2 - edge - first.w / 2) / first.depth;
