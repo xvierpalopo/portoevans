@@ -6,7 +6,7 @@ My portfolio. The things I make circle my head, and you can throw them at it.
 
 Grab an object and throw it, or tap it to see what it is. Indonesian lives at `/`, English at `/en`, and switching doesn’t reload the page. With reduced motion everything stands still and complete, and without WebGL it becomes a plain page.
 
-Below that the site is one photo studio. Each project stands on its own lit set, filmed from the real app. The stadium in front of titiket.com is made of all 30,247 seats, at the positions the app itself uses. There is a precision balance that weighs the AI degree against computer science at Universitas Indonesia, and a word in steel that turns around to become another one.
+Below that the site is one photo studio. Each project stands on its own lit set, filmed from the real app. The stadium in front of titiket.com is made of all 30,247 seats, at the positions the app itself uses. There is a precision balance that weighs the AI degree against computer science at Universitas Indonesia.
 
 ## Run it
 

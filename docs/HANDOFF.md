@@ -1,10 +1,40 @@
 # Handoff
 
-Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, tanpa klip AI, tanpa gambar perangkat, dan tanpa tiruan aplikasi. Lima karya di halaman depan berdiri di satu studio foto 3D, filmnya direkam dari aplikasi aslinya. `main` masih versi lama dan tidak disentuh sampai Evans menyetujui.
+Status 26 Desember 2026: `main` dan `redesign-v2` isinya sama, dan `main` yang live. Situsnya lengkap dalam dua bahasa, tanpa klip AI, tanpa gambar perangkat, dan tanpa tiruan aplikasi.
 
+- Live: https://portoevans.vercel.app
 - Preview: https://portoevans-git-redesign-v2-palopos.vercel.app (perlu login Vercel)
 - Keputusan dan fakta: `docs/BLUEPRINT.md`. Aturan desain: `CLAUDE.md`. Cara menukar foto: `docs/MEDIA_SWAP_GUIDE.md`.
-- `docs/PLAN.md` dan `docs/GLOSSARY.md` masih membahas situs lama di `main`.
+- `docs/PLAN.md` dan `docs/GLOSSARY.md` membahas situs lama sebelum desain ulang. Jangan dipakai sebagai acuan.
+
+## Mulai lagi dari sini
+
+```bash
+cd "Documents/Porto Evans"
+git switch redesign-v2 && git pull
+npm install
+npm run dev        # buka http://localhost:3000
+```
+
+Kerja di `redesign-v2`, lihat preview-nya, dan kalau Evans sudah setuju: `git push origin redesign-v2:main`. Sebelum push jalankan `npm run typecheck` dan `npm run build`.
+
+| Mau mengubah | Buka |
+| --- | --- |
+| Lomba: tambah, hapus, ganti foto | `results` di `src/content/esports.ts` |
+| Lagu, menit mulainya, pertanyaan di layar loading | `song` dan `ask` di `src/content/site.ts` |
+| Menu | `nav` di `src/content/site.ts` |
+| Alat dan bahasa pemrograman | `src/content/tools.ts` |
+| Kalimat di halaman depan | `src/content/home.ts` dan `src/content/objects.ts` |
+| Foto di Memories | `src/content/roll.ts` |
+| Proyek | `src/content/work.ts` |
+
+## Yang berubah 26 Desember 2026
+
+- Esports jadi Lomba dan memuat semua lomba. Cerita Spartan dan Natraps, serta penjelasan KOL dan POR, dihapus.
+- Karya keluar dari menu. Katalognya dibuka dari halaman depan.
+- Alat tinggal nama. Kalimat soal vibe coding dihapus, FigCraft diganti Figma.
+- Musik buatan diganti “Grand Escape”, dan layar loading menanyakan mau pakai lagu atau tidak.
+- Cerita tidak lagi tampil di situs live.
 
 ## Halaman
 
@@ -42,7 +72,21 @@ Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, ta
 
 ## Yang masih ditunggu dari Evans
 
-1. Nama baru untuk file di `inbox/perlu-info/`. Daftarnya ada di `_DAFTAR.md` di folder itu, hanya di laptop. File `PRIVAT` tidak untuk situs.
-2. Dengarkan tombol suara di iPhone. Kalau Safari menahan lagunya, ketuk sekali di pemutarnya.
-3. Foto kapurung, pacco, dan dangkot, serta foto kota Palopo.
-4. Satu putaran uji di iPhone asli, termasuk dari dalam Instagram.
+1. Satu putaran uji di iPhone asli, termasuk dari dalam Instagram. Yang paling penting lagunya: kalau Safari menahannya, tombolnya tertulis “Jeda” padahal belum ada suara, dan orang harus menggulir ke bawah lalu mengetuk videonya.
+2. Dengarkan jarak ke klimaksnya. Sekarang 52 detik (`start: 230`). Kalau kelamaan, `start: 243` membuatnya 40 detik.
+3. Lomba lain yang belum masuk: nama, bulan, hasil, dan fotonya.
+4. Nama baru untuk file di `inbox/perlu-info/`. Daftarnya ada di `_DAFTAR.md` di folder itu, hanya di laptop. File `PRIVAT` tidak untuk situs.
+5. Foto kapurung, pacco, dan dangkot, serta foto kota Palopo.
+
+## Arah berikutnya
+
+Ini usulan, belum keputusan Evans. Urut dari yang paling berguna.
+
+1. **Bereskan iPhone.** Kebanyakan pengunjung datang dari Instagram, jadi hasil uji di atas didahulukan sebelum fitur baru.
+2. **Lengkapi Lomba.** Tiap lomba cukup satu baris di `results`. Kalau daftarnya sudah panjang, kelompokkan per tahun.
+3. **Buka lagi Cerita.** Halamannya sudah jadi, yang kurang foto makanan dan kota Palopo. Caranya ada di `hidden`, `src/lib/routes.ts`.
+4. **Perbarui ToolMate** kalau versi keduanya sudah jalan: rekaman baru dan isi di `src/content/work.ts`.
+5. **Perbarui Jurusan** tiap semester. Penilaian mata kuliahnya baru sampai semester satu.
+6. **Bersih-bersih.** `public/assets/audio/bed.m4a` tidak diputar lagi, dan `docs/PLAN.md` serta `docs/GLOSSARY.md` sudah usang.
+
+Risiko yang sudah diketahui: YouTube meminta pemutar terlihat saat lagu mulai otomatis, sedangkan pemutarnya ada di bawah halaman. Itu pilihan Evans. Kalau suatu saat dipermasalahkan, munculkan pemutarnya di layar waktu lagu mulai. File lagunya sendiri jangan ditaruh di situs tanpa izin.
