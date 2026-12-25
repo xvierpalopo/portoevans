@@ -1,0 +1,124 @@
+/* The loading screen: Vanvan on his line. The line fills up and he walks along with it. */
+.curtain,
+.between {
+  display: grid;
+  place-items: center;
+  padding: var(--margin);
+  background: radial-gradient(120% 90% at 30% 0%, #ffd94a, #ffc814 46%, #efa304);
+  color: var(--color-ink);
+}
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  touch-action: none;
+  /* If the scripts never arrive, the words and links behind it still have to be reachable. */
+  animation: curtain-up 0.5s 16s forwards;
+}
+.curtain[data-open] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s 0.15s;
+}
+@keyframes curtain-up {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.between {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  animation: waiting-in 0.25s backwards;
+}
+.waiting {
+  --wide: min(76vw, 460px);
+  --tall: clamp(170px, 32svh, 280px);
+  position: relative;
+  width: var(--wide);
+}
+.waiting-guest {
+  display: block;
+  width: calc(var(--tall) * 0.428);
+  margin-left: calc(var(--tall) * -0.05);
+  transform: translateX(calc((var(--wide) - var(--tall) * 0.33) * var(--part, 0)));
+  transition: transform 0.7s var(--ease-out);
+}
+.waiting-guest img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+  animation: waiting-step 0.62s infinite;
+}
+@keyframes waiting-step {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  25% {
+    transform: translateY(-3.5%) rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  75% {
+    transform: translateY(-3.5%) rotate(0deg);
+  }
+}
+.waiting-line {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: rgb(20 20 20 / 0.18);
+  overflow: hidden;
+}
+.waiting-line::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-ink);
+  transform: translateX(calc((var(--part, 0) - 1) * 100%));
+  transition: transform 0.7s var(--ease-out);
+}
+.waiting .lead {
+  min-height: 3em;
+  margin-top: 18px;
+}
+/* A page that takes a moment has no count to show, so the line keeps running. */
+.between .waiting-guest {
+  transform: translateX(calc((var(--wide) - var(--tall) * 0.33) / 2));
+}
+.between .waiting-line::after {
+  width: 40%;
+  animation: waiting-run 1.3s ease-in-out infinite;
+}
+@keyframes waiting-run {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@keyframes waiting-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .waiting-guest,
+  .waiting-guest img,
+  .waiting-line::after {
+    animation: none;
+    transition: none;
+  }
+  .between .waiting-line::after {
+    width: 100%;
+    animation: none;
+  }
+}

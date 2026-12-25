@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Both } from "@/content/both";
+import { hold } from "@/lib/ready";
 import { toneStyle } from "@/lib/tones";
 import { REDUCED, useMedia } from "@/lib/use-media";
 import { Go, Out, T, useSay } from "../site";
@@ -40,7 +41,8 @@ export function Show({ items, see, label }: { items: Item[]; see: Both; label: B
         console.info("The studio stays closed on this device.", error);
       }
     };
-    // Three.js waits until the visitor is on the way down.
+    // The code comes along with the page. The films and the scene wait until the visitor is on the way down.
+    void hold(import("./show-engine")).catch(() => {});
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;

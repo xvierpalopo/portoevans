@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Both } from "@/content/both";
 import type { degree, loads } from "@/content/degree";
+import { hold } from "@/lib/ready";
 import { REDUCED, tick } from "@/lib/use-media";
 import { T, useSay, useSite } from "./site";
 import type { Scale } from "./studio/scale";
@@ -84,33 +85,35 @@ export function Weigh({ loads, last, names, credits, semester, words }: Props) {
         if (next !== at) show(next);
       }
     };
-    void import("./studio/scale")
-      .then(({ mountScale }) => {
-        if (gone) return null;
-        return mountScale({
-          canvas,
-          pin: pin.current!,
-          words: { title: head.querySelector("h1")!, lead: head.querySelector<HTMLElement>(".lead")! },
-          loads,
-          credits,
-          lang: document.documentElement.lang === "en" ? "en" : "id",
-          still,
-          onPick: setPicked,
-        });
-      })
-      .then((made) => {
-        if (gone || !made) return made?.destroy();
-        engine.current = made;
-        made.set(at);
-        if (still) setStep(last);
-        else read();
-        setState("ready");
-      })
-      .catch((error: unknown) => {
-        // Without WebGL the list says it all.
-        console.info("The scale stays put away on this device.", error);
-        if (!gone) setState("plain");
-      });
+    void hold(
+      import("./studio/scale")
+        .then(({ mountScale }) => {
+          if (gone) return null;
+          return mountScale({
+            canvas,
+            pin: pin.current!,
+            words: { title: head.querySelector("h1")!, lead: head.querySelector<HTMLElement>(".lead")! },
+            loads,
+            credits,
+            lang: document.documentElement.lang === "en" ? "en" : "id",
+            still,
+            onPick: setPicked,
+          });
+        })
+        .then((made) => {
+          if (gone || !made) return made?.destroy();
+          engine.current = made;
+          made.set(at);
+          if (still) setStep(last);
+          else read();
+          setState("ready");
+        })
+        .catch((error: unknown) => {
+          // Without WebGL the list says it all.
+          console.info("The scale stays put away on this device.", error);
+          if (!gone) setState("plain");
+        }),
+    );
     if (!still) window.addEventListener("scroll", read, { passive: true });
     return () => {
       gone = true;

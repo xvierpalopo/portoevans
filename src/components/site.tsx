@@ -2,18 +2,21 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useState, type ComponentProps, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import type { Both, Lang } from "@/content/both";
 import { flushSync } from "react-dom";
 import { inLang, pathFor, places, type Place } from "@/lib/routes";
+import { arrived } from "@/lib/ready";
 import { resumeSound } from "@/lib/sound";
 import { REDUCED } from "@/lib/use-media";
 import { Arrivals } from "./arrivals";
+import { Curtain, Waiting } from "./curtain";
 import { sfx } from "./head/sfx";
 import { Scrub } from "./scrub";
 
-type Words = { menu: Both; close: Both; outside: Both; play: Both; pause: Both; sound: { on: Both; off: Both } };
-type Site = { lang: Lang; home: Lang; swap: (from?: HTMLElement) => void; nav: { to: Place; label: Both }[]; links: { label: string; href: string }[]; email: string; words: Words };
+type Trouble = { tab: Both; title: Both; text: Both };
+type Words = Record<"menu" | "close" | "outside" | "play" | "pause" | "wait" | "slow" | "retry" | "back", Both> & { missing: Trouble; broken: Trouble; sound: { on: Both; off: Both } };
+type Site = { lang: Lang; home: Lang; swap: (from?: HTMLElement) => void; leave: () => void; nav: { to: Place; label: Both }[]; links: { label: string; href: string }[]; email: string; words: Words };
 
 const Context = createContext<Site | null>(null);
 export const useSite = () => useContext(Context)!;
@@ -27,8 +30,12 @@ export const useSay = () => {
 const whole = (text: string) => text.replace(/(?<!\p{L})(\p{L}{2,})-(?=\1)/giu, "$1\u2011");
 
 /** Holds the language. Switching swaps the words in place and rewrites the address, without a reload. */
-export function SiteProvider({ first, children, ...rest }: Omit<Site, "lang" | "home" | "swap"> & { first: Lang; children: ReactNode }) {
+export function SiteProvider({ first, lost, children, ...rest }: Omit<Site, "lang" | "home" | "swap" | "leave"> & { first: Lang; lost?: boolean; children: ReactNode }) {
   const [lang, setLang] = useState(first);
+  // One document answers for every missing address, so only the address can say which language was meant.
+  useLayoutEffect(() => {
+    if (lost && /^\/en(\/|$)/.test(window.location.pathname)) setLang("en");
+  }, [lost]);
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
@@ -40,6 +47,17 @@ export function SiteProvider({ first, children, ...rest }: Omit<Site, "lang" | "
     const want = inLang(pathname, lang);
     if (want !== pathname && inLang(pathname, other) === pathname) window.history.replaceState(null, "", want + window.location.hash);
   }, [pathname, lang]);
+  /** The page someone is trying to leave, once that takes long enough to notice. */
+  const [leaving, setLeaving] = useState<string | null>(null);
+  const late = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useLayoutEffect(() => {
+    setLeaving(null);
+    return () => clearTimeout(late.current);
+  }, [pathname]);
+  const leave = useCallback(() => {
+    clearTimeout(late.current);
+    late.current = setTimeout(() => setLeaving(pathname), 350);
+  }, [pathname]);
   const { nav, links, email, words } = rest;
   const value = useMemo<Site>(
     () => ({
@@ -49,6 +67,7 @@ export function SiteProvider({ first, children, ...rest }: Omit<Site, "lang" | "
       links,
       email,
       words,
+      leave,
       swap(from) {
         const next = lang === "id" ? "en" : "id";
         const turn = () => {
@@ -71,13 +90,15 @@ export function SiteProvider({ first, children, ...rest }: Omit<Site, "lang" | "
         }
       },
     }),
-    [lang, first, nav, links, email, words],
+    [lang, first, nav, links, email, words, leave],
   );
   return (
     <Context value={value}>
       {children}
       <Arrivals />
       <Scrub />
+      <Curtain />
+      {leaving === pathname ? <Waiting /> : null}
     </Context>
   );
 }
@@ -85,9 +106,10 @@ export function SiteProvider({ first, children, ...rest }: Omit<Site, "lang" | "
 /** One string, in both languages. */
 export const T = ({ v }: { v: Both }) => whole(useSay()(v));
 
-/** Keeps the tab title in the visitor’s language after a switch. */
+/** Keeps the tab title in the visitor’s language after a switch, and tells the loading screen that a page is here. */
 export function Title({ v }: { v: Both }) {
   const title = useSay()(v);
+  useEffect(arrived, []);
   useEffect(() => {
     document.title = title;
   }, [title]);
@@ -139,7 +161,7 @@ function aim(link: HTMLElement, spot?: Spot | null) {
 }
 
 export function Go({ to, slug, hash = "", spot, onClick, ...rest }: GoProps) {
-  const { lang, home } = useSite();
+  const { lang, home, leave } = useSite();
   const pathname = usePathname();
   const router = useRouter();
   const way = heading(pathname, to, slug);
@@ -158,6 +180,7 @@ export function Go({ to, slug, hash = "", spot, onClick, ...rest }: GoProps) {
       transitionTypes={[way]}
       prefetch={near ? false : undefined}
       onNavigate={(event) => {
+        if (inLang(pathname, lang) !== pathFor(to, lang, slug)) leave();
         if (!near) return;
         event.preventDefault();
         router.push(near, { transitionTypes: [way] });

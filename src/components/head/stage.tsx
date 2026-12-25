@@ -5,6 +5,7 @@ import { Bar } from "@/components/bar";
 import { Arrow } from "@/components/media";
 import { Go, Out, useSite } from "@/components/site";
 import type { HeroCopy, HeroObject } from "@/content/objects";
+import { hold } from "@/lib/ready";
 import { REDUCED } from "@/lib/use-media";
 import { usePager } from "./pager";
 import type { Mode, Scene } from "./scene";
@@ -44,8 +45,8 @@ export function Stage({ objects, copy, ground, next }: Props) {
     const still = window.matchMedia(REDUCED).matches;
     let gone = false;
     if (still) setMode("tidy");
-    import("./scene")
-      .then(({ mountScene }) =>
+    hold(
+      import("./scene").then(({ mountScene }) =>
         mountScene({
           canvas: canvas.current!,
           headline: headline.current!,
@@ -61,7 +62,8 @@ export function Stage({ objects, copy, ground, next }: Props) {
           onRelease: (speed) => pager.release(speed),
           onGround: (color) => document.documentElement.style.setProperty("--ground", color),
         }),
-      )
+      ),
+    )
       .then((made) => {
         if (gone) return made.destroy();
         scene.current = made;

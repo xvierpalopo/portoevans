@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Both } from "@/content/both";
+import { hold } from "@/lib/ready";
 import { REDUCED, tick, useMedia } from "@/lib/use-media";
 import { sfx } from "../head/sfx";
 import { T } from "../site";
@@ -45,6 +46,7 @@ export function Turn({ lost, gap, gapWhy, won, years }: { lost: Both; gap: Both;
     plain();
     window.addEventListener("scroll", plain, { passive: true });
 
+    void hold(import("../studio/letters")).catch(() => {});
     const open = async () => {
       try {
         const { mountLetters } = await import("../studio/letters");

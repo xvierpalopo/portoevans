@@ -36,13 +36,13 @@ export function pageMetadata(lang: Lang, to: Place, title: Both, description: Bo
   };
 }
 
-const { menu, close, outside, play, pause } = site;
+const { menu, close, outside, play, pause, wait, slow, retry, back, missing, broken } = site;
 
-export const Shell = ({ lang, children }: { lang: Lang; children: ReactNode }) => (
+export const Shell = ({ lang, lost, children }: { lang: Lang; lost?: boolean; children: ReactNode }) => (
   // Named here, so React keeps the whole page in a page change and not only the parts it tracks.
   <html lang={lang} className={interTight.variable} style={{ viewTransitionName: "root" }}>
     <body>
-      <SiteProvider first={lang} nav={site.nav} links={site.links} email={site.email} words={{ menu, close, outside, play, pause, sound: copy.sound }}>
+      <SiteProvider first={lang} lost={lost} nav={site.nav} links={site.links} email={site.email} words={{ menu, close, outside, play, pause, wait, slow, retry, back, missing, broken, sound: copy.sound }}>
         {children}
       </SiteProvider>
     </body>

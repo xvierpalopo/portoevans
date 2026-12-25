@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { hold } from "@/lib/ready";
 import { REDUCED } from "@/lib/use-media";
 import type { City } from "./trip-engine";
 
@@ -18,17 +19,19 @@ export function Trip({ cities }: { cities: City[] }) {
     view.current!.append(canvas);
     let gone = false;
     let engine: { destroy: () => void } | undefined;
-    void (async () => {
-      try {
-        const { mountTrip } = await import("./trip-engine");
-        if (gone) return;
-        engine = await mountTrip({ root, canvas, cities });
-        if (gone) return engine.destroy();
-        root.dataset.ready = "";
-      } catch (error) {
-        console.info("The sun stays where it is on this device.", error);
-      }
-    })();
+    void hold(
+      (async () => {
+        try {
+          const { mountTrip } = await import("./trip-engine");
+          if (gone) return;
+          engine = await mountTrip({ root, canvas, cities });
+          if (gone) return engine.destroy();
+          root.dataset.ready = "";
+        } catch (error) {
+          console.info("The sun stays where it is on this device.", error);
+        }
+      })(),
+    );
     return () => {
       gone = true;
       delete root.dataset.ready;

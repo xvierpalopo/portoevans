@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSay } from "@/components/site";
 import type { Both } from "@/content/both";
 import { toneStyle } from "@/lib/tones";
+import { hold } from "@/lib/ready";
 import { REDUCED } from "@/lib/use-media";
 import type { StandName } from "./stand-engine";
 
@@ -17,6 +18,7 @@ export function Stand({ make, tone, alt, tables, className = "", children }: { m
   useEffect(() => {
     let gone = false;
     let stop = () => {};
+    void hold(import("./stand-engine")).catch(() => {});
     const io = new IntersectionObserver(
       async ([entry]) => {
         if (!entry?.isIntersecting) return;

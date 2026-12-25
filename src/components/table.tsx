@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import type { Both } from "@/content/both";
 import type { tools } from "@/content/tools";
 import { Flick } from "@/lib/spring";
+import { hold } from "@/lib/ready";
 import { REDUCED, tick } from "@/lib/use-media";
 import { sfx } from "./head/sfx";
 import { T, useSay } from "./site";
@@ -239,29 +240,31 @@ export function Bench({ items, hint, tidy }: { items: Tool[]; hint: Both; tidy: 
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
     top.current!.append(canvas);
-    void import("./studio/desk")
-      .then(({ mountDesk }) => {
-        if (gone) return null;
-        return mountDesk({
-          canvas,
-          pin: head,
-          words: { title: head.querySelector("h1")!, lead: head.querySelector<HTMLElement>(".lead")! },
-          foot: foot.current!,
-          pieces: items,
-          still: window.matchMedia(REDUCED).matches,
-          onPick: pick,
-          onMess: setMessy,
-        });
-      })
-      .then((made) => {
-        if (gone || !made) return made?.destroy();
-        engine.current = made;
-        setState("ready");
-      })
-      .catch((error: unknown) => {
-        console.info("The desk is drawn flat on this device.", error);
-        if (!gone) setState("plain");
-      });
+    void hold(
+      import("./studio/desk")
+        .then(({ mountDesk }) => {
+          if (gone) return null;
+          return mountDesk({
+            canvas,
+            pin: head,
+            words: { title: head.querySelector("h1")!, lead: head.querySelector<HTMLElement>(".lead")! },
+            foot: foot.current!,
+            pieces: items,
+            still: window.matchMedia(REDUCED).matches,
+            onPick: pick,
+            onMess: setMessy,
+          });
+        })
+        .then((made) => {
+          if (gone || !made) return made?.destroy();
+          engine.current = made;
+          setState("ready");
+        })
+        .catch((error: unknown) => {
+          console.info("The desk is drawn flat on this device.", error);
+          if (!gone) setState("plain");
+        }),
+    );
     return () => {
       gone = true;
       engine.current?.destroy();

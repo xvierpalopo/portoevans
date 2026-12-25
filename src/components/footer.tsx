@@ -23,8 +23,8 @@ export const Footer = () => (
         </div>
       </div>
       <nav className="foot-links" aria-label="Footer">
-        <span className="foot-peek" aria-hidden="true">
-          <Image src="/assets/cast/peek-vanvan.svg" alt="" width={424} height={400} unoptimized />
+        <span className="foot-guest" aria-hidden="true">
+          <Image src="/assets/cast/vanvan-standing.svg" alt="" width={316} height={907} unoptimized />
         </span>
         <Go to="home">
           <T v={site.home} />
