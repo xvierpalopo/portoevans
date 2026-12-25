@@ -11,7 +11,6 @@ Buang data lokasi dulu sebelum memasukkan foto: `cwebp -metadata none foto.jpg -
 | `people/spartan-byc-2024.webp` | Spartan di Binusian Gaming Youth Cup 2024 | `src/content/esports.ts` |
 | `people/binusian-tournament.webp` | Papan juara 3 Binusian Gaming Tournament | `src/content/esports.ts` |
 | `people/irgl-2025.webp`, `people/nlc-2024.webp` | IRGL dan Schematics NLC | `src/content/esports.ts` |
-| `photos/trophies.webp` | Piala matematika | `src/content/story.ts` |
 | `photos/shanghai-skyline.webp` | Foto di halaman peniruwarna | `src/content/demos.ts` |
 | `film/` | Through The Clock dan film PutaranFile | `src/content/work.ts` |
 | `story/` | Tiga video UTBK | `src/content/story.ts` |

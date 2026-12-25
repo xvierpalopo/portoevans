@@ -77,6 +77,8 @@ Retired, do not bring back: Desqueeze, House lights, the fake notch, flat pastel
 - Every number has a source in a repository, a syllabus or a broadcast. No source, no number.
 - Results live in one list, `results` in `src/content/esports.ts`, newest first, dated by month and year or by year. Ranks come from `ranks`: Juara 1, Juara 2, Juara 3, Top 10, Finalis, Semifinalis. Never “Runner-up” in Indonesian.
 - Kosayu Olympic League (KOL) is POR, the sports week of SMA Kolese Santo Yusup. Evans played in 2023 and 2025. In 2024 he was on its committee, from OSIS TA 2024/2025, Sekbid 3 (Seni dan Budaya).
+- Tools carry their real logos, cut from the app’s own icon or the maker’s official account (`public/assets/icons/`). No redrawn marks, no names standing in for a logo.
+- Evans himself writes Python, SQL, HTML and CSS. Everything else is vibe coding with AI, and the site says so.
 - Credit teammates by name for work they did.
 - Evans is from Palopo, South Sulawesi. Malang is where the senior high was.
 - Instagram is `@evanskano` only. Never mention another account.

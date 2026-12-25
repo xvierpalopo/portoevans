@@ -8,7 +8,7 @@ Dibaca langsung dari profil Instagram, repo GitHub `xvierpalopo`, dan memori XER
 
 - Memperkenalkan diri sebagai “jack of all trades (bisa tapi gak jago)”, orang yang bisa banyak hal tapi belum jago banget. Jadi judul bagian About.
 - Menulis bahwa masuk Fasilkom saja tidak cukup keren, dan ingin membuat nama Fasilkom serta prodinya yang keren.
-- Mimpi sepuluh tahun: jadi penulis novel berbahasa Inggris. Masuk ke halaman Now.
+- Target sepuluh tahun: lulus S2, jadi akademisi, dan menginspirasi banyak orang di Palopo.
 - Foto Shanghai tahun 2024: langit biru gelap dan lampu kuning, persis palet situs.
 - Konten teka-teki matematika sejak 2023, dan tumpukan piala lomba matematika.
 
