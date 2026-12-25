@@ -8,6 +8,7 @@ import type { Both } from "@/content/both";
 import type { Recording } from "@/content/recordings";
 import { feels, springs } from "@/lib/spring";
 import { toneStyle } from "@/lib/tones";
+import { wheelSteps } from "@/lib/steps";
 import { PHONE, REDUCED, tick } from "@/lib/use-media";
 import { Reel } from "./film";
 
@@ -166,8 +167,10 @@ export function Catalogue({ items, title, lead, extra }: { items: Entry[]; title
       const ro = new ResizeObserver(measure);
       ro.observe(box);
       window.addEventListener("scroll", onScroll, { passive: true });
+      const unwheel = wheelSteps({ track: track.current!, pin: el, count: n, go: pick });
       return () => {
         s.stop();
+        unwheel();
         ro.disconnect();
         window.removeEventListener("scroll", onScroll);
         move.current = null;

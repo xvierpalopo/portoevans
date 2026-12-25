@@ -6,6 +6,7 @@ import { glide as air, play } from "@/lib/sound";
 import { toneOf } from "@/lib/tones";
 import { tick } from "@/lib/use-media";
 import { clearGlass, FilmBlock } from "./block";
+import { wheelSteps } from "@/lib/steps";
 import { openRoom } from "./room";
 import { stadium } from "./stadium";
 
@@ -99,7 +100,10 @@ export async function mountShow({ canvas, track, pin, acts, doors, still, onAct 
     return { w: w * k, h: h * k };
   }
 
+  /** The mascots are drawn from vectors at their own size. Nobody should see one half done. */
+  let drawn: (Promise<unknown> | undefined)[] = [];
   room.fit(() => {
+    drawn = [];
     const { w, h, wide } = view;
     view.lift = wide ? 0.16 : h * 0.15;
     const back = (13 - room.wall) / 13;
@@ -128,7 +132,9 @@ export async function mountShow({ canvas, track, pin, acts, doors, still, onAct 
       s.wall.position.copy(s.home);
       if (s.thing) {
         s.scale = s.act.slug === "titiket" ? (wide ? 0.94 : 0.66) : (wide ? 1.05 : 0.62) * (s.act.slug === "lumi-lite" ? 1.05 : 1);
-        void s.thing.draw?.(view.px * Math.min(devicePixelRatio, 2) * s.scale)?.then(room.draw);
+        const ready = s.thing.draw?.(view.px * Math.min(devicePixelRatio, 2) * s.scale);
+        drawn.push(ready);
+        void ready?.then(room.draw);
       }
     }
   });
@@ -331,10 +337,12 @@ export async function mountShow({ canvas, track, pin, acts, doors, still, onAct 
       }
     }
   });
+  const unwheel = wheelSteps({ track, pin, count: N, go });
   room.sleep(() => sets.forEach((s) => s.film.pause()));
   await Promise.all(sets.flatMap((s) => [s.thing?.loaded, s.film.loaded]));
   // Cut to size first, then warm up: the other way round, everything is new again.
   room.resize();
+  await Promise.all(drawn);
   await room.warm().catch(() => {});
   if (still) window.addEventListener("scroll", room.draw, { passive: true });
   else room.start();
@@ -343,6 +351,7 @@ export async function mountShow({ canvas, track, pin, acts, doors, still, onAct 
     go,
     destroy() {
       stop();
+      unwheel();
       window.removeEventListener("scroll", room.draw);
       pin.removeEventListener("pointerdown", onDown);
       pin.removeEventListener("pointermove", onMove);
