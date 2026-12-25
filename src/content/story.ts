@@ -73,7 +73,8 @@ export const story = z
     school: {
       title: { id: "Pegang kamera di OSIS", en: "Behind the camera at school" },
       text: [
-        { id: "Di SMA saya anak Sekbid 3 OSIS, jadi ketua multimedia dan dokumentasi buat Artfest dan MPLS. Teaser Through The Clock datangnya dari situ.", en: "On the student council I was in section 3 and led multimedia and documentation for Artfest and new student orientation. The Through The Clock teaser came out of that." },
+        { id: "Saya pengurus OSIS TA 2024/2025, di Sekbid 3, Seni dan Budaya. Saya jadi ketua multimedia dan dokumentasi buat Artfest dan MPLS. Teaser Through The Clock datangnya dari situ.", en: "I was on the 2024/2025 student council, in the arts and culture section, and led multimedia and documentation for Artfest and new student orientation. The Through The Clock teaser came out of that." },
+        { id: "Di 2024 saya juga jadi panitia Kosayu Olympic League, makanya tahun itu saya nggak ikut main Mobile Legends.", en: "In 2024 I also helped run the Kosayu Olympic League, which is why I sat out the Mobile Legends that year." },
       ],
       photos: [
         { src: "/assets/people/osis-sekbid-3.webp", width: 960, height: 1280, alt: { id: "Delapan anggota Sekbid 3 berseragam PDH hitam, berpose dengan tangan mencakar", en: "Eight section 3 members in black uniform shirts making claw hands" }, caption: { id: "Sekbid 3, seragam PDH.", en: "Section 3 in uniform." } },
@@ -89,7 +90,7 @@ export const story = z
       ],
       photos: [
         { src: "/assets/people/rektorat-ui-2026.webp", width: 720, height: 1280, alt: { id: "Berjaket kuning UI di depan gedung Rektorat", en: "In the yellow UI jacket in front of the Rektorat building" }, caption: { id: "Rektorat UI, Depok.", en: "The Rektorat, UI Depok." } },
-        { src: "/assets/people/pmb-ui-2026.webp", width: 1800, height: 1350, alt: { id: "Mahasiswa baru berkemeja putih memegang buku Mantappu Jiwa yang sudah ditandatangani", en: "New students in white shirts holding a signed copy of Mantappu Jiwa" }, caption: { id: "PMB UI. Bukunya ditandatangani Jerome Polin.", en: "New student days at UI. Jerome Polin signed the book." } },
+        { src: "/assets/people/pmb-ui-2026.webp", width: 1800, height: 1350, alt: { id: "Mahasiswa baru berkemeja putih berkerumun di aula, satu orang mengangkat buku Mantappu Jiwa", en: "New students in white shirts crowded together in a hall, one of them holding up Mantappu Jiwa" }, caption: { id: "PMB UI, waktu Jerome Polin datang.", en: "New student days at UI, when Jerome Polin came by." } },
         { src: "/assets/people/oh-fasilkom-2026-staff.webp", width: 1350, height: 1800, alt: { id: "Empat belas staf OH Fasilkom UI 2026 di depan layar Welcoming Staff", en: "Fourteen OH Fasilkom UI 2026 staff in front of the Welcoming Staff screen" }, caption: { id: "Welcoming Staff, OH Fasilkom UI 2026.", en: "Welcoming Staff, OH Fasilkom UI 2026." } },
       ],
     },

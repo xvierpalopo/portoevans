@@ -14,14 +14,18 @@ export const Reversal = () => (
   </span>
 );
 
+/** 2023 until the word starts to turn, 2024 while nobody can read it, 2025 once it faces the front again. */
+const stepAt = (p: number) => (p < 0.26 ? 0 : p < 0.62 ? 1 : 2);
+
 /** The name turning around while the page scrolls through it. Metal where there is WebGL, plain letters where there isn’t. */
-export function Turn({ lost, won, years }: { lost: Both; won: Both; years: [string, string] }) {
+export function Turn({ lost, gap, gapWhy, won, years }: { lost: Both; gap: Both; gapWhy: Both; won: Both; years: [string, string, string] }) {
   const track = useRef<HTMLElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
-  const [after, setAfter] = useState(false);
+  /** Which of the three years is being told. */
+  const [step, setStep] = useState(0);
   const still = useMedia(REDUCED);
-  const [before, now] = years;
+  const [before, between, now] = years;
 
   useEffect(() => {
     let gone = false;
@@ -34,9 +38,9 @@ export function Turn({ lost, won, years }: { lost: Both; won: Both; years: [stri
 
     const plain = () => {
       const { top, height } = el.getBoundingClientRect();
-      const t = still ? 1 : Math.min(1, Math.max(0, (-top / (height - window.innerHeight) - 0.15) / 0.7));
-      el.style.setProperty("--t", t.toFixed(4));
-      setAfter(t > 0.5);
+      const p = still ? 1 : -top / (height - window.innerHeight);
+      el.style.setProperty("--t", Math.min(1, Math.max(0, (p - 0.15) / 0.7)).toFixed(4));
+      setStep(stepAt(p));
     };
     plain();
     window.addEventListener("scroll", plain, { passive: true });
@@ -49,9 +53,10 @@ export function Turn({ lost, won, years }: { lost: Both; won: Both; years: [stri
           canvas,
           track: el,
           pin: pin.current!,
-          years: [before, now],
+          years: [before, between, now],
           still,
-          onWon: setAfter,
+          stepAt,
+          onStep: setStep,
           onTouch(power) {
             tick();
             sfx.bonk(power * 0.6);
@@ -82,10 +87,10 @@ export function Turn({ lost, won, years }: { lost: Both; won: Both; years: [stri
       canvas.remove();
       setReady(false);
     };
-  }, [still, before, now]);
+  }, [still, before, between, now]);
 
   return (
-    <section ref={track} className="turn" data-ready={ready || undefined} data-after={after || undefined}>
+    <section ref={track} className="turn" data-ready={ready || undefined} data-step={step}>
       <div ref={pin} className="turn-pin">
         <div className="turn-flat">
           <Reversal />
@@ -93,6 +98,12 @@ export function Turn({ lost, won, years }: { lost: Both; won: Both; years: [stri
         <div className="wrap turn-say">
           <p className="h2">
             <T v={lost} />
+          </p>
+          <p className="h2">
+            <T v={gap} />
+            <small>
+              <T v={gapWhy} />
+            </small>
           </p>
           <p className="h2">
             <T v={won} />

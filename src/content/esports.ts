@@ -12,7 +12,10 @@ const ranks = {
   semifinalist: { id: "Semifinalis", en: "Semifinalist" },
 };
 
-/** Scores, bans and names were checked against the two broadcasts. Moments are in seconds. */
+/**
+ * Scores, bans, kills and names were read off the three broadcasts. Moments are in seconds. Every broadcast opens on a
+ * fight Evans is in (`start`), the rest is there to jump to. That Granger never lost is Evans’ own count.
+ */
 export const finals = z
   .array(
     z.object({
@@ -23,9 +26,20 @@ export const finals = z
       opponent: text,
       score: text,
       summary: both,
-      length: z.number(),
-      video: z.string().length(11),
-      moments: z.array(z.object({ at: z.number(), label: both, note: both })).min(3),
+      casts: z
+        .array(
+          z
+            .object({
+              /** Only said when a final took more than one broadcast. */
+              name: both.optional(),
+              length: z.number(),
+              video: z.string().length(11),
+              start: z.number(),
+              moments: z.array(z.object({ at: z.number(), label: both, note: both })).min(3),
+            })
+            .refine((c) => c.moments.some((m) => m.at === c.start), "start has to be one of the moments"),
+        )
+        .min(1),
     }),
   )
   .length(2)
@@ -38,13 +52,19 @@ export const finals = z
       opponent: "Spartan",
       score: "0–2",
       summary: { id: "Kami naik dari lower bracket dan ketemu Spartan, yang belum pernah kalah satu game pun.", en: "We came up through the lower bracket to meet Spartan, who hadn’t dropped a game." },
-      length: 8034,
-      video: "Ys9xUwJxjKY",
-      moments: [
-        { at: 3916, label: { id: "Empat marksman diban", en: "Four marksmen banned" }, note: { id: "Spartan nge-ban empat marksman di satu draft. Komentatornya nanya, apa mereka takut sama gold laner kami. Gold laner-nya saya.", en: "Spartan bans four marksmen in one draft. The caster asks if they’re scared of our gold laner. That was me." } },
-        { at: 5663, label: { id: "Dibalik di menit 27", en: "Turned around at minute 27" }, note: { id: "Kami pegang empat Lord dan unggul gold di menit 24. Tiga menit kemudian semuanya dibalik Spartan.", en: "We held four Lords and the gold lead at minute 24. Spartan turned it all around three minutes later." } },
-        { at: 6095, label: { id: "Game kedua", en: "Game two" }, note: { id: "Draftnya langsung dibuka pakai ban Brody. Total dari dua tim, lima marksman hilang.", en: "The draft opens on a Brody ban. Counting both teams, five marksmen are gone." } },
-        { at: 7879, label: { id: "Kalah", en: "The loss" }, note: { id: "Spartan tutup seri 2–0.", en: "Spartan closes the series 2–0." } },
+      casts: [
+        {
+          length: 8034,
+          video: "Ys9xUwJxjKY",
+          start: 5106,
+          moments: [
+            { at: 3916, label: { id: "Empat marksman diban", en: "Four marksmen banned" }, note: { id: "Spartan nge-ban empat marksman di satu draft. Komentatornya nanya, apa mereka takut sama gold laner kami. Gold laner-nya saya.", en: "Spartan bans four marksmen in one draft. The caster asks if they’re scared of our gold laner. That was me." } },
+            { at: 5106, label: { id: "Double Kill di dekat Lord", en: "Double Kill near the Lord" }, note: { id: "Dua kill saya dalam sepuluh detik. Di game ini total saya 8 kill.", en: "Two kills in ten seconds. I finished this game on eight." } },
+            { at: 5663, label: { id: "Dibalik di menit 27", en: "Turned around at minute 27" }, note: { id: "Kami pegang empat Lord dan unggul gold di menit 24. Tiga menit kemudian semuanya dibalik Spartan.", en: "We held four Lords and the gold lead at minute 24. Spartan turned it all around three minutes later." } },
+            { at: 6095, label: { id: "Game kedua", en: "Game two" }, note: { id: "Draftnya langsung dibuka pakai ban Brody. Total dari dua tim, lima marksman hilang.", en: "The draft opens on a Brody ban. Counting both teams, five marksmen are gone." } },
+            { at: 7879, label: { id: "Kalah", en: "The loss" }, note: { id: "Spartan tutup seri 2–0.", en: "Spartan closes the series 2–0." } },
+          ],
+        },
       ],
     },
     {
@@ -55,30 +75,48 @@ export const finals = z
       opponent: "Geist",
       score: "3–0",
       summary: { id: "Saya masuk ke tim yang dulu ngalahin saya. Kami daftar pakai nama Natraps, Spartan dibaca terbalik.", en: "I joined the team that beat me. We signed up as Natraps, Spartan spelled backwards." },
-      length: 2013,
-      video: "_Jmmvy2YzdI",
-      moments: [
-        { at: 192, label: { id: "Match point", en: "Match point" }, note: { id: "Masuk game ketiga, kami sudah unggul dua game dari Geist.", en: "Game three loads with us two games up on Geist." } },
-        { at: 391, label: { id: "Gold lane tanpa marksman", en: "A gold lane with no marksman" }, note: { id: "Saya pakai Guinevere. Komentatornya sadar lawan juga ambil jalan yang sama.", en: "I played Guinevere. The caster notices the other side went the same way." } },
-        { at: 1365, label: { id: "Juara 3–0", en: "Champions, 3–0" }, note: { id: "Game terakhir selesai 12 kill lawan 3. Gelar yang lepas di 2024 balik lagi ke Spartan.", en: "The last game ends 12 kills to 3, and Spartan takes back the title it lost in 2024." } },
+      casts: [
+        {
+          name: { id: "Game 1 dan 2", en: "Games 1 and 2" },
+          length: 6659,
+          video: "w7r7ivxaCf8",
+          start: 3816,
+          moments: [
+            { at: 2369, label: { id: "First pick Granger", en: "First pick: Granger" }, note: { id: "Begitu saya lock Granger, suasananya langsung ribut. Tiap kali Spartan dapat hero ini, win rate-nya 100%.", en: "I lock in Granger and the room goes loud. Spartan’s win rate with this hero was 100%." } },
+            { at: 3816, label: { id: "Mega Kill, lalu Double Kill", en: "Mega Kill, then Double Kill" }, note: { id: "War penutup Game 1. Granger saya selesai dengan 5 kill tanpa mati, timnya menang 17–6.", en: "The fight that ends game one. My Granger finishes on 5 kills and no deaths, the team wins 17–6." } },
+            { at: 6045, label: { id: "Comeback di Game 2", en: "The game two comeback" }, note: { id: "Kill kami kalah, 5 lawan 7, tapi base mereka yang hancur duluan di menit 25.", en: "We’re behind on kills, 5 to 7, but their base is the one that falls, 25 minutes in." } },
+          ],
+        },
+        {
+          name: { id: "Game 3", en: "Game 3" },
+          length: 2013,
+          video: "_Jmmvy2YzdI",
+          start: 1322,
+          moments: [
+            { at: 192, label: { id: "Match point", en: "Match point" }, note: { id: "Masuk game ketiga, kami sudah unggul dua game dari Geist.", en: "Game three loads with us two games up on Geist." } },
+            { at: 391, label: { id: "Gold lane tanpa marksman", en: "A gold lane with no marksman" }, note: { id: "Saya pakai Guinevere. Komentatornya sadar lawan juga ambil jalan yang sama.", en: "I played Guinevere. The caster notices the other side went the same way." } },
+            { at: 1322, label: { id: "War terakhir di Lord", en: "The last fight at the Lord" }, note: { id: "Guinevere saya dapat satu kill di sini. Kurang dari semenit kemudian base Geist hancur.", en: "My Guinevere gets a kill here. Less than a minute later Geist’s base is gone." } },
+            { at: 1365, label: { id: "Juara 3–0", en: "Champions, 3–0" }, note: { id: "Game terakhir selesai 12 kill lawan 3. Gelar yang lepas di 2024 balik lagi ke Spartan.", en: "The last game ends 12 kills to 3, and Spartan takes back the title it lost in 2024." } },
+          ],
+        },
       ],
     },
   ]);
 
-export const esports = z
-  .object({ tab: both, title: both, lead: both, lost: both, won: both, play: both, from: both, youtube: both, others: both, brains: both })
-  .parse({
-    tab: { id: "Esports dan lomba, Evans Kano", en: "Esports and competitions, Evans Kano" },
-    title: { id: "Kalah dari Spartan, lalu juara bareng mereka", en: "Lost to Spartan, then won with them" },
-    lead: { id: "Dua final Mobile Legends di Kosayu Olympic League (KOL), alias POR, Pekan Olahraga SMA Kolese Santo Yusup, sekolah saya di Malang. Jaraknya dua tahun, dan dua-duanya saya main gold lane.", en: "Two Mobile Legends finals, two years apart, in the Kosayu Olympic League (KOL). That’s the sports week of SMA Kolese Santo Yusup, my senior high school in Malang. I played gold lane in both." },
-    lost: { id: "2023. Saya kalah dari tim ini di final.", en: "2023. I lost the final to this team." },
-    won: { id: "2025. Saya masuk timnya. Namanya dibalik, hasilnya juga.", en: "2025. I joined them. The name got reversed, and so did the result." },
-    play: { id: "Putar", en: "Play" },
-    from: { id: "mulai", en: "from" },
-    youtube: { id: "Buka siarannya di YouTube", en: "Open the broadcast on YouTube" },
-    others: { id: "Di luar sekolah", en: "Outside school" },
-    brains: { id: "Lomba tanpa Mobile Legends", en: "Competitions without Mobile Legends" },
-  });
+export const esports = z.object({ tab: both, title: both, lead: both, lost: both, gap: both, gapWhy: both, won: both, play: both, from: both, youtube: both, others: both, brains: both }).parse({
+  tab: { id: "Esports dan lomba, Evans Kano", en: "Esports and competitions, Evans Kano" },
+  title: { id: "Kalah dari Spartan, lalu juara bareng mereka", en: "Lost to Spartan, then won with them" },
+  lead: { id: "Dua final Mobile Legends di Kosayu Olympic League (KOL), alias POR, Pekan Olahraga SMA Kolese Santo Yusup, sekolah saya di Malang. Jaraknya dua tahun, dan di tengahnya saya pindah ke balik layar. Di dua final itu saya main gold lane.", en: "Two Mobile Legends finals, two years apart, in the Kosayu Olympic League (KOL). That’s the sports week of SMA Kolese Santo Yusup, my senior high school in Malang. In between I moved behind the scenes. I played gold lane in both." },
+  lost: { id: "2023. Saya kalah dari tim ini di final.", en: "2023. I lost the final to this team." },
+  gap: { id: "2024. Saya nggak main, karena jadi panitianya.", en: "2024. I didn’t play, because I was helping run it." },
+  gapWhy: { id: "Kelas 2 SMA, pengurus OSIS TA 2024/2025 di Sekbid 3, Seni dan Budaya.", en: "Second year of high school, on the 2024/2025 student council, arts and culture section." },
+  won: { id: "2025. Saya masuk timnya. Namanya dibalik, hasilnya juga.", en: "2025. I joined them. The name got reversed, and so did the result." },
+  play: { id: "Putar", en: "Play" },
+  from: { id: "mulai", en: "from" },
+  youtube: { id: "Buka siarannya di YouTube", en: "Open the broadcast on YouTube" },
+  others: { id: "Di luar sekolah", en: "Outside school" },
+  brains: { id: "Lomba tanpa Mobile Legends", en: "Competitions without Mobile Legends" },
+});
 
 /** Also shown on the ToolMate page. */
 export const stack = photo.parse({
@@ -87,6 +125,22 @@ export const stack = photo.parse({
   height: 1500,
   alt: { id: "Empat anggota Bibit Sawit berjaket kuning UI memegang sertifikat di depan layar Stack 2026", en: "Four Bibit Sawit members in yellow UI jackets holding their certificate in front of the Stack 2026 screen" },
   caption: { id: "Tim Bibit Sawit di STACK 2026.", en: "Team Bibit Sawit at STACK 2026." },
+});
+
+/** Also in the roll of photos on Home. */
+export const medspin = photo.parse({
+  src: "/assets/people/medspin-2025-team.webp",
+  width: 1200,
+  height: 1800,
+  alt: { id: "Tiga orang bergaya di layar photobooth dengan tirai merah", en: "Three people pulling faces on a photo booth screen, red curtain behind them" },
+  caption: { id: "Saya, Alula, dan Carlene. Tim MEDSPIN 2025.", en: "Alula, Carlene and me, the MEDSPIN 2025 team." },
+});
+export const dblTeam = photo.parse({
+  src: "/assets/people/dbl-2025-props-team.webp",
+  width: 1350,
+  height: 1800,
+  alt: { id: "Tim berjersey merah marun di sekitar properti burung merah bertuliskan DBL", en: "A crew in maroon jerseys around a tall red bird prop with DBL on it" },
+  caption: { id: "Tim dan properti burungnya di DBL 2025. Saya yang berdiri paling atas, sebelah kiri.", en: "The crew and the bird we built for DBL 2025. I’m the one standing at the top left." },
 });
 
 /** Every result on the site, newest first. The league’s months come from its broadcasts, IRGL’s from the date in the photo. */
@@ -137,6 +191,7 @@ export const results = z
       what: { id: "Poster publik, FK UNAIR", en: "Public poster competition, Universitas Airlangga medical school" },
       detail: { id: "Bareng Alula dan Carlene. Posternya soal PCOS.", en: "With Alula and Carlene. Our poster was about PCOS." },
       kind: "other",
+      photos: [medspin],
     },
     {
       when: { id: "Oktober 2025", en: "October 2025" },
@@ -148,12 +203,13 @@ export const results = z
       photos: [{ src: "/assets/people/stivofest-2025.webp", width: 1179, height: 698, alt: { id: "Delapan orang berpose di panggung Stivofest sambil memegang sertifikat juara dan MVP", en: "Eight people posing at Stivofest with the champion and MVP certificates" }, caption: { id: "Bareng tim, habis juara Stivofest 2025.", en: "With the team after winning Stivofest 2025." } }],
     },
     {
-      when: same("2025"),
+      when: { id: "September 2025", en: "September 2025" },
       rank: ranks.firstTeam,
-      event: "DBL Dance Competition",
+      event: "Azarine DBL Dance Competition 2025–2026",
       what: { id: "Tim dance sekolah, saya ikut bikin propertinya", en: "The school dance team. I helped build the props" },
-      detail: { id: "Seri East Java–South di Malang. Yang juara tim dance SMA Kolese Santo Yusup.", en: "The East Java–South series in Malang, won by the SMA Kolese Santo Yusup dance team." },
+      detail: { id: "Seri East Java–South, Honda DBL with Kopi Good Day. Yang juara tim dance SMA Kolese Santo Yusup.", en: "The East Java–South series, Honda DBL with Kopi Good Day, won by the SMA Kolese Santo Yusup dance team." },
       kind: "other",
+      photos: [dblTeam, { src: "/assets/photos/dbl-2025-trophy.webp", width: 1350, height: 1800, alt: { id: "Piala akrilik DBL Dance Competition dengan plakat Champion, East Java South", en: "The acrylic DBL Dance Competition trophy with a plate that says Champion, East Java South" }, caption: { id: "Pialanya, East Java–South 2025–2026.", en: "The trophy, East Java–South 2025–2026." } }],
     },
     {
       when: { id: "Juni 2025", en: "June 2025" },

@@ -164,14 +164,14 @@ export function MatchReel({ matches, words }: { matches: Match[]; words: Words }
     <div ref={root} className="duel" style={{ "--t": matches.length - 1 } as CSSProperties}>
       <div role="group" className="duel-years">
         {matches.map((item, i) => (
-          <button key={item.video} type="button" aria-pressed={i === index} onClick={() => go(i)}>
+          <button key={item.year} type="button" aria-pressed={i === index} onClick={() => go(i)}>
             <Year match={item} />
           </button>
         ))}
         {/* The same words in white on ink, seen through a window that moves with the match. */}
         <div className="duel-lit" aria-hidden="true">
           {matches.map((item) => (
-            <span key={item.video}>
+            <span key={item.year}>
               <Year match={item} />
             </span>
           ))}
@@ -198,7 +198,7 @@ export function MatchReel({ matches, words }: { matches: Match[]; words: Words }
         <div ref={view} className="duel-view">
           <div className="duel-track">
             {matches.map((match, i) => (
-              <Final key={match.video} match={match} words={words} side={i} live={i === index} />
+              <Final key={match.year} match={match} words={words} side={i} live={i === index} />
             ))}
           </div>
         </div>
@@ -207,9 +207,14 @@ export function MatchReel({ matches, words }: { matches: Match[]; words: Words }
   );
 }
 
-/** One broadcast. Every moment gets its own fresh player over the broadcast’s still, so nothing can go blank. */
+/**
+ * One final, on one broadcast or two. It starts in the middle of a fight. Every moment gets its own fresh player over
+ * the broadcast’s still, so nothing can go blank.
+ */
 function Final({ match, words, side, live }: { match: Match; words: Words; side: number; live: boolean }) {
   const say = useSay();
+  const [reel, setReel] = useState(0);
+  const cast = match.casts[reel]!;
   /** Counts up on every press, so choosing the same moment twice starts it again. */
   const [take, setTake] = useState<{ at: number; id: number } | null>(null);
   const [moving, setMoving] = useState(0);
@@ -224,12 +229,21 @@ function Final({ match, words, side, live }: { match: Match; words: Words; side:
   }
 
   const head = (at: number) => {
-    tape.current?.style.setProperty("--at", ((at / match.length) * 100).toFixed(3));
+    tape.current?.style.setProperty("--at", ((at / cast.length) * 100).toFixed(3));
     if (time.current) time.current.textContent = clock(at);
   };
   const play = (at: number) => {
     head(at);
     setTake((now) => ({ at, id: (now?.id ?? 0) + 1 }));
+  };
+
+  /** The other broadcast. If this one was running, that one starts running too. */
+  const change = (to: number) => {
+    if (to === reel) return;
+    tick();
+    setReel(to);
+    setDirect(false);
+    if (take) setTake({ at: match.casts[to]!.start, id: take.id + 1 });
   };
 
   // YouTube tells where the film is. The playhead follows it.
@@ -246,10 +260,11 @@ function Final({ match, words, side, live }: { match: Match; words: Words; side:
     };
     window.addEventListener("message", follow);
     return () => window.removeEventListener("message", follow);
-  }, [take]);
+  }, [take, cast]);
 
-  const first = match.moments[0]!.at;
-  const place = (at: number) => `${((at / match.length) * 100).toFixed(2)}%`;
+  /** Where the playhead stands before anyone touches it, and where the last press put it. */
+  const first = take?.at ?? cast.start;
+  const place = (at: number) => `${((at / cast.length) * 100).toFixed(2)}%`;
 
   /**
    * The tape is pulled like the scrubber of any player. It clicks into a moment when it gets close, and the broadcast
@@ -258,14 +273,14 @@ function Final({ match, words, side, live }: { match: Match; words: Words; side:
   const pull = useRef<{ id: number; at: number; stuck: number } | null>(null);
   const seek = (e: PointerEvent<HTMLDivElement>) => {
     const { left, width } = e.currentTarget.getBoundingClientRect();
-    const raw = Math.min(1, Math.max(0, (e.clientX - left) / width)) * match.length;
-    const near = match.moments.find((m) => Math.abs(m.at - raw) < (match.length * 16) / width)?.at ?? -1;
+    const raw = Math.min(1, Math.max(0, (e.clientX - left) / width)) * cast.length;
+    const near = cast.moments.find((m) => Math.abs(m.at - raw) < (cast.length * 16) / width)?.at ?? -1;
     if (near >= 0 && near !== pull.current!.stuck) {
       tick();
-      sfx.tick(near / match.length);
+      sfx.tick(near / cast.length);
     }
     pull.current!.stuck = near;
-    pull.current!.at = near >= 0 ? near : Math.min(raw, match.length - 20);
+    pull.current!.at = near >= 0 ? near : Math.min(raw, cast.length - 20);
     head(pull.current!.at);
   };
   const scrub = {
@@ -291,7 +306,7 @@ function Final({ match, words, side, live }: { match: Match; words: Words; side:
       if (!pull.current) return;
       delete e.currentTarget.dataset.held;
       pull.current = null;
-      head(take?.at ?? first);
+      head(first);
     },
   };
 
@@ -301,18 +316,18 @@ function Final({ match, words, side, live }: { match: Match; words: Words; side:
         <Block tilt={2.5}>
           <div className="screen" data-moving={(take && moving === take.id) || undefined}>
             {/* If our own server can’t fetch the still in time, the browser asks YouTube for it directly. */}
-            <Image src={stillUrl(match.video)} alt="" fill sizes="(max-width: 999px) 100vw, 62vw" loading="eager" fetchPriority="low" draggable={false} unoptimized={direct} onError={() => setDirect(true)} />
+            <Image key={cast.video} src={stillUrl(cast.video)} alt="" fill sizes="(max-width: 999px) 100vw, 62vw" loading="eager" fetchPriority="low" draggable={false} unoptimized={direct} onError={() => setDirect(true)} />
             {take ? (
               <iframe
                 key={take.id}
                 onLoad={(event) => whenPlaying(event.currentTarget, () => setMoving(take.id))}
-                src={embedUrl(match.video, take.at)}
+                src={embedUrl(cast.video, take.at)}
                 title={`Kosayu Olympic League ${match.year}, ${say(words.from)} ${clock(take.at)}`}
                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                 referrerPolicy="strict-origin-when-cross-origin"
               />
             ) : (
-              <button type="button" className="screen-play" onClick={() => play(first)}>
+              <button type="button" className="screen-play" onClick={() => play(cast.start)}>
                 <span className="btn btn-key">
                   <Play />
                   <T v={words.play} />
@@ -322,9 +337,9 @@ function Final({ match, words, side, live }: { match: Match; words: Words; side:
           </div>
         </Block>
         {/* The same moments as the list, at their true places in the broadcast. */}
-        <div ref={tape} className="tape" aria-hidden="true" {...scrub} style={{ "--at": ((first / match.length) * 100).toFixed(3), "--five": place(300) } as CSSProperties}>
+        <div ref={tape} className="tape" aria-hidden="true" {...scrub} style={{ "--at": ((first / cast.length) * 100).toFixed(3), "--five": place(300) } as CSSProperties}>
           <div className="tape-line">
-            {match.moments.map((m) => (
+            {cast.moments.map((m) => (
               <i key={m.at} style={{ left: place(m.at) }} data-on={take?.at === m.at || undefined} />
             ))}
             <div className="tape-head">
@@ -332,15 +347,24 @@ function Final({ match, words, side, live }: { match: Match; words: Words; side:
             </div>
           </div>
           <span>00:00</span>
-          <span>{clock(match.length)}</span>
+          <span>{clock(cast.length)}</span>
         </div>
       </div>
       <div className="final-side">
         <p className="lead">
           <T v={match.summary} />
         </p>
+        {match.casts.length > 1 ? (
+          <div role="group" className="final-casts">
+            {match.casts.map((c, i) => (
+              <button key={c.video} type="button" aria-pressed={i === reel} onClick={() => change(i)}>
+                <T v={c.name!} />
+              </button>
+            ))}
+          </div>
+        ) : null}
         <ul>
-          {match.moments.map((m) => (
+          {cast.moments.map((m) => (
             <li key={m.at}>
               <button type="button" aria-pressed={take?.at === m.at} onClick={() => play(m.at)}>
                 <span>{clock(m.at)}</span>
@@ -354,7 +378,7 @@ function Final({ match, words, side, live }: { match: Match; words: Words; side:
             </li>
           ))}
         </ul>
-        <Out className="btn btn-line" href={watchUrl(match.video)}>
+        <Out className="btn btn-line" href={watchUrl(cast.video, cast.start)}>
           <T v={words.youtube} />
         </Out>
       </div>

@@ -35,7 +35,7 @@
 /* ---------- the word, in metal ---------- */
 .turn {
   position: relative;
-  height: 330svh;
+  height: 400svh;
   background: #05070c;
   color: #fff;
 }
@@ -112,14 +112,30 @@
     opacity 0.4s,
     transform 0.8s var(--ease-out);
 }
-.turn:not([data-after]) .turn-say p + p,
-.turn[data-after] .turn-say p:first-child {
+.turn-say p {
   opacity: 0;
   transform: translate3d(0, 26px, 0);
+}
+.turn[data-step="0"] .turn-say p:nth-child(1),
+.turn[data-step="1"] .turn-say p:nth-child(2),
+.turn[data-step="2"] .turn-say p:nth-child(3) {
+  opacity: 1;
+  transform: none;
+}
+.turn[data-step="1"] .turn-say p:nth-child(1),
+.turn[data-step="2"] .turn-say p:nth-child(-n + 2) {
+  transform: translate3d(0, -26px, 0);
   transition-duration: 0.2s, 0.2s;
 }
-.turn[data-after] .turn-say p:first-child {
-  transform: translate3d(0, -26px, 0);
+/* Why there is a year missing. */
+.turn-say small {
+  display: block;
+  max-width: 34ch;
+  margin-top: 14px;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
 }
 
 /* ---------- two finals ---------- */
@@ -307,6 +323,35 @@
   align-content: start;
   justify-items: start;
   gap: 22px;
+}
+/* Two broadcasts of one final. */
+.final-casts {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 0.26);
+  box-shadow:
+    inset 0 1.5px 3px rgb(0 0 0 / 0.4),
+    inset 0 -1px 0 rgb(255 255 255 / 0.14);
+}
+.final-casts button {
+  min-height: 44px;
+  padding-inline: 20px;
+  border-radius: 99px;
+  font-weight: 500;
+  transition:
+    background-color 0.25s,
+    color 0.2s,
+    transform 0.5s var(--spring);
+}
+.final-casts button[aria-pressed="true"] {
+  background: var(--key);
+  color: var(--color-ink);
+}
+.final-casts button:active {
+  transform: scale(0.96);
+  transition-duration: 0.09s;
 }
 .final-side ul {
   width: 100%;
@@ -667,6 +712,7 @@
 }
 @media (prefers-reduced-motion: reduce) and (min-width: 761px) {
   .turn-say {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
   }
 }

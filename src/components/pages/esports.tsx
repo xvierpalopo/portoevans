@@ -8,11 +8,11 @@ import { Turn } from "./reversal";
 import { Wins } from "./wins";
 import "./esports.css";
 
-const years: [string, string] = [finals[0]!.year, finals[1]!.year];
+const years: [string, string, string] = [finals[0]!.year, "2024", finals[1]!.year];
 
 export const EsportsPage = () => (
   <Page tone="esports" lamp={["24%", "-10%"]} tab={esports.tab} title={esports.title} lead={esports.lead}>
-    <Turn lost={esports.lost} won={esports.won} years={years} />
+    <Turn lost={esports.lost} gap={esports.gap} gapWhy={esports.gapWhy} won={esports.won} years={years} />
     <Lit tone="esports" className="band arena">
       <div className="wrap">
         <MatchReel matches={finals} words={{ play: esports.play, from: esports.from, youtube: esports.youtube }} />

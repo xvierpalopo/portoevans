@@ -146,10 +146,12 @@ type Options = {
   /** The tall section the page scrolls through, and the part of it that holds still. */
   track: HTMLElement;
   pin: HTMLElement;
-  /** Painted on the wall behind the word, before and after. */
-  years: [string, string];
+  /** Painted on the wall behind the word: before, in between and after. */
+  years: [string, string, string];
   still: boolean;
-  onWon: (won: boolean) => void;
+  /** Which year is told at this point of the scroll. */
+  stepAt: (p: number) => number;
+  onStep: (step: number) => void;
   onTouch: (power: number) => void;
 };
 
@@ -157,7 +159,7 @@ type Options = {
  * Spartan in metal. The word turns around as one piece, so it is read from behind, and then every letter turns
  * itself to the front again: Natraps. How far along it is comes from the scroll position alone.
  */
-export async function mountLetters({ canvas, track, pin, years, still, onWon, onTouch }: Options) {
+export async function mountLetters({ canvas, track, pin, years, still, stepAt, onStep, onTouch }: Options) {
   const font = getComputedStyle(document.body).fontFamily;
   await document.fonts.load(`500 40px ${font}`);
   const tall = canvas.clientWidth < canvas.clientHeight * 0.95;
@@ -344,7 +346,7 @@ export async function mountLetters({ canvas, track, pin, years, still, onWon, on
     return clamp(-box.top / Math.max(1, box.height - pin.offsetHeight), 0, 1);
   };
   if (!still) at.set(where());
-  let won: boolean | null = null;
+  let told = -1;
   const steel = new THREE.Color("#8fa6c6");
   const ember = new THREE.Color("#ff7a26");
   const amber = new THREE.Color("#e0912c");
@@ -358,7 +360,7 @@ export async function mountLetters({ canvas, track, pin, years, still, onWon, on
     const p = at.x;
     const turn = part(p, 0.1, 0.42) * Math.PI;
     const day = smoothstep(p, 0.46, 0.84);
-    if (won !== p > 0.56) onWon((won = p > 0.56));
+    if (told !== stepAt(p)) onStep((told = stepAt(p)));
 
     // Low and cold, darker still while nobody can read the name, then everything comes on.
     const dip = Math.sin(clamp((p - 0.1) / 0.5, 0, 1) * Math.PI);
@@ -409,10 +411,16 @@ export async function mountLetters({ canvas, track, pin, years, still, onWon, on
       l.side.envMapRotation.copy(l.face.envMapRotation);
     }
 
-    const [before, now] = paints;
+    const [before, between, now] = paints;
     before!.material.color.copy(steel);
-    before!.material.opacity = (1 - smoothstep(p, 0.3, 0.52)) * 0.62;
+    before!.material.opacity = (1 - smoothstep(p, 0.2, 0.32)) * 0.62;
     before!.visible = before!.material.opacity > 0.01;
+    // The lamps are down in the middle, so this year brings a little light of its own.
+    between!.material.color.copy(steel);
+    between!.material.emissive.copy(steel);
+    between!.material.emissiveIntensity = 0.16;
+    between!.material.opacity = smoothstep(p, 0.26, 0.38) * (1 - smoothstep(p, 0.54, 0.66)) * 0.7;
+    between!.visible = between!.material.opacity > 0.01;
     now!.material.color.copy(amber);
     now!.material.opacity = smoothstep(p, 0.6, 0.84) * (view.wide ? 0.42 : 0.28);
     now!.visible = now!.material.opacity > 0.01;
