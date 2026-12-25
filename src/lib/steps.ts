@@ -73,12 +73,13 @@ export function wheelSteps({ track, pin, count, go }: Options) {
     const across = Math.abs(e.deltaX) > Math.abs(e.deltaY);
     const delta = (across ? e.deltaX : e.deltaY) * unit;
     if (!delta) return;
-    const now = performance.now();
+    // The touchpad’s own clock. A page that stutters for a moment has not been swiped twice.
+    const now = e.timeStamp;
     const fresh = now - last > QUIET;
     if (fresh) over();
     last = now;
     clearTimeout(timer);
-    timer = window.setTimeout(over, QUIET + 10);
+    timer = window.setTimeout(loosen, QUIET + 40);
 
     const at = read();
     // Only within one swipe does it mean anything where the page was: the keyboard moves it too.
