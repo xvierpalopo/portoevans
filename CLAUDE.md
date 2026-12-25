@@ -39,9 +39,10 @@ Retired, do not bring back: Desqueeze, House lights, the fake notch, flat pastel
 
 ## Layout and phones
 
-- Phones are designed first, at 375 to 430px. Same scene, its own composition, and recordings cut separately in 4:5.
+- Phones are designed first, at 375 to 430px. Same scene, its own composition, and recordings cut separately in 4:5. Check them at 390×664 too: that is what Safari leaves of an iPhone while both its bars show.
 - Nothing floats over content. The top bar scrolls away with the page, and phones open the same links in a full sheet.
-- The page scrolls from anywhere. Only a finger exactly on an object of the first screen holds it still.
+- A vertical swipe scrolls the page wherever it starts, also on an object of the first screen. An object is taken by going sideways or by resting on it for a quarter of a second, judged by the touch’s own timestamps.
+- Progress through a pinned scene is measured against `svh` boxes, never `window.innerHeight`, which changes while the address bar moves.
 - A film may stand on the foot of its project’s name, never over it: the name stays readable at every window size.
 - One very large thing per screen, then small calm text. Margins come from `--margin`.
 - Every project opens inside this site first. Links to other sites are the second button.
@@ -96,6 +97,7 @@ Retired, do not bring back: Desqueeze, House lights, the fake notch, flat pastel
 
 - Next.js App Router, React 19, TypeScript strict, Tailwind 4 tokens in `src/app/globals.css`.
 - Content lives in `src/content/*.ts` and is parsed by Zod at build time. Client components take it as props and only `import type` from there.
+- Nothing works out of sight: rooms stop drawing and pause their films through `room.sleep`, the first screen through `rest`. Before a room opens it is cut to size, waits for what is still loading, then `room.warm()` draws everything once, so nothing reaches the graphics card in the middle of a scroll.
 - Engines own every Three.js object and expose `mount → { destroy }`. React does not touch meshes. They are imported when the visitor comes near.
 - `src/components/studio/room.ts` is the studio every 3D scene below the first screen stands in: lamps, backdrop, reflection, shadow, grain, pointer, adaptive resolution. `block.ts` is glass and the acrylic block with a film in it. `gbk.ts` is the GBK building, with the measurements titiket.com uses; seats never float without it. The one exception is Cerita (`pages/trip-engine.ts`): it needs a horizon, a moving sun and a camera that travels.
 - `src/components/lit.tsx` and `src/app/lit.css` are the same light in plain CSS, for everything that is DOM.
