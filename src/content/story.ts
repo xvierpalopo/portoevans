@@ -69,7 +69,7 @@ export const story = z
       title: { id: "Pegang kamera di OSIS", en: "Behind the camera at school" },
       text: [
         { id: "Saya pengurus OSIS TA 2024/2025, di Sekbid 3, Seni dan Budaya. Saya jadi ketua multimedia dan dokumentasi buat Artfest dan MPLS. Teaser Through The Clock datangnya dari situ.", en: "I was on the 2024/2025 student council, in the arts and culture section, and led multimedia and documentation for Artfest and new student orientation. The Through The Clock teaser came out of that." },
-        { id: "Di 2024 saya juga jadi panitia Kosayu Olympic League, makanya tahun itu saya nggak ikut main Mobile Legends.", en: "In 2024 I also helped run the Kosayu Olympic League, which is why I sat out the Mobile Legends that year." },
+        { id: "Di 2024 saya juga jadi panitia Kosayu Olympic League, makanya tahun itu saya nggak ikut main di sana.", en: "In 2024 I also helped run the Kosayu Olympic League, so I didn’t play in it that year." },
       ],
       photos: [
         { src: "/assets/people/osis-sekbid-3.webp", width: 960, height: 1280, alt: { id: "Delapan anggota Sekbid 3 berseragam PDH hitam, berpose dengan tangan mencakar", en: "Eight section 3 members in black uniform shirts making claw hands" }, caption: { id: "Sekbid 3 Akt 70.", en: "Section 3, class 70." } },

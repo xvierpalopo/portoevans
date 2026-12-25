@@ -74,7 +74,7 @@ export const finals = z
       team: "Natraps",
       opponent: "Geist",
       score: "3–0",
-      summary: { id: "Saya masuk ke tim yang dulu ngalahin saya. Kami daftar pakai nama Natraps, Spartan dibaca terbalik.", en: "I joined the team that beat me. We signed up as Natraps, Spartan spelled backwards." },
+      summary: { id: "Kali ini saya main bareng tim yang dulu ngalahin saya. Kami daftar pakai nama Natraps, Spartan dibaca terbalik.", en: "This time I played with the team that once beat me. We signed up as Natraps, Spartan spelled backwards." },
       casts: [
         {
           name: { id: "Game 1 dan 2", en: "Games 1 and 2" },
@@ -109,8 +109,8 @@ export const esports = z.object({ tab: both, title: both, lead: both, lost: both
   lead: { id: "Dua final Mobile Legends di Kosayu Olympic League (KOL), alias POR, Pekan Olahraga SMA Kolese Santo Yusup, sekolah saya di Malang. Jaraknya dua tahun, dan di tengahnya saya pindah ke balik layar. Di dua final itu saya main gold lane.", en: "Two Mobile Legends finals, two years apart, in the Kosayu Olympic League (KOL). That’s the sports week of SMA Kolese Santo Yusup, my senior high school in Malang. In between I moved behind the scenes. I played gold lane in both." },
   lost: { id: "2023. Saya kalah dari tim ini di final.", en: "2023. I lost the final to this team." },
   gap: { id: "2024. Saya nggak main, karena jadi panitianya.", en: "2024. I didn’t play, because I was helping run it." },
-  gapWhy: { id: "Kelas 2 SMA, pengurus OSIS TA 2024/2025 di Sekbid 3, Seni dan Budaya.", en: "Second year of high school, on the 2024/2025 student council, arts and culture section." },
-  won: { id: "2025. Saya masuk timnya. Namanya dibalik, hasilnya juga.", en: "2025. I joined them. The name got reversed, and so did the result." },
+  gapWhy: { id: "Kelas 2 SMA, pengurus OSIS TA 2024/2025 di Sekbid 3, Seni dan Budaya. Di luar sekolah, saya sudah main bareng Spartan.", en: "Second year of high school, on the 2024/2025 student council, arts and culture section. Outside school I was already playing with Spartan." },
+  won: { id: "2025. Saya di pihak mereka. Namanya dibalik, hasilnya juga.", en: "2025. I’m on their side. The name got reversed, and so did the result." },
   play: { id: "Putar", en: "Play" },
   from: { id: "mulai", en: "from" },
   youtube: { id: "Buka siarannya di YouTube", en: "Open the broadcast on YouTube" },
@@ -263,7 +263,7 @@ export const results = z
       rank: ranks.third,
       event: "Binusian Gaming Youth Cup",
       what: { id: "Mobile Legends se-Jawa Timur, BINUS Malang", en: "Mobile Legends, East Java-wide, BINUS Malang" },
-      detail: { id: "24 tim. Kami main sebagai Spartan.", en: "24 teams. We played as Spartan." },
+      detail: { id: "24 tim. Di sini saya sudah main bareng Spartan.", en: "24 teams. By then I was playing with Spartan." },
       kind: "esports",
       photos: [youthCup, { src: "/assets/people/spartan-byc-2024.webp", width: 1350, height: 1800, alt: { id: "Enam pemain berjersey hitam di lobi BINUS Malang", en: "Six players in black jerseys in the BINUS Malang lobby" }, caption: { id: "Spartan, BYC 2024.", en: "Spartan, BYC 2024." } }],
     },
