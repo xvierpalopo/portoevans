@@ -16,6 +16,7 @@ Buang data lokasi dulu sebelum memasukkan foto: `cwebp -metadata none foto.jpg -
 | `film/` | Through The Clock dan film PutaranFile | `src/content/work.ts` |
 | `story/` | Tiga video UTBK | `src/content/story.ts` |
 | `people/stack-2026-team.webp`, `people/chemurgy-2025-team.webp`, `photos/chemurgy-2025-poster.webp` | STACK dan Chemurgy | `src/content/esports.ts` |
+| `people/dbl-2025-props-team.webp`, `photos/dbl-2025-trophy.webp`, `people/medspin-2025-team.webp` | DBL Dance dan MEDSPIN | `src/content/esports.ts` |
 | `photos/artfest-2025-stage.webp`, `people/artfest-2025-*.webp` | Artfest 2025 | `src/content/work.ts` |
 | `people/osis-*.webp` | OSIS | `src/content/story.ts` |
 | `people/rektorat-ui-2026.webp`, `people/pmb-ui-2026.webp`, `people/oh-fasilkom-2026-staff.webp` | UI | `src/content/story.ts` |

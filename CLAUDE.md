@@ -71,7 +71,7 @@ Retired, do not bring back: Desqueeze, House lights, the fake notch, flat pastel
 - Plain, confident, short. Say what was built and what it does. Dry is fine, forced jokes are not.
 - Every number has a source in a repository, a syllabus or a broadcast. No source, no number.
 - Results live in one list, `results` in `src/content/esports.ts`, newest first, dated by month and year or by year. Ranks come from `ranks`: Juara 1, Juara 2, Juara 3, Top 10, Finalis, Semifinalis. Never “Runner-up” in Indonesian.
-- Kosayu Olympic League (KOL) is POR, the sports week of SMA Kolese Santo Yusup.
+- Kosayu Olympic League (KOL) is POR, the sports week of SMA Kolese Santo Yusup. Evans played in 2023 and 2025. In 2024 he was on its committee, from OSIS TA 2024/2025, Sekbid 3 (Seni dan Budaya).
 - Credit teammates by name for work they did.
 - Evans is from Palopo, South Sulawesi. Malang is where the senior high was.
 - Instagram is `@evanskano` only. Never mention another account.
@@ -86,14 +86,14 @@ Retired, do not bring back: Desqueeze, House lights, the fake notch, flat pastel
 - Files in `inbox/perlu-info/` named `PRIVAT` never go on the site.
 - Recordings use dummy folders and sample data only.
 - Every `<video>` has `muted`, `playsInline`, a poster and `preload="metadata"`.
-- YouTube goes through `src/lib/youtube.ts`: one fresh no-cookie iframe per tap.
+- YouTube goes through `src/lib/youtube.ts`: one fresh no-cookie iframe per tap. A final starts at `start` in `finals`, a fight Evans’ own hero is in, never at a loading screen or a draft. Drafts and results are moments to jump to.
 
 ## Code
 
 - Next.js App Router, React 19, TypeScript strict, Tailwind 4 tokens in `src/app/globals.css`.
 - Content lives in `src/content/*.ts` and is parsed by Zod at build time. Client components take it as props and only `import type` from there.
 - Engines own every Three.js object and expose `mount → { destroy }`. React does not touch meshes. They are imported when the visitor comes near.
-- `src/components/studio/room.ts` is the studio every 3D scene below the first screen stands in: lamps, backdrop, reflection, shadow, grain, pointer, adaptive resolution. `block.ts` is glass and the acrylic block with a film in it. The one exception is Cerita (`pages/trip-engine.ts`): it needs a horizon, a moving sun and a camera that travels.
+- `src/components/studio/room.ts` is the studio every 3D scene below the first screen stands in: lamps, backdrop, reflection, shadow, grain, pointer, adaptive resolution. `block.ts` is glass and the acrylic block with a film in it. `gbk.ts` is the GBK building, with the measurements titiket.com uses; seats never float without it. The one exception is Cerita (`pages/trip-engine.ts`): it needs a horizon, a moving sun and a camera that travels.
 - `src/components/lit.tsx` and `src/app/lit.css` are the same light in plain CSS, for everything that is DOM.
 - `src/components/pages/` holds one component per page, used by both languages, with its styles next to it. What every page shares stays in `src/app/pages.css`.
 - `src/components/head/`: the first screen. `scene.ts` (loop, physics, reactions), `things.ts` (the eight objects), `glass.ts` (studio light and refraction), `art.ts` (vector layers), `stage.tsx` (words and buttons).
