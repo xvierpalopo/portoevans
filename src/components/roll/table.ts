@@ -194,6 +194,11 @@ export function layTable(view: HTMLElement, { current, reach }: Hooks) {
       c.at = W / 2 + (c.mid - pos.x) * c.depth * (1 + 0.05 * fast) + c.arrive.x * W * 0.7;
       const shown = Math.abs(c.at - W / 2) < W / 2 + c.w / 2 + 90;
       if (!shown && !c.shown) return;
+      // Photos past the edge give their memory back. Thirty large layers are a lot for a phone.
+      if (shown !== c.shown) {
+        c.el.style.visibility = shown ? "" : "hidden";
+        c.el.style.willChange = shown ? "" : "auto";
+      }
       c.shown = shown;
       const lift = c.lift.x;
       const x = c.at - c.w / 2 + c.asideX.x;
@@ -465,7 +470,7 @@ export function layTable(view: HTMLElement, { current, reach }: Hooks) {
       view.removeEventListener("focusin", focus);
       delete view.dataset.live;
       for (const c of cards) {
-        c.el.style.transform = c.el.style.zIndex = "";
+        c.el.style.transform = c.el.style.zIndex = c.el.style.visibility = c.el.style.willChange = "";
         for (const el of [c.shadow, c.shade, c.gloss]) el.removeAttribute("style");
       }
     },

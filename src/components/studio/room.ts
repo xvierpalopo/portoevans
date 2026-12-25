@@ -260,9 +260,9 @@ export function openRoom({ canvas, tone, fov = 26, distance = 13, height = 0.35,
   let dpr = 1;
   /** Sharp enough for the words inside a film, and never more than 3.4 million pixels to light. */
   let sharp = 2;
-  function resize() {
+  function measure() {
     const box = canvas.parentElement!.getBoundingClientRect();
-    if (!box.width || !box.height) return;
+    if (!box.width || !box.height) return false;
     dpr = Math.min(window.devicePixelRatio, sharp, Math.sqrt(3.4e6 / (box.width * box.height)));
     view.W = box.width;
     view.H = box.height;
@@ -277,6 +277,10 @@ export function openRoom({ canvas, tone, fov = 26, distance = 13, height = 0.35,
     view.w = view.h * camera.aspect;
     view.px = view.H / view.h;
     view.wide = camera.aspect > 0.95;
+    return true;
+  }
+  function resize() {
+    if (!measure()) return;
     for (const f of sized) f();
     draw(0);
   }
@@ -296,6 +300,8 @@ export function openRoom({ canvas, tone, fov = 26, distance = 13, height = 0.35,
   window.addEventListener("pointermove", move, { passive: true });
 
   const steps = new Set<(dt: number, t: number) => void>();
+  const sleeps = new Set<() => void>();
+  const warming = { on: false };
   let clock = 0;
   let last = 0;
   let frame = 0;
@@ -337,11 +343,17 @@ export function openRoom({ canvas, tone, fov = 26, distance = 13, height = 0.35,
     ([entry]) => {
       seen = !pauses || entry!.isIntersecting;
       if (seen) wake();
+      else for (const f of sleeps) f();
     },
-    { rootMargin: "120px" },
+    // Not before its first pixel shows: a phone should never draw two rooms at once.
+    { rootMargin: "-1px" },
   );
   io.observe(canvas);
-  const ro = new ResizeObserver(resize);
+  // It also reports once at the start. Cutting everything again at the same size would undo the warming up.
+  const ro = new ResizeObserver(() => {
+    const box = canvas.parentElement!.getBoundingClientRect();
+    if (box.width !== view.W || box.height !== view.H) resize();
+  });
   ro.observe(canvas.parentElement!);
   const shown = () => !document.hidden && wake();
   document.addEventListener("visibilitychange", shown);
@@ -371,15 +383,37 @@ export function openRoom({ canvas, tone, fov = 26, distance = 13, height = 0.35,
       steps.add(f);
       return () => steps.delete(f);
     },
+    /** Runs when the room scrolls out of sight and stops drawing. */
+    sleep: (f: () => void) => void sleeps.add(f),
     /** Runs whenever the canvas changes size, and once now. */
     fit(f: () => void) {
+      // The first one has to know the real size, or a phone starts out by building the wide version.
+      if (view.W === 1) measure();
       sized.add(f);
       f();
     },
     /** One frame on demand, for reduced motion. */
     draw: () => draw(0),
-    /** Compiles everything before it is shown, so the first scroll doesn’t stutter. */
-    warm: () => renderer.compileAsync(scene, camera),
+    /**
+     * Compiles everything and draws it once, seen or not, before it is shown. A graphics card takes in a shape or a
+     * picture the first time it is drawn, and in the middle of a scroll that costs frames.
+     */
+    async warm() {
+      await renderer.compileAsync(scene, camera);
+      if (dead) return;
+      const culled: THREE.Object3D[] = [];
+      scene.traverse((n) => {
+        if (!n.frustumCulled) return;
+        n.frustumCulled = false;
+        culled.push(n);
+      });
+      warming.on = true;
+      draw(0);
+      warming.on = false;
+      for (const n of culled) n.frustumCulled = true;
+    },
+    /** True during that one drawing, when nothing should hide. */
+    warming,
     start: wake,
     destroy() {
       dead = true;

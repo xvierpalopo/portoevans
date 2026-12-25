@@ -36,6 +36,11 @@ export function Arrivals() {
       for (const { isIntersecting, target, boundingClientRect } of entries) {
         if (!isIntersecting) continue;
         io.unobserve(target);
+        // Faster than anyone can read: no fading either, or a quick thumb sees empty bands.
+        if (performance.now() - at < 120 && speed > 3.2) {
+          target.removeAttribute("data-wait");
+          continue;
+        }
         const heavy = target.matches(HEAVY) || target.firstElementChild?.matches(HEAVY);
         const way = boundingClientRect.top < 0 ? -1 : 1;
         target.animate([{ opacity: 0, transform: `translate3d(0, ${way * (heavy ? 72 : 34)}px, 0) scale(${heavy ? 0.965 : 1})` }, { opacity: 1, transform: "none" }], {

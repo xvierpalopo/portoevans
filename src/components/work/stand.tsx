@@ -20,7 +20,7 @@ export function Stand({ make, tone, alt, tables, className = "", children }: { m
     let stop = () => {};
     void hold(import("./stand-engine")).catch(() => {});
     const io = new IntersectionObserver(
-      async ([entry]) => {
+      ([entry]) => void hold((async () => {
         if (!entry?.isIntersecting) return;
         io.disconnect();
         try {
@@ -33,8 +33,8 @@ export function Stand({ make, tone, alt, tables, className = "", children }: { m
         } catch (error) {
           console.info("This one stays flat on this device.", error);
         }
-      },
-      { rootMargin: "90% 0px" },
+      })()),
+      { rootMargin: "300% 0px" },
     );
     io.observe(box.current!);
     return () => {

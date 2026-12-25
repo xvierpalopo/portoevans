@@ -39,7 +39,7 @@ export function Turn({ lost, gap, gapWhy, won, years }: { lost: Both; gap: Both;
 
     const plain = () => {
       const { top, height } = el.getBoundingClientRect();
-      const p = still ? 1 : -top / (height - window.innerHeight);
+      const p = still ? 1 : -top / (height - pin.current!.offsetHeight);
       el.style.setProperty("--t", Math.min(1, Math.max(0, (p - 0.15) / 0.7)).toFixed(4));
       setStep(stepAt(p));
     };
@@ -76,7 +76,7 @@ export function Turn({ lost, gap, gapWhy, won, years }: { lost: Both; gap: Both;
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         io.disconnect();
-        void open();
+        void hold(open());
       },
       { rootMargin: "100% 0px" },
     );

@@ -497,7 +497,10 @@ export async function mountScale({ canvas, pin, words, loads, credits, lang, sti
       const free = view.H / 2 - (bottom + 14) - floor * view.px;
       from.s = Math.min((view.w * 0.93) / span, free / view.px / height);
       from.x = to.x = 0;
-      to.s = Math.min((view.w * 0.95) / span, 0.86);
+      // Under the longest line of words, also on a short phone. The beam needs a little more when it tips.
+      const say = pin.querySelector<HTMLElement>(".weigh-say")!;
+      const under = view.H / 2 - (say.offsetTop + say.offsetHeight) - floor * view.px;
+      to.s = Math.min((view.w * 0.95) / span, 0.86, under / view.px / (height + 0.2));
     }
     from.s = Math.max(from.s, 0.4);
   });
@@ -754,9 +757,10 @@ export async function mountScale({ canvas, pin, words, loads, credits, lang, sti
   });
 
   set(still ? 6 : 0);
+  // Cut to size first, then warm up: the other way round, everything is new again.
+  room.resize();
   await room.warm().catch(() => {});
   if (!still) room.start();
-  room.resize();
 
   return {
     set,

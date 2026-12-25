@@ -425,9 +425,10 @@ export async function mountLetters({ canvas, track, pin, years, still, stepAt, o
     now!.material.opacity = smoothstep(p, 0.6, 0.84) * (view.wide ? 0.42 : 0.28);
     now!.visible = now!.material.opacity > 0.01;
   });
+  // Cut to size first, then warm up: the other way round, everything is new again.
+  room.resize();
   await room.warm().catch(() => {});
   if (!still) room.start();
-  room.resize();
 
   return {
     destroy() {

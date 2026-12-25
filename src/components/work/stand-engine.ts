@@ -187,6 +187,7 @@ export async function mountStand({ canvas, tone, name, tables = [], still }: { c
   window.addEventListener("grade", swap);
   colours?.look(0);
   // The first picture is ready before anything shows, so scrolling doesn’t stutter.
+  await thing.loaded;
   await room.warm();
   if (still) room.draw();
   else room.start();

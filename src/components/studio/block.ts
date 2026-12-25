@@ -60,7 +60,7 @@ export class FilmBlock {
 
   constructor(
     private src: { video: string; poster: string },
-    onPoster: () => void,
+    private onPoster: () => void,
   ) {
     [this.tiny.width, this.tiny.height] = GLOW;
     this.pen = this.tiny.getContext("2d")!;
@@ -96,22 +96,8 @@ export class FilmBlock {
     this.front.castShadow = true;
     this.root.add(this.body, this.front);
 
-    const poster = new Image();
-    poster.decoding = "async";
-    poster.src = src.poster;
-    void poster.decode().then(
-      () => {
-        if (this.ready) return;
-        this.picture.image = poster;
-        this.picture.needsUpdate = true;
-        this.bleed(poster);
-        onPoster();
-      },
-      () => {},
-    );
-
     const v = (this.video = document.createElement("video"));
-    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "none", poster: src.poster });
+    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "none" });
     for (const name of ["muted", "playsinline", "webkit-playsinline"]) v.setAttribute(name, "");
     v.setAttribute("aria-hidden", "true");
     v.tabIndex = -1;
@@ -119,8 +105,27 @@ export class FilmBlock {
     v.style.cssText = "position:absolute;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none";
   }
 
+  /** The still that is there before the film. Every film has two shapes, and only the one in use is downloaded. */
+  loaded?: Promise<void>;
+  private async still() {
+    const poster = new Image();
+    poster.decoding = "async";
+    poster.src = this.video.poster = this.src.poster;
+    try {
+      await poster.decode();
+    } catch {
+      return;
+    }
+    if (this.ready) return;
+    this.picture.image = poster;
+    this.picture.needsUpdate = true;
+    this.bleed(poster);
+    this.onPoster();
+  }
+
   /** Cuts the block to size. Corners stay round at any size, so this makes new geometry instead of scaling. */
   size(w: number, h: number, depth = 0.17) {
+    this.loaded ??= this.still();
     if (Math.abs(w - this.w) < 0.002 && Math.abs(h - this.h) < 0.002) return;
     this.w = w;
     this.h = h;
@@ -171,11 +176,15 @@ export class FilmBlock {
     this.video.pause();
   }
 
-  /** Once per frame: takes a new picture from the video if there is one. `lit` is how far the lamp is up. */
-  step(dt: number, lit: number) {
+  /**
+   * Once per frame: takes a new picture from the video if there is one. `lit` is how far the lamp is up. While it is
+   * `moving` past, it keeps the picture it has: nobody can tell, and a phone keeps its frames. The very first picture
+   * is the expensive one, so that also waits until the page itself is `calm`.
+   */
+  step(dt: number, lit: number, moving = false, calm = true) {
     this.on.value = lit;
     const v = this.video;
-    if (!this.wanted || v.readyState < 2 || v.currentTime === this.seen) return;
+    if (moving || !(this.ready || calm) || !this.wanted || v.readyState < 2 || v.currentTime === this.seen) return;
     this.seen = v.currentTime;
     if (!this.ready) {
       this.ready = true;

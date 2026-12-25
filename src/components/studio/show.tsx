@@ -41,13 +41,12 @@ export function Show({ items, see, label }: { items: Item[]; see: Both; label: B
         console.info("The studio stays closed on this device.", error);
       }
     };
-    // The code comes along with the page. The films and the scene wait until the visitor is on the way down.
-    void hold(import("./show-engine")).catch(() => {});
+    // Right under the first screen, so on Home it is ready before anyone gets in. Built during a scroll, it would stutter.
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         io.disconnect();
-        void start();
+        void hold(start());
       },
       { rootMargin: "150% 0px" },
     );

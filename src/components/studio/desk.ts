@@ -495,6 +495,8 @@ export async function mountDesk({ canvas, pin, words, foot, pieces, still, onPic
     for (const b of bodies) pose(b);
   });
 
+  // Cut to size first, then warm up: the other way round, everything is new again.
+  room.resize();
   await room.warm().catch(() => {});
   if (still) room.draw();
   else {
@@ -509,7 +511,6 @@ export async function mountDesk({ canvas, pin, words, foot, pieces, still, onPic
     }
     room.start();
   }
-  room.resize();
 
   return {
     tidy() {

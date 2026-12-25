@@ -21,14 +21,17 @@ export function Scrub() {
     const draw = () => {
       frame = 0;
       const h = window.innerHeight;
+      // Everything is measured first and written after, so the browser works out the layout once per frame.
+      const put: [HTMLElement, string][] = [];
       for (const el of list) {
         const { top, height } = el.getBoundingClientRect();
         if (top > h * 1.5 || top + height < -h / 2) continue;
         const mode = el.dataset.scrub;
         const hold = mode === "cover" ? 0 : Math.max(1, height - (el.firstElementChild as HTMLElement).offsetHeight);
         const p = mode === "pin" ? -top / hold : mode === "dive" ? (h - top) / (h + hold) : (h - top) / (h + height);
-        el.style.setProperty("--p", Math.min(1, Math.max(0, p)).toFixed(4));
+        put.push([el, Math.min(1, Math.max(0, p)).toFixed(4)]);
       }
+      for (const [el, p] of put) el.style.setProperty("--p", p);
     };
     const ask = () => void (frame ||= requestAnimationFrame(draw));
     draw();

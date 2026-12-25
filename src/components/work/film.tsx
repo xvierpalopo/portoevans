@@ -14,6 +14,8 @@ type Shapes = Pick<Recording, "wide" | "tall">;
 export function Reel({ film, on, near = on, eager }: { film: Shapes; on: boolean; near?: boolean; eager?: boolean }) {
   const phone = useMedia(PHONE);
   const reduced = useMedia(REDUCED);
+  /** False in the first HTML, which can’t know the screen yet and would send phones the wide film. */
+  const awake = useMedia("all");
   const player = useRef<HTMLVideoElement>(null);
   const [live, setLive] = useState(false);
   const { video, poster } = phone ? film.tall : film.wide;
@@ -23,7 +25,7 @@ export function Reel({ film, on, near = on, eager }: { film: Shapes; on: boolean
     if (!el) return;
     if (on && !reduced) void el.play().catch(() => {});
     else el.pause();
-  }, [on, near, reduced, video]);
+  }, [on, near, awake, reduced, video]);
 
   return (
     <span className="reel" data-one={film.tall.poster === film.wide.poster || undefined}>
@@ -32,7 +34,7 @@ export function Reel({ film, on, near = on, eager }: { film: Shapes; on: boolean
         {/* A plain img, because next/image has no art direction. */}
         <img src={film.wide.poster} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
       </picture>
-      {near && !reduced ? <video key={video} ref={player} src={video} poster={poster} muted loop playsInline preload="metadata" tabIndex={-1} data-live={live || undefined} onPlaying={() => setLive(true)} /> : null}
+      {near && awake && !reduced ? <video key={video} ref={player} src={video} poster={poster} muted loop playsInline preload="metadata" tabIndex={-1} data-live={live || undefined} onPlaying={() => setLive(true)} /> : null}
     </span>
   );
 }

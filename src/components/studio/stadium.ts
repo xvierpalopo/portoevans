@@ -20,7 +20,7 @@ export function stadium(onReady: () => void): Thing {
   const time = { value: 0 };
   let gone = false;
 
-  void (async () => {
+  const loaded = (async () => {
     const [info, data] = await Promise.all([
       fetch("/assets/rekaman/titiket-seats.json").then((r) => r.json() as Promise<Seats>),
       fetch("/assets/rekaman/titiket-seats.bin").then((r) => r.arrayBuffer()),
@@ -81,6 +81,7 @@ export function stadium(onReady: () => void): Thing {
   return {
     root,
     shadow: [2.6, 2.6],
+    loaded,
     act({ t }) {
       time.value = t;
     },

@@ -233,13 +233,20 @@ export async function mountShow({ canvas, track, pin, acts, doors, still, onAct 
 
   // ---- every frame ----
   const p = new THREE.Vector3();
+  /** How long the page has been standing still. */
+  let quiet = 0;
+  let before = 0;
   const stop = room.each((dt, t) => {
-    at.to = rest(raw());
+    const page = raw();
+    quiet = Math.abs(page - before) < 0.0004 ? quiet + dt : 0;
+    before = page;
+    at.to = rest(page);
     if (still) at.set(Math.round(at.to));
     else at.step(dt || 1e-6);
     if (!held && !still) pull.step(dt || 1e-6);
     const x = at.x + pull.x;
     const lead = clamp(Math.round(x), 0, N - 1);
+    const moving = held || Math.abs(at.v) + Math.abs(pull.v) > 0.3;
     const a = clamp(Math.floor(x), 0, N - 1);
     const b = Math.min(a + 1, N - 1);
     const f = clamp(x - a, 0, 1);
@@ -256,15 +263,15 @@ export async function mountShow({ canvas, track, pin, acts, doors, still, onAct 
     }
     for (const s of sets) {
       const d = s.i - x;
-      const near = Math.abs(d) < 1.35;
+      const near = room.warming.on || Math.abs(d) < 1.35;
       s.root.visible = s.wall.visible = near;
-      if (Math.abs(d) < 0.75 && !still) s.film.play(pin);
-      else s.film.pause();
+      if (Math.abs(d) >= 0.75 || still) s.film.pause();
+      else if (!moving) s.film.play(pin);
       if (!near) continue;
       const far = Math.min(Math.abs(d), 1.4);
       s.lit += (1 - smoothstep(far, 0.15, 0.75) - s.lit) * (1 - Math.exp(-dt * 9));
       if (still) s.lit = far < 0.5 ? 1 : 0;
-      s.film.step(dt, 0.12 + 0.88 * s.lit);
+      s.film.step(dt, 0.12 + 0.88 * s.lit, moving, quiet > 0.12);
       const me = s.i === lead ? 1 : 0;
       s.lean.x.to = me * room.look.x.x;
       s.lean.y.to = me * room.look.y.x;
@@ -324,10 +331,13 @@ export async function mountShow({ canvas, track, pin, acts, doors, still, onAct 
       }
     }
   });
+  room.sleep(() => sets.forEach((s) => s.film.pause()));
+  await Promise.all(sets.flatMap((s) => [s.thing?.loaded, s.film.loaded]));
+  // Cut to size first, then warm up: the other way round, everything is new again.
+  room.resize();
   await room.warm().catch(() => {});
   if (still) window.addEventListener("scroll", room.draw, { passive: true });
   else room.start();
-  room.resize();
 
   return {
     go,
