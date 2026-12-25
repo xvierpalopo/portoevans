@@ -1,3 +1,5 @@
+import { statSync } from "node:fs";
+import { join } from "node:path";
 import { z } from "zod";
 import dugong from "../../public/assets/rekaman/bahasa-dugong.json";
 import lumi from "../../public/assets/rekaman/lumi-lite.json";
@@ -21,10 +23,12 @@ export type Recording = z.infer<typeof recording>;
 
 type Moments = { moments: { at: number; tall?: number; id: string; en: string }[] };
 const at = (slug: string) => `/assets/rekaman/${slug}`;
+/** A new cut keeps its name, so its size goes into the address. Otherwise browsers show the old one for up to a day. */
+const fresh = (path: string) => `${path}?v=${statSync(join(process.cwd(), "public", path)).size.toString(36)}`;
 /** The film as it was delivered: two cuts, two posters and what happens when. */
 const take = (slug: string, { moments }: Moments, stills: unknown[] = []) => ({
-  wide: { video: `${at(slug)}-wide.mp4`, poster: `${at(slug)}-wide.webp` },
-  tall: { video: `${at(slug)}-tall.mp4`, poster: `${at(slug)}-tall.webp` },
+  wide: { video: fresh(`${at(slug)}-wide.mp4`), poster: fresh(`${at(slug)}-wide.webp`) },
+  tall: { video: fresh(`${at(slug)}-tall.mp4`), poster: fresh(`${at(slug)}-tall.webp`) },
   moments,
   stills,
 });
@@ -53,6 +57,6 @@ export const recordings: Partial<Record<string, Recording>> = z.record(z.string(
     still("titiket", 3, { id: "Pemandangan ke panggung dari kategori 3 saat senja, dengan skor 74", en: "View of the stage from category 3 at golden hour, with a score of 74" }, { id: "Dari kategori 3. Skornya 74.", en: "From category 3. It scores 74." }),
     still("titiket", 4, { id: "Pemandangan dari samping belakang panggung, dengan skor 41", en: "View from beside and behind the stage, with a score of 41" }, { id: "Dari samping panggung. Skornya 41.", en: "From beside the stage. It scores 41." }),
     still("titiket", 2, { id: "Daftar baris dan nomor kursi di kategori 3", en: "Rows and seat numbers in category 3" }, { id: "Pilih baris, lalu nomor kursinya.", en: "Pick the row, then the seat." }),
-    still("titiket", 5, { id: "Pemandangan ke layar bioskop dari baris F, dengan skor 97", en: "View of a cinema screen from row F, with a score of 97" }, { id: "Versi bioskop, dari baris F.", en: "The cinema version, from row F." }),
+    still("titiket", 5, { id: "Trailer film di layar bioskop, dilihat dari baris F dengan skor 97", en: "A film trailer on the cinema screen, seen from row F with a score of 97" }, { id: "Versi bioskop dari baris F, dengan trailernya.", en: "The cinema version from row F, trailer included." }),
   ]),
 });

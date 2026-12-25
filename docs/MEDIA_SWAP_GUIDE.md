@@ -29,4 +29,4 @@ Lima produk punya film di `public/assets/rekaman/`, diatur di `src/content/recor
 - `<nama>-wide.webp` dan `<nama>-tall.webp`, persis bingkai pertama filmnya.
 - `<nama>.json`, asal rekaman dan keterangan tiap bagian dalam dua bahasa.
 
-Untuk mengganti film, timpa kelima file itu dengan nama yang sama. Pakai H.264, tanpa suara, 12 sampai 18 detik, dan akhir yang menyambung ke awal. Pakai data contoh, jangan jadwal atau nama asli.
+Untuk mengganti film, timpa kelima file itu dengan nama yang sama. Alamatnya mendapat versi baru sendiri saat build, jadi pengunjung lama tidak melihat film yang sudah diganti. Pakai H.264, tanpa suara, 12 sampai 18 detik, dan akhir yang menyambung ke awal. Pakai data contoh, jangan jadwal atau nama asli.
