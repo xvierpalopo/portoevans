@@ -96,7 +96,7 @@ export const roll = z
         prints: [
           { src: "/assets/people/nlc-2024.webp", width: 1800, height: 1350, tint: "#5D5B4C", top: 0.15, tall: 0.68, layer: 1, alt: { id: "Tiga pelajar berbaju hijau di bingkai foto bertuliskan Schematics NLC 2024", en: "Three students in green behind a photo frame that says Schematics NLC 2024" }, caption: { id: "Schematics NLC 2024", en: "Schematics NLC 2024" } },
           { ...youthCup, tint: "#564A41", top: 0.15, tall: 0.68, layer: 0 },
-          { src: "/assets/people/escapers-2024.webp", width: 1350, height: 1800, tint: "#645E57", top: 0.02, tall: 0.94, layer: 1, alt: { id: "Enam pemain Escapers dengan jersey hitam di lobi BINUS Malang", en: "Six Escapers players in black jerseys in the BINUS Malang lobby" }, caption: { id: "Escapers, Youth Cup 2024", en: "Escapers, Youth Cup 2024" } },
+          { src: "/assets/people/spartan-byc-2024.webp", width: 1350, height: 1800, tint: "#645E57", top: 0.02, tall: 0.94, layer: 1, alt: { id: "Enam pemain berjersey hitam di lobi BINUS Malang", en: "Six players in black jerseys in the BINUS Malang lobby" }, caption: { id: "Spartan, BYC 2024", en: "Spartan, BYC 2024" } },
         ],
       },
     ],

@@ -151,7 +151,7 @@ export const dblTeam = photo.parse({
 });
 
 export const dblTrophy = photo.parse({ src: "/assets/photos/dbl-2025-trophy.webp", width: 1350, height: 1800, alt: { id: "Piala akrilik DBL Dance Competition dengan plakat Champion, East Java South", en: "The acrylic DBL Dance Competition trophy with a plate that says Champion, East Java South" }, caption: { id: "Pialanya, Champion East Java–South.", en: "The trophy, East Java–South champions." } });
-/** Everyone who won something that day. Escapers are the ones in black. */
+/** Everyone who won something that day. Evans’ team is the one in black. */
 export const youthCup = photo.parse({
   src: "/assets/people/youth-cup-2024-podium.webp",
   width: 1800,
@@ -263,9 +263,9 @@ export const results = z
       rank: ranks.third,
       event: "Binusian Gaming Youth Cup",
       what: { id: "Mobile Legends se-Jawa Timur, BINUS Malang", en: "Mobile Legends, East Java-wide, BINUS Malang" },
-      detail: { id: "24 tim. Kami main sebagai Escapers.", en: "24 teams. We played as Escapers." },
+      detail: { id: "24 tim. Kami main sebagai Spartan.", en: "24 teams. We played as Spartan." },
       kind: "esports",
-      photos: [youthCup, { src: "/assets/people/escapers-2024.webp", width: 1350, height: 1800, alt: { id: "Enam pemain Escapers dengan jersey hitam di lobi BINUS Malang", en: "Six Escapers players in black jerseys in the BINUS Malang lobby" }, caption: { id: "Escapers, Binusian Gaming Youth Cup 2024.", en: "Escapers, Binusian Gaming Youth Cup 2024." } }],
+      photos: [youthCup, { src: "/assets/people/spartan-byc-2024.webp", width: 1350, height: 1800, alt: { id: "Enam pemain berjersey hitam di lobi BINUS Malang", en: "Six players in black jerseys in the BINUS Malang lobby" }, caption: { id: "Spartan, BYC 2024.", en: "Spartan, BYC 2024." } }],
     },
     {
       when: { id: "Desember 2023", en: "December 2023" },
