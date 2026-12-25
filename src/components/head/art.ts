@@ -174,6 +174,8 @@ export class Figure {
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.z = z;
     mesh.frustumCulled = false;
+    // The order is part of the drawing. Left to distance, a small tilt puts the belly in front of the face.
+    mesh.renderOrder = Object.keys(this.parts).length + 1;
     this.parts[name] = mesh;
     return mesh;
   }

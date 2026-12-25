@@ -261,6 +261,7 @@ export function toolmate(kit: Kit): Thing {
   const maps: Record<string, THREE.Texture> = {};
   for (const name of Object.keys(cast.layers)) maps[name] = canvasTexture(Object.assign(document.createElement("canvas"), { width: 2, height: 2 }));
   const sheet = new THREE.Mesh(new THREE.PlaneGeometry(cast.size * unit, cast.size * unit), artMaterial(maps.idle!));
+  sheet.renderOrder = 1;
   root.add(sheet);
   let drawn = 0;
   return {
@@ -577,7 +578,7 @@ function artfest(kit: Kit): Thing {
     video.addEventListener("playing", () => {
       material.emissiveMap = texture;
     }, { once: true });
-    start();
+    // `rest` starts it once the scene is up. Its megabyte shouldn’t race with what the first screen needs.
     // If autoplay was refused, the first touch is permission enough.
     window.addEventListener("pointerup", start, { once: true });
   }
