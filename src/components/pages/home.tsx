@@ -11,6 +11,7 @@ import { YELLOW, copy, objects } from "@/content/objects";
 import { recordings } from "@/content/recordings";
 import { story } from "@/content/story";
 import { workBySlug } from "@/content/work";
+import { hidden } from "@/lib/routes";
 import { Results } from "./results";
 import "./home.css";
 
@@ -104,26 +105,28 @@ export const Home = () => (
         </div>
       </section>
 
-      <Lit tone="story" lamp={["78%", "-6%"]} className="origin">
-        <div className="wrap origin-grid">
-          <h2 className="h0">
-            <T v={home.story.title} />
-          </h2>
-          <Block className="origin-photo" data-screen>
-            <Photo {...story.photo} sizes="(max-width: 760px) 100vw, 34vw" />
-          </Block>
-          <div className="prose">
-            {home.story.text.map((p) => (
-              <p key={p.en}>
-                <T v={p} />
-              </p>
-            ))}
-            <Go to="story" className="btn btn-key">
-              <T v={home.story.link} />
-            </Go>
+      {hidden.has("story") ? null : (
+        <Lit tone="story" lamp={["78%", "-6%"]} className="origin">
+          <div className="wrap origin-grid">
+            <h2 className="h0">
+              <T v={home.story.title} />
+            </h2>
+            <Block className="origin-photo" data-screen>
+              <Photo {...story.photo} sizes="(max-width: 760px) 100vw, 34vw" />
+            </Block>
+            <div className="prose">
+              {home.story.text.map((p) => (
+                <p key={p.en}>
+                  <T v={p} />
+                </p>
+              ))}
+              <Go to="story" className="btn btn-key">
+                <T v={home.story.link} />
+              </Go>
+            </div>
           </div>
-        </div>
-      </Lit>
+        </Lit>
+      )}
 
       <section className="white">
         <div className="wrap campus">

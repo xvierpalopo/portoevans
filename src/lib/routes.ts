@@ -12,6 +12,12 @@ const paths = {
 export type Place = keyof typeof paths;
 export const places = Object.keys(paths) as Place[];
 
+/**
+ * Pages that are finished but not shown. Nothing links to them and the sitemap leaves them out.
+ * To bring Cerita back: empty this set and drop the underscore from `app/(id)/_cerita` and `app/(en)/en/_story`.
+ */
+export const hidden: ReadonlySet<Place> = new Set<Place>(["story"]);
+
 export const pathFor = (to: Place, lang: Lang, slug?: string) => paths[to][lang] + (slug ? `/${slug}` : "");
 
 /** The same page in the other language. */

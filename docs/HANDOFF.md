@@ -10,10 +10,10 @@ Status 25 Desember 2026: `redesign-v2` berisi situs lengkap dalam dua bahasa, ta
 
 | Indonesia | Inggris | Isi |
 | --- | --- | --- |
-| `/` | `/en` | Layar pertama, lima karya di studio 3D, Through The Clock, galeri 20 foto, lomba, cerita, jurusan, kontak |
+| `/` | `/en` | Layar pertama, lima karya di studio 3D, Through The Clock, galeri 20 foto, lomba, jurusan, kontak |
 | `/karya`, `/karya/[slug]` | `/en/work`, `/en/work/[slug]` | Katalog dan sembilan karya, masing-masing dengan susunannya sendiri |
 | `/esports` | `/en/esports` | “Spartan” dibalik jadi “Natraps”, dua final Kosayu Olympic League, turnamen dan lomba lain |
-| `/cerita` | `/en/story` | Satu perjalanan: Palopo, Malang, Depok |
+| `/cerita` | `/en/story` | Disembunyikan dulu, termasuk bagiannya di halaman depan. Cara membukanya lagi ada di `hidden`, `src/lib/routes.ts` |
 | `/jurusan` | `/en/degree` | S1 Kecerdasan Artifisial dan S1 Ilmu Komputer di atas satu timbangan |
 | `/alat` | `/en/tools` | Perangkat dan aplikasi, bisa diambil dan dilempar di atas meja |
 

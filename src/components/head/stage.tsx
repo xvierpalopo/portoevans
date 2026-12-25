@@ -6,6 +6,7 @@ import { Arrow } from "@/components/media";
 import { Go, Out, useSite } from "@/components/site";
 import type { HeroCopy, HeroObject } from "@/content/objects";
 import { hold } from "@/lib/ready";
+import { hidden } from "@/lib/routes";
 import { REDUCED } from "@/lib/use-media";
 import { usePager } from "./pager";
 import type { Mode, Scene } from "./scene";
@@ -185,16 +186,20 @@ export function Stage({ objects, copy, ground, next }: Props) {
               <p className="lead">{thing.line[lang]}</p>
               <p>{thing.detail[lang]}</p>
             </div>
-            <div className="panel-do">
-              <Go className="btn" to={thing.page.to} slug={thing.page.slug} spot={() => scene.current?.spot()}>
-                {thing.page.label[lang]}
-              </Go>
-              {thing.link ? (
-                <Out className="btn btn-line" href={thing.link.href}>
-                  {thing.link.label[lang]}
-                </Out>
-              ) : null}
-            </div>
+            {thing.link || !hidden.has(thing.page.to) ? (
+              <div className="panel-do">
+                {hidden.has(thing.page.to) ? null : (
+                  <Go className="btn" to={thing.page.to} slug={thing.page.slug} spot={() => scene.current?.spot()}>
+                    {thing.page.label[lang]}
+                  </Go>
+                )}
+                {thing.link ? (
+                  <Out className="btn btn-line" href={thing.link.href}>
+                    {thing.link.label[lang]}
+                  </Out>
+                ) : null}
+              </div>
+            ) : null}
           </div>
           <div className="panel-nav">
             <button type="button" className="btn btn-line btn-round" aria-label={copy.previous[lang]} onClick={() => pager.go(-1)}>

@@ -5,7 +5,7 @@ import { SiteProvider } from "@/components/site";
 import type { Both, Lang } from "@/content/both";
 import { YELLOW, copy } from "@/content/objects";
 import { site } from "@/content/site";
-import { pathFor, type Place } from "@/lib/routes";
+import { hidden, pathFor, type Place } from "@/lib/routes";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 import "./pages.css";
@@ -42,7 +42,7 @@ export const Shell = ({ lang, lost, children }: { lang: Lang; lost?: boolean; ch
   // Named here, so React keeps the whole page in a page change and not only the parts it tracks.
   <html lang={lang} className={interTight.variable} style={{ viewTransitionName: "root" }}>
     <body>
-      <SiteProvider first={lang} lost={lost} nav={site.nav} links={site.links} email={site.email} words={{ menu, close, outside, play, pause, wait, slow, retry, back, missing, broken, sound: copy.sound }}>
+      <SiteProvider first={lang} lost={lost} nav={site.nav.filter(({ to }) => !hidden.has(to))} links={site.links} email={site.email} words={{ menu, close, outside, play, pause, wait, slow, retry, back, missing, broken, sound: copy.sound }}>
         {children}
       </SiteProvider>
     </body>

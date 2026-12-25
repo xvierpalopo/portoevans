@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { site } from "@/content/site";
+import { hidden } from "@/lib/routes";
 import { Lit } from "./lit";
 import { Go, Out, T } from "./site";
 
@@ -29,7 +30,7 @@ export const Footer = () => (
         <Go to="home">
           <T v={site.home} />
         </Go>
-        {site.nav.map(({ to, label }) => (
+        {site.nav.filter(({ to }) => !hidden.has(to)).map(({ to, label }) => (
           <Go key={to} to={to}>
             <T v={label} />
           </Go>
