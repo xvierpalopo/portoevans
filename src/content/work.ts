@@ -240,7 +240,7 @@ export const works = z.array(downloadable).length(9).parse([
     photos: [
       { src: "/assets/photos/artfest-2025-stage.webp", width: 1179, height: 2096, alt: { id: "Panggung Artfest 2025 dengan lampu sorot menyala, sebelum penonton masuk", en: "The Artfest 2025 stage with its lights on, before the audience came in" }, caption: { id: "Panggungnya, 25 April 2025.", en: "The stage, 25 April 2025." } },
       { src: "/assets/people/artfest-2025-stage-selfie.webp", width: 1350, height: 1800, alt: { id: "Swafoto tim Artfest di depan layar Through The Clock", en: "Artfest crew selfie in front of the Through The Clock screen" }, caption: { id: "Judul yang sama di layar panggung, 26 April 2025.", en: "The same title on the stage screen, 26 April 2025." } },
-      { src: "/assets/people/artfest-2025-crew.webp", width: 1350, height: 1800, alt: { id: "Lima orang berkaus Artfest 2025 bersandar di pagar panggung", en: "Five people in Artfest 2025 shirts leaning on a stage barrier" }, caption: { id: "Di balik pagar, malam yang sama.", en: "Behind the barrier, the same night." } },
+      { src: "/assets/people/artfest-2025-crew.webp", width: 1350, height: 1800, alt: { id: "Lima orang berkaus Artfest 2025 bersandar di pagar panggung", en: "Five people in Artfest 2025 shirts leaning on a stage barrier" }, caption: { id: "Penghuni asli FOH AF 2025.", en: "The real residents of FOH, AF 2025." } },
     ],
   },
   {

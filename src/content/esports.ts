@@ -133,14 +133,31 @@ export const medspin = photo.parse({
   width: 1200,
   height: 1800,
   alt: { id: "Tiga orang bergaya di layar photobooth dengan tirai merah", en: "Three people pulling faces on a photo booth screen, red curtain behind them" },
-  caption: { id: "Saya, Alula, dan Carlene. Tim MEDSPIN 2025.", en: "Alula, Carlene and me, the MEDSPIN 2025 team." },
+  caption: { id: "Tim MEDSPIN 2025: Alula, Carlene, dan saya.", en: "Team MEDSPIN 2025: Alula, Carlene and me." },
+});
+export const medspinPoster = photo.parse({
+  src: "/assets/photos/medspin-2025-poster.webp",
+  width: 1273,
+  height: 1800,
+  alt: { id: "Poster ilustrasi “Jaga Mental, Lawan PCOS” berisi definisi, gejala, dan langkah SIAP", en: "Illustrated poster in Indonesian about PCOS and mental health, with symptoms and four steps to cope" },
+  caption: { id: "Poster PCOS buatan kami bertiga", en: "The PCOS poster the three of us made" },
 });
 export const dblTeam = photo.parse({
   src: "/assets/people/dbl-2025-props-team.webp",
   width: 1350,
   height: 1800,
   alt: { id: "Tim berjersey merah marun di sekitar properti burung merah bertuliskan DBL", en: "A crew in maroon jerseys around a tall red bird prop with DBL on it" },
-  caption: { id: "Tim dan properti burungnya di DBL 2025. Saya yang berdiri paling atas, sebelah kiri.", en: "The crew and the bird we built for DBL 2025. I’m the one standing at the top left." },
+  caption: { id: "Team Prop DBL Dance 2025. Saya yang berdiri paling atas, sebelah kiri.", en: "The prop team, DBL Dance 2025. I’m the one standing at the top left." },
+});
+
+export const dblTrophy = photo.parse({ src: "/assets/photos/dbl-2025-trophy.webp", width: 1350, height: 1800, alt: { id: "Piala akrilik DBL Dance Competition dengan plakat Champion, East Java South", en: "The acrylic DBL Dance Competition trophy with a plate that says Champion, East Java South" }, caption: { id: "Pialanya, Champion East Java–South.", en: "The trophy, East Java–South champions." } });
+/** Everyone who won something that day. Escapers are the ones in black. */
+export const youthCup = photo.parse({
+  src: "/assets/people/youth-cup-2024-podium.webp",
+  width: 1800,
+  height: 1350,
+  alt: { id: "Semua tim pemenang di panggung Binusian Gaming Youth Cup, menunjuk ke kamera", en: "All the winning teams on the Binusian Gaming Youth Cup stage, pointing at the camera" },
+  caption: { id: "Binusian Gaming Youth Cup 2024", en: "Binusian Gaming Youth Cup 2024" },
 });
 
 /** Every result on the site, newest first. The league’s months come from its broadcasts, IRGL’s from the date in the photo. */
@@ -182,16 +199,25 @@ export const results = z
       what: { id: "Reli informatika nasional, UK Petra Surabaya", en: "National informatics rally, Petra Christian University, Surabaya" },
       detail: { id: "Lebih dari 120 tim. Juara satunya juga teman satu sekolah.", en: "Over 120 teams. First place went to friends from the same school." },
       kind: "other",
-      photos: [{ src: "/assets/people/irgl-2025.webp", width: 1800, height: 1350, alt: { id: "Enam pelajar berbaju olahraga hijau di panggung IRGL, memegang papan juara 1 dan juara 2", en: "Six students in green sports kits on the IRGL stage, holding the first and second place boards" }, caption: { id: "Dua tim satu sekolah, juara 1 dan 2 IRGL 2025.", en: "Two teams from one school, 1st and 2nd at IRGL 2025." } }],
+      photos: [{ src: "/assets/people/irgl-2025.webp", width: 1800, height: 1350, alt: { id: "Enam pelajar berbaju olahraga hijau di panggung IRGL, memegang papan juara 1 dan juara 2", en: "Six students in green sports kits on the IRGL stage, holding the first and second place boards" }, caption: { id: "IRGL 2025.", en: "IRGL 2025." } }],
     },
     {
       when: { id: "Oktober–November 2025", en: "October–November 2025" },
       rank: ranks.semifinalist,
       event: "MEDSPIN 2025",
       what: { id: "Poster publik, FK UNAIR", en: "Public poster competition, Universitas Airlangga medical school" },
-      detail: { id: "Bareng Alula dan Carlene. Posternya soal PCOS.", en: "With Alula and Carlene. Our poster was about PCOS." },
+      detail: { id: "Alula, Carlene, dan saya bikin poster soal PCOS dan kesehatan mental.", en: "Alula, Carlene and I made a poster about PCOS and mental health." },
       kind: "other",
-      photos: [medspin],
+      photos: [medspin, medspinPoster],
+    },
+    {
+      when: { id: "Oktober 2025", en: "October 2025" },
+      rank: ranks.third,
+      event: "Binusian Gaming Tournament",
+      what: { id: "Mobile Legends, BINUS Malang", en: "Mobile Legends, BINUS Malang" },
+      detail: { id: "Turnamen SMA, setahun setelah Youth Cup.", en: "A tournament for high schools, a year after the Youth Cup." },
+      kind: "esports",
+      photos: [{ src: "/assets/people/binusian-tournament.webp", width: 1179, height: 698, alt: { id: "Enam pelajar memegang papan juara 3 Binusian Gaming Tournament", en: "Six students holding the third place board of the Binusian Gaming Tournament" }, caption: { id: "Juara 3 Binusian Gaming Tournament 2025.", en: "3rd place, Binusian Gaming Tournament 2025." } }],
     },
     {
       when: { id: "Oktober 2025", en: "October 2025" },
@@ -200,7 +226,7 @@ export const results = z
       what: { id: "Mobile Legends, Universitas Brawijaya", en: "Mobile Legends, Universitas Brawijaya" },
       detail: { id: "Turnamen regional, 32 tim.", en: "Regional tournament, 32 teams." },
       kind: "esports",
-      photos: [{ src: "/assets/people/stivofest-2025.webp", width: 1179, height: 698, alt: { id: "Delapan orang berpose di panggung Stivofest sambil memegang sertifikat juara dan MVP", en: "Eight people posing at Stivofest with the champion and MVP certificates" }, caption: { id: "Bareng tim, habis juara Stivofest 2025.", en: "With the team after winning Stivofest 2025." } }],
+      photos: [{ src: "/assets/people/stivofest-2025.webp", width: 1179, height: 698, alt: { id: "Delapan orang berpose di panggung Stivofest sambil memegang sertifikat juara dan MVP", en: "Eight people posing at Stivofest with the champion and MVP certificates" }, caption: { id: "Juara 1 Stivofest 2025, UB.", en: "1st place, Stivofest 2025, UB." } }],
     },
     {
       when: { id: "September 2025", en: "September 2025" },
@@ -209,7 +235,7 @@ export const results = z
       what: { id: "Tim dance sekolah, saya ikut bikin propertinya", en: "The school dance team. I helped build the props" },
       detail: { id: "Seri East Java–South, Honda DBL with Kopi Good Day. Yang juara tim dance SMA Kolese Santo Yusup.", en: "The East Java–South series, Honda DBL with Kopi Good Day, won by the SMA Kolese Santo Yusup dance team." },
       kind: "other",
-      photos: [dblTeam, { src: "/assets/photos/dbl-2025-trophy.webp", width: 1350, height: 1800, alt: { id: "Piala akrilik DBL Dance Competition dengan plakat Champion, East Java South", en: "The acrylic DBL Dance Competition trophy with a plate that says Champion, East Java South" }, caption: { id: "Pialanya, East Java–South 2025–2026.", en: "The trophy, East Java–South 2025–2026." } }],
+      photos: [dblTeam, dblTrophy],
     },
     {
       when: { id: "Juni 2025", en: "June 2025" },
@@ -219,8 +245,8 @@ export const results = z
       detail: { id: "Bareng Joycelyne dan Carlene. Posternya soal bioenergi.", en: "With Joycelyne and Carlene. Our poster was about bioenergy." },
       kind: "other",
       photos: [
-        { src: "/assets/people/chemurgy-2025-team.webp", width: 1800, height: 1350, alt: { id: "Tiga orang berswafoto di meja dekat jendela", en: "Three people in a selfie at a table by a window" }, caption: { id: "Timnya, April 2025.", en: "The team, April 2025." } },
-        { src: "/assets/photos/chemurgy-2025-poster.webp", width: 1090, height: 1542, alt: { id: "Poster ilustrasi “Drive the future with bioenergy” dengan mobil merah di SPBU dan ladang tebu", en: "Illustrated poster “Drive the future with bioenergy”, a red car at a fuel station beside sugar cane" }, caption: { id: "Poster yang kami kirim.", en: "The poster we sent in." } },
+        { src: "/assets/people/chemurgy-2025-team.webp", width: 1800, height: 1350, alt: { id: "Tiga orang berswafoto di meja dekat jendela", en: "Three people in a selfie at a table by a window" }, caption: { id: "Tim Chemurgy 2025.", en: "Team Chemurgy 2025." } },
+        { src: "/assets/photos/chemurgy-2025-poster.webp", width: 1090, height: 1542, alt: { id: "Poster ilustrasi “Drive the future with bioenergy” dengan mobil merah di SPBU dan ladang tebu", en: "Illustrated poster “Drive the future with bioenergy”, a red car at a fuel station beside sugar cane" }, caption: { id: "Chemurgy Innovation Summit 2025.", en: "Chemurgy Innovation Summit 2025." } },
       ],
     },
     {
@@ -239,16 +265,7 @@ export const results = z
       what: { id: "Mobile Legends se-Jawa Timur, BINUS Malang", en: "Mobile Legends, East Java-wide, BINUS Malang" },
       detail: { id: "24 tim. Kami main sebagai Escapers.", en: "24 teams. We played as Escapers." },
       kind: "esports",
-      photos: [{ src: "/assets/people/escapers-2024.webp", width: 1350, height: 1800, alt: { id: "Enam pemain Escapers dengan jersey hitam di lobi BINUS Malang", en: "Six Escapers players in black jerseys in the BINUS Malang lobby" }, caption: { id: "Escapers di BINUS Malang, 28 September 2024.", en: "Escapers at BINUS Malang, 28 September 2024." } }],
-    },
-    {
-      when: same("2024"),
-      rank: ranks.third,
-      event: "Binusian Gaming Tournament",
-      what: { id: "Mobile Legends, BINUS Malang", en: "Mobile Legends, BINUS Malang" },
-      detail: { id: "Beda turnamen dari Youth Cup.", en: "A different tournament from the Youth Cup." },
-      kind: "esports",
-      photos: [{ src: "/assets/people/binusian-tournament.webp", width: 1179, height: 698, alt: { id: "Enam pelajar memegang papan juara 3 Binusian Gaming Tournament", en: "Six students holding the third place board of the Binusian Gaming Tournament" }, caption: { id: "Tim kami dengan papan juara 3.", en: "Our team with the third place board." } }],
+      photos: [youthCup, { src: "/assets/people/escapers-2024.webp", width: 1350, height: 1800, alt: { id: "Enam pemain Escapers dengan jersey hitam di lobi BINUS Malang", en: "Six Escapers players in black jerseys in the BINUS Malang lobby" }, caption: { id: "Escapers, Binusian Gaming Youth Cup 2024.", en: "Escapers, Binusian Gaming Youth Cup 2024." } }],
     },
     {
       when: { id: "Desember 2023", en: "December 2023" },

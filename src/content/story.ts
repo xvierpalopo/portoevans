@@ -77,7 +77,7 @@ export const story = z
         { id: "Di 2024 saya juga jadi panitia Kosayu Olympic League, makanya tahun itu saya nggak ikut main Mobile Legends.", en: "In 2024 I also helped run the Kosayu Olympic League, which is why I sat out the Mobile Legends that year." },
       ],
       photos: [
-        { src: "/assets/people/osis-sekbid-3.webp", width: 960, height: 1280, alt: { id: "Delapan anggota Sekbid 3 berseragam PDH hitam, berpose dengan tangan mencakar", en: "Eight section 3 members in black uniform shirts making claw hands" }, caption: { id: "Sekbid 3, lagi pakai PDH.", en: "Section 3, in uniform for once." } },
+        { src: "/assets/people/osis-sekbid-3.webp", width: 960, height: 1280, alt: { id: "Delapan anggota Sekbid 3 berseragam PDH hitam, berpose dengan tangan mencakar", en: "Eight section 3 members in black uniform shirts making claw hands" }, caption: { id: "Sekbid 3 Akt 70.", en: "Section 3, class 70." } },
         { src: "/assets/people/osis-penyegaran-2025.webp", width: 1800, height: 1350, alt: { id: "Sekbid 3 OSIS duduk bersama di depan spanduk Penyegaran 2025", en: "Student council section 3 sitting together in front of the Penyegaran 2025 banner" }, caption: { id: "Penyegaran OSIS, 23 Maret 2025.", en: "The student council retreat, 23 March 2025." } },
         { src: "/assets/people/osis-sekbid-3-prom-night.webp", width: 1280, height: 720, alt: { id: "Delapan anggota Sekbid 3 berpakaian formal di Prom Night", en: "Eight section 3 members in formal wear at Prom Night" }, caption: { id: "Sekbid 3 di Prom Night 2026.", en: "Section 3 at Prom Night 2026." } },
       ],
@@ -91,7 +91,7 @@ export const story = z
       photos: [
         { src: "/assets/people/rektorat-ui-2026.webp", width: 720, height: 1280, alt: { id: "Berjaket kuning UI di depan gedung Rektorat", en: "In the yellow UI jacket in front of the Rektorat building" }, caption: { id: "Rektorat UI, Depok.", en: "The Rektorat, UI Depok." } },
         { src: "/assets/people/pmb-ui-2026.webp", width: 1800, height: 1350, alt: { id: "Mahasiswa baru berkemeja putih berkerumun di aula, satu orang mengangkat buku Mantappu Jiwa", en: "New students in white shirts crowded together in a hall, one of them holding up Mantappu Jiwa" }, caption: { id: "PMB UI, waktu Jerome Polin datang.", en: "New student days at UI, when Jerome Polin came by." } },
-        { src: "/assets/people/oh-fasilkom-2026-staff.webp", width: 1350, height: 1800, alt: { id: "Empat belas staf OH Fasilkom UI 2026 di depan layar Welcoming Staff", en: "Fourteen OH Fasilkom UI 2026 staff in front of the Welcoming Staff screen" }, caption: { id: "Bareng staf OH Fasilkom UI 2026.", en: "With the OH Fasilkom UI 2026 staff." } },
+        { src: "/assets/people/oh-fasilkom-2026-staff.webp", width: 1350, height: 1800, alt: { id: "Empat belas staf OH Fasilkom UI 2026 di depan layar Welcoming Staff", en: "Fourteen OH Fasilkom UI 2026 staff in front of the Welcoming Staff screen" }, caption: { id: "Staf OH Fasilkom 2026.", en: "OH Fasilkom 2026 staff." } },
       ],
     },
   });
