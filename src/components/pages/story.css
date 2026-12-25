@@ -87,7 +87,8 @@
 }
 .leg {
   position: relative;
-  height: 250lvh;
+  /* One long breath between two cities, not a journey of its own. */
+  height: 165lvh;
 }
 .leg-stage {
   position: sticky;
@@ -393,10 +394,6 @@ button.photo {
 }
 
 /* ---------- Malang ---------- */
-.who-flip .print {
-  width: min(100%, 546px);
-  justify-self: start;
-}
 .crew {
   display: grid;
   gap: 64px 20px;
@@ -612,14 +609,6 @@ main:has(.day) + .foot-page::before {
     width: 100%;
     max-width: 400px;
     margin-top: 40px;
-  }
-  .who-flip {
-    grid-template-columns: 6fr 6fr;
-    align-items: end;
-  }
-  .who-flip .print {
-    max-width: 546px;
-    margin-top: 0;
   }
   .dish {
     grid-template-columns: 1fr minmax(220px, 24ch);

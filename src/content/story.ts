@@ -14,7 +14,6 @@ export const story = z
     palopo: z.object({ text: z.array(both), foodTitle: both, dishes: z.array(z.object({ name: text, text: both })).length(3) }),
     turn: z.object({ title: both, had: z.array(both).length(4), hadLabel: both, missing: z.array(both).length(2), missingLabel: both, text: z.array(both) }),
     exam: z.object({ title: both, text: both, marks: z.array(z.object({ value: both, label: both })).length(2), source: both, moments: z.array(moment).length(3) }),
-    before: z.object({ title: both, text: both, photo: moment }),
     school: z.object({ title: both, text: z.array(both), photos: z.array(photo) }),
     now: z.object({ title: both, text: z.array(both), photos: z.array(photo).min(1) }),
   })
@@ -30,8 +29,9 @@ export const story = z
     ],
     palopo: {
       text: [
-        { id: "Saya dari Palopo, kota di Sulawesi Selatan. Tahun 2023 saya pindah ke Malang buat SMA di Kolese Santo Yusup.", en: "I’m from Palopo, a city in South Sulawesi. In 2023 I moved to Malang for senior high at Kolese Santo Yusup." },
-        { id: "Hampir nggak ada yang tahu Palopo itu di mana. Daripada jelasin terus, saya terima aja dipanggil Palopo. Sampai sekarang namanya masih kepakai di GitHub saya, xvierpalopo.", en: "Hardly anyone knew where that was. Rather than keep explaining, I let people call me Palopo. The name still lives in my GitHub handle, xvierpalopo." },
+        { id: "Saya dari Palopo, kota di Sulawesi Selatan yang dulunya ibu kota Kerajaan Luwu.", en: "I’m from Palopo, a city in South Sulawesi that used to be the capital of the Kingdom of Luwu." },
+        { id: "Dari tanah Luwu lahir La Galigo, salah satu epos terpanjang di dunia. Naskahnya diakui UNESCO sebagai Memory of the World.", en: "Luwu is where La Galigo comes from, one of the longest epics in the world. UNESCO keeps its manuscripts on the Memory of the World register." },
+        { id: "Tapi waktu saya pindah ke Malang buat SMA, hampir nggak ada yang tahu Palopo itu di mana. Daripada jelasin terus, saya terima aja dipanggil Palopo. Sampai sekarang namanya masih kepakai di GitHub saya, xvierpalopo.", en: "Still, when I moved to Malang for senior high, hardly anyone knew where Palopo was. Rather than keep explaining, I let people call me Palopo. The name still lives in my GitHub handle, xvierpalopo." },
       ],
       foodTitle: { id: "Kalau ke Palopo, makan ini", en: "If you ever go, eat this" },
       dishes: [
@@ -65,11 +65,6 @@ export const story = z
         { poster: "/assets/story/biology.webp", video: "/assets/story/biology.mp4", width: 360, height: 640, alt: { id: "Evans membaca malam hari, lalu catatan perkecambahan dan halaman jurnal botani", en: "Evans reading at night, then notes on germination and a page from a botany journal" }, title: { id: "Sampai baca jurnal", en: "Down to the journals" }, text: { id: "Satu topik biologi, satu artikel jurnal soal biji serealia.", en: "One biology topic, one journal article about cereal grains." } },
       ],
     },
-    before: {
-      title: { id: "Awalnya matematika", en: "It started with maths" },
-      text: { id: "Sebelum bikin aplikasi dan video, saya ikut lomba matematika, termasuk Math Action 2021 dan 2022. Ini tumpukan pialanya di Juni 2023, pas sebelum masuk SMA.", en: "Before the apps and the videos there were maths competitions, including Math Action in 2021 and 2022. This is the pile in June 2023, just before high school." },
-      photo: { poster: "/assets/photos/trophies.webp", width: 1092, height: 1092, alt: { id: "Tumpukan piala, medali, dan kartu peserta lomba matematika", en: "A pile of trophies, medals and badges from maths competitions" }, title: { id: "Juni 2023", en: "June 2023" }, text: { id: "Foto sendiri.", en: "My own photo." } },
-    },
     school: {
       title: { id: "Pegang kamera di OSIS", en: "Behind the camera at school" },
       text: [
@@ -86,7 +81,7 @@ export const story = z
       title: { id: "Sekarang", en: "Now" },
       text: [
         { id: "Saya angkatan pertama S1 Kecerdasan Artifisial di Fasilkom UI. Sambil kuliah saya garap ToolMate versi kedua, yang harus jalan dengan teknisi dan pembayaran beneran.", en: "I’m in the first cohort of the Artificial Intelligence degree at Universitas Indonesia. On the side there’s the second version of ToolMate, the one that has to run with real technicians and real payments." },
-        { id: "Target sepuluh tahun: nulis novel bahasa Inggris.", en: "The ten-year goal: write a novel in English." },
+        { id: "Sepuluh tahun lagi: lulus S2, jadi akademisi, dan menginspirasi banyak orang di Palopo.", en: "Ten years from now: a master’s degree, a life in academia, and a lot of people in Palopo inspired to try." },
       ],
       photos: [
         { src: "/assets/people/rektorat-ui-2026.webp", width: 720, height: 1280, alt: { id: "Berjaket kuning UI di depan gedung Rektorat", en: "In the yellow UI jacket in front of the Rektorat building" }, caption: { id: "Rektorat UI, Depok.", en: "The Rektorat, UI Depok." } },

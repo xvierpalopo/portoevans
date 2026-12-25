@@ -11,10 +11,8 @@ import { Album, Print, StoryPrint } from "./print";
 import { Trip } from "./trip";
 import "./story.css";
 
-const { palopo, turn, school, exam, before, now, photo, route } = story;
+const { palopo, turn, school, exam, now, photo, route } = story;
 const [start, malang, depok] = route as [(typeof route)[0], (typeof route)[0], (typeof route)[0]];
-
-const trophies = { src: before.photo.poster, width: before.photo.width, height: before.photo.height, alt: before.photo.alt, caption: before.photo.title };
 
 /** The title without the city: that word stands in the water. */
 const called: Both = { id: story.title.id.replace(start.name, "").trim(), en: story.title.en.replace(start.name, "").trim() };
@@ -55,7 +53,7 @@ export const StoryPage = () => (
     <style>{`:root{--ground:${toneOf("story").deep}}`}</style>
     <Title v={story.tab} />
     <main className="trip">
-      <Album list={[photo, trophies, ...school.photos, ...now.photos]} words={photoWords}>
+      <Album list={[photo, ...school.photos, ...now.photos]} words={photoWords}>
       <Trip cities={route.map(({ name, lat, lon }) => ({ name, lat, lon }))} />
 
       <header id={start.id} className="dawn" data-hours="0 1">
@@ -104,18 +102,6 @@ export const StoryPage = () => (
       <section className="chapter noon" data-scrub="cover">
         <Hour panes />
         <div className="wrap">
-          <div className="who who-flip">
-            <Print {...trophies} sizes="(max-width: 760px) 90vw, 546px" />
-            <div className="say">
-              <h2 className="h1">
-                <T v={before.title} />
-              </h2>
-              <p>
-                <T v={before.text} />
-              </p>
-            </div>
-          </div>
-
           <div className="crew">
             <div className="say">
               <h2 className="h1">
