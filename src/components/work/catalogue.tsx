@@ -78,6 +78,7 @@ export function Catalogue({ items, title, lead, extra }: { items: Entry[]; title
       let sizes: number[] = [];
       let goal = -1;
       let hush = 0;
+      let mute = 0;
       let moved = { x: -1, y: -1 };
       const weight = (i: number, f: number) => smooth(clamp(1 - Math.abs(i - f)));
 
@@ -134,8 +135,10 @@ export function Catalogue({ items, title, lead, extra }: { items: Entry[]; title
         choose(Math.round(raw));
       };
       /** Puts a project up front, and the page at the same place in the list, so scrolling goes on from there. */
-      const pick = (i: number) => {
-        if (i === goal) return;
+      const pick = (i: number, swiped = false) => {
+        if (i === goal && !swiped) return;
+        // While a swipe settles, the pointer lying on the list doesn’t choose anything.
+        if (swiped) mute = performance.now() + 700;
         tick();
         choose(i);
         send(i);
@@ -150,6 +153,7 @@ export function Catalogue({ items, title, lead, extra }: { items: Entry[]; title
           // The list also moves under a pointer that lies still. Only a hand counts.
           if (e.pointerType !== "mouse" || (e.clientX === moved.x && e.clientY === moved.y)) return;
           moved = { x: e.clientX, y: e.clientY };
+          if (performance.now() < mute) return;
           const { top, left: x } = box.getBoundingClientRect();
           if (e.clientX - x > left + 24) return;
           let y = e.clientY - top;
@@ -167,7 +171,7 @@ export function Catalogue({ items, title, lead, extra }: { items: Entry[]; title
       const ro = new ResizeObserver(measure);
       ro.observe(box);
       window.addEventListener("scroll", onScroll, { passive: true });
-      const unwheel = wheelSteps({ track: track.current!, pin: el, count: n, go: pick });
+      const unwheel = wheelSteps({ track: track.current!, pin: el, count: n, go: (i) => pick(i, true) });
       return () => {
         s.stop();
         unwheel();

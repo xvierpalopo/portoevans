@@ -33,11 +33,16 @@ export function wheelSteps({ track, pin, count, go }: Options) {
   let side = 0;
   let braked = false;
   let timer = 0;
+  /** The stop this swipe belongs to, and which way it went. */
+  let goal = -1;
+  let headed = 0;
 
   const read = () => {
     const box = track.getBoundingClientRect();
     return { y: -box.top, span: Math.max(1, box.height - pin.offsetHeight) };
   };
+  const stop = (index: number, span: number) => (span * index) / (count - 1);
+  const put = (index: number, { y, span }: { y: number; span: number }, behavior: ScrollBehavior) => window.scrollTo({ top: window.scrollY - y + stop(index, span), behavior });
   const where = ({ y, span }: { y: number; span: number }) => (y < -1 ? -1 : y > span + 1 ? 1 : 0);
 
   /** Browsers no longer let a page refuse a swipe that began outside. Then the page can’t be scrolled until it is over. */
@@ -52,9 +57,29 @@ export function wheelSteps({ track, pin, count, go }: Options) {
     braked = false;
     html.style.overflow = html.style.scrollbarGutter = "";
   }
+  /**
+   * The hand has left. Whatever is on the screen now stands exactly in the middle: a swipe that ran out just before
+   * the section is brought in, one that barely left it is taken back, and in between there is no resting place.
+   */
+  function settle() {
+    loosen();
+    const at = read();
+    const H = window.innerHeight;
+    side = where(at);
+    if (side === 0) {
+      const f = (at.y / at.span) * (count - 1);
+      const index = goal >= 0 && Math.abs(goal - f) < 0.6 ? goal : Math.round(f);
+      if (Math.abs(stop(index, at.span) - at.y) > 1) go(index, 0);
+      return;
+    }
+    const gap = side < 0 ? -at.y : at.y - at.span;
+    const reach = headed === -side ? 0.55 : 0.12;
+    if (gap < H * reach) put(side < 0 ? 0 : count - 1, at, "smooth");
+  }
   function over() {
     loosen();
     spent = free = false;
+    goal = -1;
     sum = 0;
     recent = [];
   }
@@ -79,13 +104,14 @@ export function wheelSteps({ track, pin, count, go }: Options) {
     if (fresh) over();
     last = now;
     clearTimeout(timer);
-    timer = window.setTimeout(loosen, QUIET + 40);
+    timer = window.setTimeout(settle, QUIET + 40);
 
     const at = read();
     // Only within one swipe does it mean anything where the page was: the keyboard moves it too.
     const before = fresh ? where(at) : side;
     side = where(at);
     const way = Math.sign(delta);
+    if (!across) headed = way;
     const size = Math.abs(delta);
     const held = spent && !again(size, now);
     recent.push(size);
@@ -98,7 +124,8 @@ export function wheelSteps({ track, pin, count, go }: Options) {
       if (e.cancelable) e.preventDefault();
       else brake();
       const index = way > 0 ? 0 : count - 1;
-      window.scrollTo({ top: window.scrollY - at.y + (at.span * index) / (count - 1), behavior: "instant" });
+      put(index, at, "instant");
+      goal = index;
       side = 0;
       spent = true;
       stepped = now;
@@ -117,13 +144,18 @@ export function wheelSteps({ track, pin, count, go }: Options) {
     }
     if (e.cancelable) e.preventDefault();
     else brake();
-    if (held || out) return;
+    if (held || out) {
+      // Momentum that slipped through may have moved the page a little.
+      if (goal >= 0 && Math.abs(stop(goal, at.span) - at.y) > 1) put(goal, at, "instant");
+      return;
+    }
     spent = false;
     sum = Math.sign(sum) === way ? sum + delta : delta;
     if (Math.abs(sum) < 12) return;
     spent = true;
     stepped = now;
     sum = 0;
+    goal = index;
     go(index, way * Math.min(3, size / 40));
   }
 
