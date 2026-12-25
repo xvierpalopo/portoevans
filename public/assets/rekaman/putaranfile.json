@@ -1,0 +1,10 @@
+{
+  "source": "PutaranFile 0.4.0, built from Evans' own source. The ring is the app's own state, springs, Metal glass and labels, drawn frame by frame; the frost behind it is re-created from the app's settings because macOS only draws that material on a live desktop. Both jobs were really run by the app's engine: the cut-out is its output, and the Control Center and menu bar panel are the app's own views with the job's real progress, sped up. The stage, the pointer and the dragged file are composited, not a live Finder drag. Sample files: the coffee photo from Evans' promo and a clip of its background.",
+  "moments": [
+    { "at": 0, "id": "Seret foto, lingkarannya muncul", "en": "Drag a photo and the ring opens" },
+    { "at": 2, "id": "Latarnya hilang, hasilnya di sebelah", "en": "Background gone, result right beside it" },
+    { "at": 5.4, "id": "Video dapat pilihan sendiri", "en": "A video gets its own set of actions" },
+    { "at": 6.7, "id": "Balik sisi untuk format lain", "en": "Flip it over for more formats" },
+    { "at": 9.1, "id": "Kompres jalan, hasilnya tercatat", "en": "Compress runs and the result is logged" }
+  ]
+}

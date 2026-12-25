@@ -1,0 +1,10 @@
+{
+  "source": "Rekaman asli toolmate-stack2026.vercel.app/demo, akun dan data contoh",
+  "moments": [
+    { "at": 0, "id": "Hasil cek: risiko 90 dari 100", "en": "The verdict: risk 90 out of 100" },
+    { "at": 4.4, "id": "Pilih teknisi AC terdekat di peta", "en": "Pick the nearest AC technician" },
+    { "at": 7.7, "id": "Bayar Rp 35.000, uangnya ditahan dulu", "en": "Pay Rp 35,000, held until it’s fixed" },
+    { "at": 11, "id": "Pembayaran simulasi terkonfirmasi", "en": "Simulated payment confirmed" },
+    { "at": 13.3, "id": "Pakai foto contoh AC bocor, lalu cek", "en": "Load the sample leak photo, then check" }
+  ]
+}

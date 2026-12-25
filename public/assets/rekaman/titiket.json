@@ -1,0 +1,10 @@
+{
+  "source": "The live site, ddp1-g-kel14.vercel.app (group project titiket.com x Visualizer 3D), filmed frame by frame in its own browser: the wide film at 1920x1080, the tall film from a 432 px phone viewport. Seat scores, prices and views are the app's own output. For the aerial shots the app's own stadium scene is seen from a free camera with the roof hidden, and its 30,247 seats are lit in the colours of the app's seat map. Pointer, camera moves and a light bloom are added in the edit. Nothing was bought.",
+  "moments": [
+    { "at": 0, "id": "Stadion GBK dengan 30.247 kursi", "en": "The GBK stadium with 30,247 seats" },
+    { "at": 3.2, "tall": 3.1, "id": "Pilih blok, baris, lalu kursinya", "en": "Pick a block, a row, then the seat" },
+    { "at": 6, "tall": 5.7, "id": "Kursi ini skor 74, yang di samping 41", "en": "This seat scores 74, one at the side 41" },
+    { "at": 10.6, "tall": 11.3, "id": "Berlaku juga untuk kursi bioskop", "en": "It works for cinema seats too" },
+    { "at": 13.2, "tall": 13.7, "id": "Warna kursi mengikuti kategori tiket", "en": "Seat colours follow the ticket category" }
+  ]
+}

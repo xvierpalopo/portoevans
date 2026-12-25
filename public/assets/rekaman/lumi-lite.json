@@ -1,0 +1,30 @@
+{
+  "source": "Lumi Lite 0.1.0, built from Evans' own source under another bundle id with its own empty storage. Every frame is the app's own SwiftUI panel, drawn by the running app while a scripted pointer uses it. Classes, tasks, weather, song and lyrics are sample data; the backdrop, shadow and pointer are added in the edit.",
+  "moments": [
+    {
+      "at": 0,
+      "id": "Jadwal dan tugas hari ini",
+      "en": "Today’s classes and what’s due"
+    },
+    {
+      "at": 1.7,
+      "id": "Cuaca dan perkiraan jam hujan",
+      "en": "Weather, and when the rain starts"
+    },
+    {
+      "at": 5.4,
+      "id": "Timer fokus 25 menit mulai",
+      "en": "A 25-minute focus timer starts"
+    },
+    {
+      "at": 8.3,
+      "id": "Lirik jalan mengikuti lagu",
+      "en": "Lyrics follow the song"
+    },
+    {
+      "at": 13,
+      "id": "Ditarik ke tepi layar, lalu kembali",
+      "en": "Dragged to the screen edge and back"
+    }
+  ]
+}
