@@ -21,7 +21,7 @@ export const ToolsPage = () => (
             <ul>
               {group.items.map((item) => (
                 <li key={item.name} data-thing={item.thing}>
-                  <span className="shelf-chip" data-logo={item.icon ? "" : undefined} aria-hidden="true" style={{ "--face": item.face, "--ink": item.ink } as CSSProperties}>
+                  <span className="shelf-chip" data-logo={item.logo ? "full" : item.icon ? "" : undefined} aria-hidden="true" style={{ "--face": item.face, "--ink": item.ink } as CSSProperties}>
                     <Chip item={item} />
                   </span>
                   <h3>{item.name}</h3>
@@ -41,25 +41,19 @@ export const ToolsPage = () => (
         <h2 className="lead">
           <T v={tools.languagesTitle} />
         </h2>
-        {[true, false].map((daily) => (
-          <section key={String(daily)} data-daily={daily || undefined}>
-            <h3>
-              <T v={daily ? tools.daily : tools.learning} />
-            </h3>
-            <dl>
-              {tools.languages
-                .filter((l) => l.daily === daily)
-                .map((l) => (
-                  <div key={l.name}>
-                    <dt>{l.name}</dt>
-                    <dd>
-                      <T v={l.use} />
-                    </dd>
-                  </div>
-                ))}
-            </dl>
-          </section>
-        ))}
+        <p className="h2 tongues-say">
+          <T v={tools.languagesText} />
+        </p>
+        <dl>
+          {tools.languages.map((l) => (
+            <div key={l.name}>
+              <dt>{l.name}</dt>
+              <dd>
+                <T v={l.use} />
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </Lit>
   </Page>

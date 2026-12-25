@@ -20,10 +20,12 @@ const STEP = 1 / 120;
 /** After a throw things knock into each other for this many seconds. Then they slip past, so nobody blocks the way home. */
 const ROUGH = 0.75;
 
-/** What a tile carries: its logo, its model, or its name. */
+/** What a tile carries: its logo. */
 export const Chip = ({ item }: { item: Tool }) =>
-  item.icon ? (
-    <svg viewBox="0 0 24 24">
+  item.logo ? (
+    <img src={item.logo} alt="" width={320} height={320} decoding="async" draggable={false} />
+  ) : item.icon ? (
+    <svg>
       <use href={`/assets/icons/tools.svg#${item.icon}`} />
     </svg>
   ) : (

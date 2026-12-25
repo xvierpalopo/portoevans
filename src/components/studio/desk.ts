@@ -8,7 +8,7 @@ import { openRoom } from "./room";
 
 const { clamp } = THREE.MathUtils;
 
-export type Piece = { name: string; icon?: string; thing?: "camera" | "laptop"; mark?: string; face: string; ink: string };
+export type Piece = { name: string; logo?: string; icon?: string; thing?: "camera" | "laptop"; mark?: string; face: string; ink: string };
 
 type Options = {
   canvas: HTMLCanvasElement;
@@ -62,8 +62,10 @@ async function logos() {
   return async (id: string, color: string, px: number) => {
     const symbol = sprite.getElementById(id);
     if (!symbol) return null;
-    const image = new Image(px, px);
-    image.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="${symbol.getAttribute("viewBox")}" color="${color}" fill="${color}">${symbol.innerHTML}</svg>`)}`;
+    // Wordmarks are wide, so the height follows from the drawing.
+    const [, , vw, vh] = symbol.getAttribute("viewBox")!.split(" ").map(Number) as [number, number, number, number];
+    const image = new Image(px, Math.round((px * vh) / vw));
+    image.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${Math.round((px * vh) / vw)}" viewBox="${symbol.getAttribute("viewBox")}" color="${color}" fill="${color}">${symbol.innerHTML}</svg>`)}`;
     await image.decode();
     return image;
   };
@@ -142,19 +144,29 @@ export async function mountDesk({ canvas, pin, words, foot, pieces, still, onPic
       pen.fillStyle = piece.ink;
       pen.textBaseline = "alphabetic";
       const top = DEEP / 2 - 0.005;
+      const maker = piece.thing && piece.icon ? await logo(piece.icon, piece.ink, 512) : null;
+      const ratio = maker ? maker.width / maker.height : 1;
       if (piece.thing === "camera") {
-        const size = fitted(pen, piece.mark!, W * 0.44, 128);
-        pen.fillText(piece.mark!, W * 0.075, H / 2 + size * 0.36);
+        // The maker on top, the model under it, the way it is printed on the body.
+        const wide = W * 0.4;
+        if (maker) pen.drawImage(maker, W * 0.08, H * 0.27, wide, wide / ratio);
+        const size = fitted(pen, piece.mark!, W * 0.4, 84, 500);
+        pen.fillText(piece.mark!, W * 0.08, H * 0.27 + wide / ratio + size * 1.16);
         add(plate, coat({ map: printed(pen), roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.3 }), root, 0, 0, top);
         lens(root, w / 2 - 0.47, top);
       } else if (piece.thing) {
-        const size = fitted(pen, piece.mark!, W * 0.8, 150);
-        pen.textAlign = "center";
-        pen.fillText(piece.mark!, W / 2, H / 2 + size * 0.36);
+        const tall = H * (ratio > 1.2 ? 0.34 : 0.46);
+        const size = fitted(pen, piece.mark!, W * 0.8 - tall * ratio - 26, 112);
+        const from = (W - tall * ratio - 26 - pen.measureText(piece.mark!).width) / 2;
+        if (maker) pen.drawImage(maker, from, (H - tall) / 2, tall * ratio, tall);
+        pen.fillText(piece.mark!, from + tall * ratio + 26, H / 2 + size * 0.36);
         add(plate, coat({ map: printed(pen), metalness: 1, roughness: 0.34, clearcoat: 0.2, envMapIntensity: 0.95 }), root, 0, 0, top);
       } else {
+        const full = piece.logo ? Object.assign(new Image(), { src: piece.logo }) : null;
+        await full?.decode();
         const image = piece.icon ? await logo(piece.icon, piece.ink, 384) : null;
-        if (image) {
+        if (full) pen.drawImage(full, 0, 0, W, H);
+        else if (image) {
           const size = H * 0.56;
           pen.drawImage(image, (W - size) / 2, (H - size) / 2, size, size);
         } else {
