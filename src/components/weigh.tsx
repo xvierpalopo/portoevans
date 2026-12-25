@@ -147,6 +147,13 @@ export function Weigh({ loads, last, names, credits, semester, words }: Props) {
                     </strong>{" "}
                     <T v={credits} />
                   </dd>
+                  <dd className="weigh-list">
+                    {upTo(side, step).map((x) => (
+                      <span key={x.name.en} data-new={x.semester === step || undefined}>
+                        {say(x.name)}
+                      </span>
+                    ))}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -164,7 +171,7 @@ export function Weigh({ loads, last, names, credits, semester, words }: Props) {
                 ) : now.length ? (
                   <>
                     <b>{step === last ? say(words.tipped) : `${say(semester)} ${step}`}</b>
-                    <span>
+                    <span className="weigh-now">
                       {step === last ? `${say(semester)} ${step}: ` : ""}
                       {now.map((x) => say(x.name)).join(", ")}
                     </span>

@@ -79,6 +79,10 @@
   margin-top: 8px;
   color: var(--key);
 }
+/* Every compulsory AI course on the pans so far. Phones have no room beside the balance and name the new ones above it. */
+.weigh-list {
+  display: none;
+}
 .weigh-say {
   min-height: 5.4em;
   margin-top: 16px;
@@ -387,20 +391,22 @@
   border-radius: 50%;
   background: #fff;
 }
-.bend dl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 48px;
-}
-.bend dt {
-  font-size: 0.9375rem;
-}
-.bend dd {
-  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
-  font-weight: 500;
-  line-height: 1.15;
+.bend-told .h2 {
+  font-size: 1.5rem;
+  line-height: 1.12;
   letter-spacing: -0.03em;
+}
+.bend-told p + p {
+  max-width: none;
+  margin-top: 10px;
   font-variant-numeric: tabular-nums;
+}
+/* The step the model takes next. */
+.bend-step path {
+  stroke: #ffd98a;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ---------- how hard: the harder, the bigger ---------- */
@@ -664,6 +670,52 @@
 /* The two readings stand at the bottom, so the curve has faded before it gets there. */
 @media (max-width: 760px) {
   .bend svg {
-    mask: linear-gradient(transparent, #000 24%, #000 64%, transparent 82%);
+    mask: linear-gradient(transparent, #000 24%, #000 62%, transparent 78%);
+  }
+}
+
+@media (min-width: 761px) {
+  .weigh-totals .weigh-list {
+    display: grid;
+    gap: 7px;
+    width: min(20vw, 300px);
+    margin-top: 22px;
+    color: #fff;
+    font-size: clamp(0.875rem, 1.05vw, 1.0625rem);
+    font-weight: 500;
+    line-height: 1.22;
+  }
+  .weigh-totals div:last-child .weigh-list {
+    margin-left: auto;
+  }
+  .weigh-list span {
+    opacity: 0.78;
+    transition: opacity 0.4s;
+  }
+  .weigh-list [data-new] {
+    color: #ffd98a;
+    opacity: 1;
+    animation: weigh-in 0.5s var(--ease-out);
+  }
+  .weigh-now {
+    display: none !important;
+  }
+}
+@keyframes weigh-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* The curve starts low on the left, so the answer stands on the right. */
+@media (min-width: 761px) {
+  .bend-told {
+    justify-self: end;
+    align-self: flex-end;
+    width: min(38vw, 520px);
+  }
+  .bend-told .h2 {
+    font-size: clamp(1.75rem, 2.7vw, 2.75rem);
   }
 }

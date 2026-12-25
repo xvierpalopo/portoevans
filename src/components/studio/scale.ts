@@ -352,30 +352,16 @@ export async function mountScale({ canvas, pin, words, loads, credits, lang, sti
     const h = load.credits * CREDIT;
     const cut = engraving(2048, Math.round((2048 * h) / (2 * Math.PI * DISC)));
     const { height } = cut.pen.canvas;
-    // The credits, then the name next to them, on two lines when it is long. All of it stays on the side that faces you.
-    const engrave = (to: Lang) => {
+    // Only the credits. A name this small would drown in the shine; the list next to the pans has them.
+    const engrave = () => {
       cut.wipe();
       const { pen } = cut;
-      const n = String(load.credits);
-      const big = Math.min(height * 0.8, 150);
-      const words = load.name[to].split(" ");
-      pen.textAlign = "left";
-      pen.font = `600 100px ${font}`;
-      const long = (line: string[]) => pen.measureText(line.join(" ")).width / 100;
-      const cuts = words.map((_, k) => [words.slice(0, k), words.slice(k)] as const).slice(1);
-      const two = cuts.sort((x, y) => Math.max(long(x[0]), long(x[1])) - Math.max(long(y[0]), long(y[1])))[0];
-      const lines = two && long(words) > 6.4 ? two : [words];
-      const small = Math.min(430 / Math.max(...lines.map((line) => long([...line]))), (height * 0.74) / lines.length, 74);
-      const nw = (pen.measureText(n).width / 100) * big;
-      const wide = Math.max(...lines.map((line) => long([...line]))) * small;
-      const x = 1024 - (nw + 24 + wide) / 2;
+      const big = height * 0.86;
       pen.font = `600 ${big}px ${font}`;
-      pen.fillText(n, x, height / 2 + big * 0.36);
-      pen.font = `600 ${small}px ${font}`;
-      lines.forEach((line, k) => pen.fillText(line.join(" "), x + nw + 24, height / 2 + small * (0.34 + (k - (lines.length - 1) / 2) * 1.02)));
+      pen.fillText(String(load.credits), 1024, height / 2 + big * 0.36);
       cut.done();
     };
-    engrave(lang);
+    engrave();
     const skin = metal(home ? STEEL : BRASS, 0.2, { map: cut.map, bumpMap: cut.bump, bumpScale: 0.12 });
     const g = wrapSide(turned([[0, 0], [DISC - 0.03, 0], [DISC, 0.012], [DISC, h - 0.012, 0.02], [DISC - 0.05, h], [DISC - 0.07, h - 0.01], [0, h - 0.01]], 128), 0.012, h - 0.012);
     const group = new THREE.Group();

@@ -19,7 +19,6 @@ const STEPS = 200;
 const START = 0.75;
 /** A thousand times closer. */
 const MOST = 3;
-const tidy = (v: number) => (v >= 0.01 ? v.toFixed(2) : v.toExponential(0).replace(/e-(\d+)/, " × 10⁻$1").replace(/\d+$/, (n) => [...n].map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(c)]).join("")));
 
 /** Squared paper at one scale. It fades in once its squares are big enough to see, so zooming never runs out of paper. */
 function squares(at: number, y: number, unit: number, w: number, h: number, level: number) {
@@ -101,8 +100,12 @@ export function Tangent({ words }: { words: (typeof degree)["zoom"] }) {
     return `${i ? "L" : "M"}${px.toFixed(1)} ${(h / 2 - (f(at + (px - w / 2) / unit)[0] - y) * unit).toFixed(2)}`;
   }).join("");
   const rise = (w / 2) * slope;
-  const reach = w / 2 / unit;
-  const gap = Math.max(Math.abs(f(at + reach)[0] - (y + slope * reach)), Math.abs(f(at - reach)[0] - (y - slope * reach)));
+  // What a model reads off this point: which way is down. It shows once the curve is as good as straight.
+  const flat = Math.abs(slope) < 0.04;
+  const told = zoom < 6 ? words.bent : zoom < 60 ? words.almost : flat ? words.flat : slope > 0 ? words.left : words.right;
+  const sure = flat ? 0 : Math.min(1, Math.max(0, (zoom - 40) / 60));
+  const tilt = Math.atan2(slope, 1);
+  const step = Math.min(w * 0.24, 190) * (slope > 0 ? -1 : 1);
   const inside = (x: number) => Math.min(9, Math.max(-9, x));
 
   const drop = (event: PointerEvent) => {
@@ -141,6 +144,9 @@ export function Tangent({ words }: { words: (typeof degree)["zoom"] }) {
           <path d={curve} className="bend-shade" />
           <path d={`M0 ${h / 2 + rise}L${w} ${h / 2 - rise}`} className="bend-line" />
           <path d={curve} className="bend-curve" />
+          <g className="bend-step" style={{ opacity: sure }} transform={`translate(${w / 2} ${h / 2}) rotate(${(-tilt * 180) / Math.PI})`}>
+            <path d={`M${Math.sign(step) * 24} 0H${step}M${step - Math.sign(step) * 20} -17L${step} 0L${step - Math.sign(step) * 20} 17`} />
+          </g>
           <circle cx={w / 2} cy={h / 2} r="11" />
         </svg>
         <figcaption className="wrap">
@@ -162,20 +168,14 @@ export function Tangent({ words }: { words: (typeof degree)["zoom"] }) {
               }}
             />
           </label>
-          <dl>
-            <div>
-              <dt>
-                <T v={words.slope} />
-              </dt>
-              <dd>{number(slope.toFixed(3))}</dd>
-            </div>
-            <div>
-              <dt>
-                <T v={words.gap} />
-              </dt>
-              <dd>{number(tidy(gap))}</dd>
-            </div>
-          </dl>
+          <div className="bend-told">
+            <p className="h2" aria-live="polite">
+              <T v={told} />
+            </p>
+            <p>
+              <T v={words.slope} />: {number(slope.toFixed(2))}
+            </p>
+          </div>
         </figcaption>
       </figure>
     </div>
