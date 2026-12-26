@@ -6,7 +6,7 @@ export const site = z
     email: z.email(),
     links: z.array(z.object({ label: text, href: https })),
     /** “Karya” is left out: the projects are on Home, and the full list is linked under them. */
-    nav: z.array(z.object({ to: z.enum(["esports", "story", "degree", "tools"]), label: both })),
+    nav: z.array(z.object({ to: z.enum(["esports", "story", "degree", "tools", "arena"]), label: both })),
     contact: z.object({ title: both, text: both, button: both }),
     /** What the sound button plays. `start` is in seconds. */
     song: z.object({ title: text, by: text, video: z.string().length(11), start: z.number() }),
@@ -39,6 +39,7 @@ export const site = z
       { to: "story", label: { id: "Cerita", en: "Story" } },
       { to: "degree", label: { id: "Jurusan", en: "Degree" } },
       { to: "tools", label: { id: "Alat", en: "Tools" } },
+      { to: "arena", label: { id: "Arena", en: "Arena" } },
     ],
     contact: {
       title: { id: "Mau ngobrol?", en: "Want to talk?" },

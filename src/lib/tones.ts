@@ -24,6 +24,7 @@ export const tones = {
   story: dark("#2b0716", "#86324f", "#ffb3c4", "#ffcdd8"),
   degree: dark("#071535", "#2f4c8c", "#a9c8ff", "#d3e2ff"),
   tools: dark("#241400", "#6c4701", "#f0cd9a", "#f8e4c8"),
+  arena: dark("#0b0f1c", "#2b3556", "#ffcc00", "#ffe08a"),
 } satisfies Record<string, Tone>;
 
 export type ToneName = keyof typeof tones;

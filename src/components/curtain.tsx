@@ -13,7 +13,7 @@ const SLOW = 5_000;
 /** Someone who said no isn’t asked again after a reload. */
 const QUIET = "quiet";
 
-const Vanvan = () => (
+export const Vanvan = () => (
   <span className="waiting-guest">
     <Image src="/assets/cast/vanvan-standing.svg" alt="" width={388} height={907} loading="eager" fetchPriority="high" unoptimized />
   </span>

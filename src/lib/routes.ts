@@ -7,6 +7,7 @@ const paths = {
   story: { id: "/cerita", en: "/en/story" },
   degree: { id: "/jurusan", en: "/en/degree" },
   tools: { id: "/alat", en: "/en/tools" },
+  arena: { id: "/arena", en: "/en/arena" },
 } satisfies Record<string, Both>;
 
 export type Place = keyof typeof paths;

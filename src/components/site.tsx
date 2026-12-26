@@ -39,6 +39,8 @@ export function SiteProvider({ first, lost, children, ...rest }: Omit<Site, "lan
     document.documentElement.lang = lang;
   }, [lang]);
   const pathname = usePathname();
+  // Whoever arrives at the game is asked one question there. The song would be a second one, and the game has its own music.
+  const [ask] = useState(!lost && pathname !== pathFor("arena", first));
   // After a switch the visitor stays in the document they arrived in, so a page can come in under its other address.
   useLayoutEffect(() => {
     const other = lang === "id" ? "en" : "id";
@@ -95,7 +97,7 @@ export function SiteProvider({ first, lost, children, ...rest }: Omit<Site, "lan
       {children}
       <Arrivals />
       <Scrub />
-      <Curtain ask={!lost} />
+      <Curtain ask={ask} />
       {leaving === pathname ? <Waiting /> : null}
     </Context>
   );

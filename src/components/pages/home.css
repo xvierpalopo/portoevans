@@ -46,8 +46,15 @@
   width: min(100%, 400px);
 }
 .origin .block img,
-.campus .block img {
+.campus .block img,
+.game .block img {
   border-radius: var(--round);
+}
+
+/* The game, between the wins and the campus. */
+.game {
+  display: grid;
+  gap: 36px;
 }
 
 .campus {
@@ -109,5 +116,10 @@
   }
   .campus .statement {
     grid-column: 6 / 13;
+  }
+  .game {
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: 48px;
   }
 }

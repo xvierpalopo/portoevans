@@ -6,6 +6,7 @@ import { Arrow, Photo } from "@/components/media";
 import { Go, Out, T, Title } from "@/components/site";
 import { Roll } from "@/components/roll/roll";
 import { Show } from "@/components/studio/show";
+import { arena } from "@/content/arena";
 import { home } from "@/content/home";
 import { YELLOW, copy, objects } from "@/content/objects";
 import { recordings } from "@/content/recordings";
@@ -127,6 +128,25 @@ export const Home = () => (
           </div>
         </Lit>
       )}
+
+      <Lit tone="arena" lamp={["80%", "-4%"]} className="band">
+        <div className="wrap game">
+          <div className="statement">
+            <h2 className="h1">
+              <T v={arena.card.title} />
+            </h2>
+            <p className="lead">
+              <T v={arena.card.text} />
+            </p>
+            <Go to="arena" className="btn btn-key">
+              <T v={arena.card.link} />
+            </Go>
+          </div>
+          <Block data-screen>
+            <Photo {...arena.card.shot} sizes="(max-width: 760px) 100vw, 56vw" />
+          </Block>
+        </div>
+      </Lit>
 
       <section className="white">
         <div className="wrap campus">
