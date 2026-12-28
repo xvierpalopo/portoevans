@@ -46,8 +46,8 @@ export const objects = z.array(objectSchema).length(8).parse([
     name: { id: "ToolMate", en: "ToolMate" },
     line: { id: "Foto AC bocornya, cek dulu bahaya atau tidak.", en: "Photograph the leak, find out if it’s dangerous." },
     detail: {
-      id: "Habis itu baru dicarikan teknisi terdekat. Kami bikin berempat, dan masuk Top 10 STACK 2026 di ITB.",
-      en: "Then it finds a technician nearby. Four of us built it, and it reached the top 10 at STACK 2026, ITB.",
+      id: "Habis itu baru dicarikan teknisi terdekat. Kami bikin berempat, dan masuk Top 5 STACK 2026 di ITB.",
+      en: "Then it finds a technician nearby. Four of us built it, and it reached the top 5 at STACK 2026, ITB.",
     },
     color: "#FF8B78",
     page: { to: "work", slug: "toolmate", label: { id: "Lihat karyanya", en: "See the work" } },
@@ -94,8 +94,8 @@ export const objects = z.array(objectSchema).length(8).parse([
     name: { id: "Lomba", en: "Competitions" },
     line: { id: "Dari hackathon sampai Mobile Legends.", en: "From hackathons to Mobile Legends." },
     detail: {
-      id: "Top 10 STACK 2026, juara 2 IRGL 2025, juara 1 Stivofest 2025, dan masih banyak lagi.",
-      en: "Top 10 at STACK 2026, 2nd at IRGL 2025, 1st at Stivofest 2025, and plenty more.",
+      id: "Top 5 STACK 2026, juara 2 IRGL 2025, juara 1 Stivofest 2025, dan masih banyak lagi.",
+      en: "Top 5 at STACK 2026, 2nd at IRGL 2025, 1st at Stivofest 2025, and plenty more.",
     },
     color: "#FFB067",
     page: { to: "esports", label: { id: "Lihat semuanya", en: "See them all" } },

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { both, hex, photo, type Both } from "./both";
-import { dblTeam, dblTrophy, medspin, medspinPoster, youthCup } from "./esports";
+import { chemurgyPoster, chemurgyTeam, dblTeam, dblTrophy, medspin, medspinPoster, youthCup } from "./esports";
 
 /** What the big view of any photo needs to say. Pass it to `usePhotos`. */
 export const photoWords = z
@@ -72,8 +72,8 @@ export const roll = z
           { src: "/assets/people/stivofest-2025.webp", width: 1178, height: 698, tint: "#746F6E", top: 0.55, tall: 0.45, layer: -1, alt: { id: "Delapan orang berpose di Stivofest sambil memegang sertifikat juara dan MVP", en: "Eight people posing at Stivofest with the champion and MVP certificates" }, caption: { id: "Juara 1 Stivofest 2025, UB", en: "1st place, Stivofest 2025, UB" } },
           { ...dblTeam, tint: "#896D6A", top: 0.02, tall: 0.95, layer: 1 },
           { ...dblTrophy, tint: "#6D594E", top: 0.1, tall: 0.84, layer: 0, caption: { id: "Piala DBL Dance 2025", en: "The DBL Dance 2025 trophy" } },
-          { src: "/assets/photos/chemurgy-2025-poster.webp", width: 1090, height: 1542, tint: "#81806A", top: 0.08, tall: 0.84, layer: 1, alt: { id: "Poster ilustrasi “Drive the future with bioenergy” dengan mobil merah di SPBU dan ladang tebu", en: "Illustrated poster “Drive the future with bioenergy”, a red car at a fuel station beside sugar cane" }, caption: { id: "Chemurgy Innovation Summit 2025", en: "Chemurgy Innovation Summit 2025" } },
-          { src: "/assets/people/chemurgy-2025-team.webp", width: 1800, height: 1350, tint: "#74666D", top: 0.2, tall: 0.64, layer: 0, alt: { id: "Tiga orang berswafoto di meja dekat jendela", en: "Three people in a selfie at a table by a window" }, caption: { id: "Tim Chemurgy 2025", en: "Team Chemurgy 2025" } },
+          { ...chemurgyPoster, tint: "#81806A", top: 0.08, tall: 0.84, layer: 1, caption: { id: "Poster Chemurgy Innovation Summit 2025: Evans, Carlene, Joycelyne", en: "Chemurgy Innovation Summit 2025 poster: Evans, Carlene, Joycelyne" } },
+          { ...chemurgyTeam, tint: "#74666D", top: 0.2, tall: 0.64, layer: 0, caption: { id: "Tim Chemurgy 2025: Evans, Carlene, Joycelyne", en: "Team Chemurgy 2025: Evans, Carlene, Joycelyne" } },
         ],
       },
       {

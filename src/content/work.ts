@@ -120,7 +120,7 @@ export const works = z.array(downloadable).length(9).parse([
     color: "#FF8B78",
     line: { id: "Foto AC bocornya, cek dulu bahaya atau tidak.", en: "Photograph the leak, find out if it’s dangerous." },
     role: { id: "Full-stack dan antarmuka", en: "Full-stack and interface" },
-    status: { id: "Top 10 STACK 2026, GDGoC ITB", en: "Top 10 at STACK 2026, GDGoC ITB" },
+    status: { id: "Top 5 STACK 2026, GDGoC ITB", en: "Top 5 at STACK 2026, GDGoC ITB" },
     team: { id: "Tim Bibit Sawit: Jessica Mayta (ketua proyek, data), Grivinie Gwynneth (produk dan visual), Farabi Azzam (AI dan uji bahaya), dan saya.", en: "Team Bibit Sawit: Jessica Mayta (project lead, data), Grivinie Gwynneth (product and visuals), Farabi Azzam (AI and hazard testing), and me." },
     stack: ["Next.js", "TypeScript", "Supabase", "PostGIS", "Gemini API", "Midtrans", "Leaflet"],
     links: [

@@ -44,10 +44,23 @@
 .tally-more p {
   max-width: 44ch;
 }
-.tally-more img {
+.tally-pics {
+  display: grid;
+  gap: 14px;
+}
+.tally-pics figure {
+  min-width: 0;
+}
+.tally-pics img {
   width: min(100%, var(--r) * 62svh);
   height: auto;
   border-radius: 16px;
+}
+.tally-pics figcaption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  opacity: 0.78;
 }
 .tally-peek {
   display: none;
@@ -75,9 +88,22 @@
   .tally-more > :first-child {
     grid-column: 2;
   }
-  .tally-more > img {
+  .tally-more > .tally-pics {
     grid-area: 1 / 1;
+  }
+  .tally-pics:not([data-pair]) {
     max-width: 380px;
+  }
+  .tally-pics[data-pair] {
+    display: flex;
+    align-items: start;
+    gap: 12px;
+  }
+  .tally-pics[data-pair] figure {
+    flex: var(--r) 1 0;
+  }
+  .tally-pics[data-pair] img {
+    width: 100%;
   }
 }
 @media (hover: hover) and (pointer: fine) and (min-width: 761px) {
@@ -98,32 +124,51 @@
     opacity: 0;
     will-change: transform;
   }
-  .tally-peek img {
+  .tally-card {
     position: absolute;
-    left: calc(var(--w) / -2);
-    top: calc(var(--w) / var(--r) / -2);
-    width: var(--w);
-    max-width: none;
-    height: auto;
-    --w: min(320px, 23vw, var(--r) * 330px);
-    border-radius: 18px;
-    box-shadow:
-      0 2px 4px rgb(0 0 0 / 0.3),
-      0 26px 50px -14px rgb(0 0 0 / 0.5);
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     opacity: 0;
-    transform: scale(0.94);
+    transform: translate(-50%, -50%) scale(0.94);
     transition:
       opacity 0.22s,
       transform 0.6s var(--spring);
   }
-  .tally-peek img[data-on] {
+  .tally-card[data-on] {
     opacity: 1;
-    transform: none;
+    transform: translate(-50%, -50%);
+  }
+  .tally-card img {
+    --w: min(320px, 23vw, var(--r) * 330px);
+    width: var(--w);
+    max-width: none;
+    height: auto;
+    border-radius: 18px;
+    box-shadow:
+      0 2px 4px rgb(0 0 0 / 0.3),
+      0 26px 50px -14px rgb(0 0 0 / 0.5);
+  }
+  .tally-card[data-pair] img {
+    --h: min(250px, 19vw, calc(min(440px, 34vw) / var(--sum-r)));
+    height: var(--h);
+    width: calc(var(--h) * var(--r));
+  }
+  .tally-card[data-pair] img:first-child {
+    rotate: -2.5deg;
+  }
+  .tally-card[data-pair] img:last-child {
+    rotate: 2deg;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tally :is(strong, img) {
+  .tally :is(strong, .tally-card, img) {
     transition: none;
+  }
+  .tally-card[data-pair] img {
+    rotate: none;
   }
   .tally-row:hover strong {
     transform: none;

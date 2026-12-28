@@ -22,7 +22,7 @@ export const home = z
     picks: [
       { slug: "putaranfile", hint: { id: "Hapus latar, kompres, dan ubah 270+ format. Semuanya jalan tanpa internet.", en: "Cut out backgrounds, compress, convert 270+ formats. All of it works offline." } },
       { slug: "bahasa-dugong", hint: { id: "보고 싶어요 jadi “bogo sipoyo”. Bisa 16 bahasa.", en: "보고 싶어요 becomes “bogo sipoyo”. It handles 16 languages." } },
-      { slug: "toolmate", hint: { id: "Kalau bahaya, langsung dicarikan teknisi terdekat. Top 10 STACK 2026.", en: "If it is, the nearest technician is one tap away. Top 10 at STACK 2026." } },
+      { slug: "toolmate", hint: { id: "Kalau bahaya, langsung dicarikan teknisi terdekat. Top 5 STACK 2026.", en: "If it is, the nearest technician is one tap away. Top 5 at STACK 2026." } },
       { slug: "lumi-lite", hint: { id: "Arahkan kursor, muncul kelas, tugas, dan cuaca hari ini.", en: "Move the pointer there for today’s classes, tasks and weather." } },
       { slug: "titiket", hint: { id: "Stadion GBK dalam 3D, lengkap 30.247 kursinya.", en: "The GBK stadium in 3D, all 30,247 seats of it." } },
     ],

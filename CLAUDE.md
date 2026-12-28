@@ -76,7 +76,7 @@ Retired, do not bring back: Desqueeze, House lights, the fake notch, flat pastel
 
 - Plain, confident, short. Say what was built and what it does. Dry is fine, forced jokes are not.
 - Every number has a source in a repository, a syllabus or a broadcast. No source, no number.
-- Results live in one list, `results` in `src/content/esports.ts`, newest first, dated by month and year or by year. Ranks come from `ranks`: Juara 1, Juara 2, Juara 3, Top 10, Finalis, Semifinalis. Never “Runner-up” in Indonesian, never “(tim)” behind a rank.
+- Results live in one list, `results` in `src/content/esports.ts`, newest first, dated by month and year or by year. Ranks come from `ranks`: Juara 1, Juara 2, Juara 3, Top 5, Finalis, Semifinalis. Never “Runner-up” in Indonesian, never “(tim)” behind a rank.
 - The page is called Lomba and covers every competition, esports is one of them. Keep it to the event, the result and the photo: no story about Spartan and Natraps, no explaining KOL or POR, no counting how often he won.
 - “Karya” is not in the menu. The projects are on Home, and the full list is linked under them.
 - Kosayu Olympic League (KOL) is POR, the sports week of SMA Kolese Santo Yusup. Evans played in 2023 and 2025. In 2024 he was on its committee, from OSIS TA 2024/2025, Sekbid 3 (Seni dan Budaya).

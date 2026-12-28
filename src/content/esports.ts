@@ -6,7 +6,7 @@ const ranks = {
   first: { id: "Juara 1", en: "1st place" },
   second: { id: "Juara 2", en: "2nd place" },
   third: { id: "Juara 3", en: "3rd place" },
-  top10: same("Top 10"),
+  top5: same("Top 5"),
   finalist: { id: "Finalis", en: "Finalist" },
   semifinalist: { id: "Semifinalis", en: "Semifinalist" },
 };
@@ -130,6 +130,20 @@ export const medspinPoster = photo.parse({
   alt: { id: "Poster ilustrasi “Jaga Mental, Lawan PCOS” berisi definisi, gejala, dan langkah SIAP", en: "Illustrated poster in Indonesian about PCOS and mental health, with symptoms and four steps to cope" },
   caption: { id: "Poster PCOS buatan kami bertiga", en: "The PCOS poster the three of us made" },
 });
+export const chemurgyTeam = photo.parse({
+  src: "/assets/people/chemurgy-2025-team.webp",
+  width: 1800,
+  height: 1350,
+  alt: { id: "Tiga orang berswafoto di meja dekat jendela", en: "Three people in a selfie at a table by a window" },
+  caption: { id: "Tim Chemurgy 2025: Evans, Carlene, Joycelyne.", en: "Team Chemurgy 2025: Evans, Carlene, Joycelyne." },
+});
+export const chemurgyPoster = photo.parse({
+  src: "/assets/photos/chemurgy-2025-poster.webp",
+  width: 1090,
+  height: 1542,
+  alt: { id: "Poster ilustrasi “Drive the future with bioenergy” dengan mobil merah di SPBU dan ladang tebu", en: "Illustrated poster “Drive the future with bioenergy”, a red car at a fuel station beside sugar cane" },
+  caption: { id: "Poster Chemurgy Innovation Summit 2025: Evans, Carlene, Joycelyne.", en: "Chemurgy Innovation Summit 2025 poster: Evans, Carlene, Joycelyne." },
+});
 export const dblTeam = photo.parse({
   src: "/assets/people/dbl-2025-props-team.webp",
   width: 1350,
@@ -165,7 +179,7 @@ export const results = z
   .parse([
     {
       when: { id: "Desember 2026", en: "December 2026" },
-      rank: ranks.top10,
+      rank: ranks.top5,
       event: "STACK 2026",
       what: { id: "Hackathon, GDGoC ITB", en: "Hackathon, GDGoC ITB" },
       detail: { id: "Dengan ToolMate, bareng Jessica, Vinie, dan Azzam.", en: "With ToolMate, alongside Jessica, Vinie and Azzam." },
@@ -224,11 +238,8 @@ export const results = z
       rank: ranks.semifinalist,
       event: "Chemurgy Innovation Summit 2025",
       what: { id: "Poster ilmiah nasional, ITB", en: "National scientific poster competition, ITB" },
-      detail: { id: "Bareng Joycelyne dan Carlene.", en: "With Joycelyne and Carlene." },
-      photos: [
-        { src: "/assets/people/chemurgy-2025-team.webp", width: 1800, height: 1350, alt: { id: "Tiga orang berswafoto di meja dekat jendela", en: "Three people in a selfie at a table by a window" }, caption: { id: "Tim Chemurgy 2025.", en: "Team Chemurgy 2025." } },
-        { src: "/assets/photos/chemurgy-2025-poster.webp", width: 1090, height: 1542, alt: { id: "Poster ilustrasi “Drive the future with bioenergy” dengan mobil merah di SPBU dan ladang tebu", en: "Illustrated poster “Drive the future with bioenergy”, a red car at a fuel station beside sugar cane" }, caption: { id: "Chemurgy Innovation Summit 2025.", en: "Chemurgy Innovation Summit 2025." } },
-      ],
+      detail: { id: "Tim: Evans, Carlene, dan Joycelyne.", en: "Team: Evans, Carlene and Joycelyne." },
+      photos: [chemurgyTeam, chemurgyPoster],
     },
     {
       when: { id: "Oktober 2024", en: "October 2024" },

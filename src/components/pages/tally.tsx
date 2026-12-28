@@ -75,10 +75,9 @@ export function Tally({ rows }: { rows: Row[] }) {
     <div className="tally">
       <ul ref={list}>
         {rows.map((r, i) => {
-          const photo = r.photos[0];
           const shown = open === i;
           return (
-            <li key={r.event + r.when.en} data-photo={photo ? "" : undefined} data-open={shown || undefined}>
+            <li key={r.event + r.when.en} data-photo={r.photos.length ? "" : undefined} data-open={shown || undefined}>
               <button type="button" className="tally-row" aria-expanded={shown} onClick={() => toggle(i)}>
                 <strong>
                   <T v={r.rank} />
@@ -98,7 +97,20 @@ export function Tally({ rows }: { rows: Row[] }) {
                       <T v={r.detail} />
                     </p>
                   </div>
-                  {photo ? <Image src={photo.src} width={photo.width} height={photo.height} alt={say(photo.alt)} sizes="(max-width: 760px) 100vw, 380px" style={ratio(photo)} /> : null}
+                  {r.photos.length ? (
+                    <div className="tally-pics" data-pair={r.photos.length > 1 || undefined}>
+                      {r.photos.map((p) => (
+                        <figure key={p.src} style={ratio(p)}>
+                          <Image src={p.src} width={p.width} height={p.height} alt={say(p.alt)} sizes={r.photos.length > 1 ? "(max-width: 760px) 100vw, 280px" : "(max-width: 760px) 100vw, 380px"} />
+                          {p.caption ? (
+                            <figcaption>
+                              <T v={p.caption} />
+                            </figcaption>
+                          ) : null}
+                        </figure>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
             </li>
@@ -106,7 +118,24 @@ export function Tally({ rows }: { rows: Row[] }) {
         })}
       </ul>
       <div ref={peek} className="tally-peek" aria-hidden="true">
-        {rows.map((r, i) => r.photos[0] && <Image key={r.event} src={r.photos[0].src} width={r.photos[0].width} height={r.photos[0].height} alt="" sizes="380px" data-on={over === i || undefined} style={ratio(r.photos[0])} />)}
+        {rows.map((r, i) => {
+          const pics = r.photos.slice(0, 2);
+          if (!pics.length) return null;
+          const sumR = pics.reduce((sum, p) => sum + p.width / p.height, 0);
+          return (
+            <div
+              key={r.event + r.when.en}
+              className="tally-card"
+              data-pair={pics.length > 1 || undefined}
+              data-on={over === i || undefined}
+              style={{ "--sum-r": sumR.toFixed(3) } as CSSProperties}
+            >
+              {pics.map((p) => (
+                <Image key={p.src} src={p.src} width={p.width} height={p.height} alt="" sizes={pics.length > 1 ? "280px" : "380px"} style={ratio(p)} />
+              ))}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
