@@ -5,9 +5,9 @@ import { useSyncExternalStore } from "react";
 import sheet from "../../public/assets/audio/sound.json";
 
 /**
- * One sound desk for the whole site: a song and small effects behind a single button. The song is a YouTube player in
- * components/song.tsx, this file only tells it when to play. The effects are made here, outside React. Nothing is made
- * or downloaded until the visitor turns sound on, and until then every function here returns at once.
+ * One sound desk for the whole site: a local looping soundtrack and small effects behind a single button. It lives
+ * outside React, so it keeps playing from page to page. Nothing is made or downloaded until the visitor turns sound on,
+ * and until then every function here returns at once.
  *
  * Links and buttons need no wiring. `data-sound="light"` on one plays that sound when it is clicked, `data-sound="none"`
  * keeps it quiet, and `data-sound` alone lets something else feel like a button.
@@ -16,24 +16,26 @@ export type SoundName = keyof typeof sheet.effects.names;
 /** `speed` from 0 to 1 is how hard or fast it was, `pan` from -1 to 1 where, `pitch` in semitones. */
 export type Play = { speed?: number; pan?: number; pitch?: number };
 
-type Desk = { ctx: AudioContext; out: GainNode; fx: GainNode; effects?: AudioBuffer; shift: number };
+type Desk = { ctx: AudioContext; out: GainNode; fx: GainNode; music: GainNode; ear: AnalyserNode; bins: Uint8Array<ArrayBuffer>; effects?: AudioBuffer; shift: number };
 let desk: Desk | null = null;
 let on = false;
 let sleep = 0;
 const listeners = new Set<() => void>();
 /** Films that can be heard right now. The music waits for them. */
 const films = new Set<object>();
-/** Starts and pauses the song. */
-let music: ((play: boolean) => void) | null = null;
 const clamp = (v: number, low = 0, high = 1) => Math.min(high, Math.max(low, v));
 
 function build(): Desk {
   const ctx = new AudioContext({ latencyHint: "interactive" });
   const out = ctx.createGain();
   const fx = ctx.createGain();
+  const music = new GainNode(ctx, { gain: 0 });
+  const ear = new AnalyserNode(ctx, { fftSize: 512, smoothingTimeConstant: 0.72, minDecibels: -78, maxDecibels: -30 });
   fx.connect(out);
+  music.connect(out);
   out.connect(ctx.destination);
-  const made: Desk = { ctx, out, fx, shift: 0 };
+  out.connect(ear);
+  const made: Desk = { ctx, out, fx, music, ear, bins: new Uint8Array(ear.frequencyBinCount), shift: 0 };
 
   const load = async (src: string) => ctx.decodeAudioData(await (await fetch(src)).arrayBuffer());
   const asked = performance.now();
@@ -48,6 +50,19 @@ function build(): Desk {
       if (performance.now() - asked < 2000) play("on");
     })
     .catch((error: unknown) => console.warn("The effects could not load.", error));
+  load(sheet.bed.src)
+    .then((buffer) => {
+      const { from, length } = sheet.bed;
+      // The file goes on a little past both ends. Blending the last moment into what comes before the start hides the join.
+      const n = Math.round(0.06 * buffer.sampleRate);
+      const [a, b] = [from, from + length].map((at) => Math.round(at * buffer.sampleRate) - n) as [number, number];
+      for (const side of [buffer.getChannelData(0), buffer.getChannelData(1)]) for (let i = 0; i < n; i++) side[b + i]! += ((side[a + i]! - side[b + i]!) * (i + 1)) / n;
+      const bed = new AudioBufferSourceNode(ctx, { buffer, loop: true, loopStart: from, loopEnd: from + length });
+      bed.connect(music);
+      bed.start(0, from);
+      settle();
+    })
+    .catch((error: unknown) => console.warn("The music could not load.", error));
 
   document.addEventListener("visibilitychange", settle);
   window.addEventListener("pageshow", settle);
@@ -75,7 +90,7 @@ function wake() {
 /** Moves every level to where it should be, never in a jump. */
 function settle() {
   if (!desk) return;
-  const { ctx, out, fx } = desk;
+  const { ctx, out, fx, music } = desk;
   const awake = on && !document.hidden;
   window.clearTimeout(sleep);
   // Someone who presses a sound button wants to hear it, also with the switch on the side of an iPhone set to silent.
@@ -87,19 +102,13 @@ function settle() {
     gain.cancelScheduledValues(t);
     gain.setTargetAtTime(value, at, pace);
   };
-  // Under a film the song waits, because two pieces of music at once are noise.
-  music?.(awake && !films.size);
+  // Fades in slowly so it never startles the visitor. Under a film it waits, because two pieces of music at once are noise.
+  const playing = awake && !films.size;
+  glideTo(music.gain, playing ? 1 : 0, t, playing ? 0.65 : 0.16);
   glideTo(fx.gain, films.size ? 0.5 : 1, t, 0.1);
   // Switched off by hand, the last click may still be heard.
   glideTo(out.gain, awake ? 1 : 0, t + (on || document.hidden ? 0 : 0.4), awake ? 0.03 : 0.06);
   if (!awake) sleep = window.setTimeout(() => ctx.suspend().catch(() => {}), document.hidden ? 350 : 900);
-}
-
-/** The player hands over its switch while it is on the page. */
-export function setMusic(turn: typeof music) {
-  music = turn;
-  // A film may already be playing, or the page may be out of sight.
-  settle();
 }
 
 export function setSound(next: boolean) {
@@ -187,6 +196,20 @@ export function glide(speed: number, pan = 0) {
   air.gain.setTargetAtTime(0, t + 0.09, 0.09);
   air.tone.setTargetAtTime(320 * 5 ** force, t, 0.05);
   air.pan.setTargetAtTime(clamp(pan, -1, 1), t, 0.05);
+}
+
+/** First and last step of the low, middle and high band, and how much each is lifted so all three move about as much. */
+const BANDS = [[1, 4, 0.85], [4, 11, 1], [11, 36, 1.7]] as const;
+/** How loud it is right now, from 0 to 1: everything, or only the low (0), middle (1) or high (2) band. Read it once a frame. */
+export function meter(band?: 0 | 1 | 2): number {
+  if (!on || !desk) return 0;
+  const { ear, bins } = desk;
+  ear.getByteFrequencyData(bins);
+  if (band === undefined) return (meter(0) + meter(1) + meter(2)) / 3;
+  const [from, to, lift] = BANDS[band];
+  let sum = 0;
+  for (let i = from; i < to; i++) sum += bins[i]!;
+  return clamp((sum / (to - from) / 255) * lift);
 }
 
 // ---- links and buttons ----
