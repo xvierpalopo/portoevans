@@ -901,7 +901,7 @@
     margin-top: -4.4vw;
     width: min(100%, calc((100svh - 300px) * 0.8));
   }
-  .cat li:has(.reel[data-one], .cat-names) .cat-film {
+  .cat li:has(.reel[data-one], .cat-names, .cat-cover) .cat-film {
     align-self: center;
     width: 100%;
     margin-top: 0;
@@ -1020,7 +1020,17 @@
   .open[data-cut="seat"] .chapters {
     grid-column: 1 / -1;
   }
-  .open:is([data-cut="seat"], [data-cut="hang"], [data-cut="names"]) .way {
+  .open[data-cut="game"] .name-lines > span {
+    --cap: min(16svh, 9.2vw);
+  }
+  .open[data-cut="game"] .way {
+    grid-column: 1 / -1;
+    padding-block: 18px 36px;
+  }
+  .open[data-cut="game"] .game-shot {
+    grid-column: 1 / -1;
+  }
+  .open:is([data-cut="seat"], [data-cut="hang"], [data-cut="names"], [data-cut="game"]) .way {
     grid-template-columns: 1fr auto;
     align-items: end;
   }

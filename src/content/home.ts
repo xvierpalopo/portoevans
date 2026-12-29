@@ -17,7 +17,7 @@ export const home = z
     work: {
       label: { id: "Lima karya", en: "Five projects" },
       all: { id: "Lihat semua karya", en: "See all the work" },
-      more: { id: "Ada empat lagi: teaser film, panel After Effects, dua otomasi, dan aturan kerja buat AI saya.", en: "Four more: a film teaser, an After Effects panel, two automations and the house rules for my AI tools." },
+      more: { id: "Ada lima lagi: game boss rush kampus, teaser film, panel After Effects, dua otomasi, dan aturan kerja buat AI saya.", en: "Five more: a campus boss rush game, a film teaser, an After Effects panel, two automations and the house rules for my AI tools." },
     },
     picks: [
       { slug: "putaranfile", hint: { id: "Hapus latar, kompres, dan ubah 270+ format. Semuanya jalan tanpa internet.", en: "Cut out backgrounds, compress, convert 270+ formats. All of it works offline." } },

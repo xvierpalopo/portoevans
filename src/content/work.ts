@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { asset, both, hex, https, photo, same, text } from "./both";
+import { arena } from "./arena";
+import { asset, both, hex, https, photo, same, text, type Photograph } from "./both";
 import { stack } from "./esports";
 import { recordings, type Recording } from "./recordings";
 
@@ -42,7 +43,7 @@ const downloadable = workSchema.refine((w) => w.links.every((l) => (l.download |
   message: "Only PutaranFile and Lumi Lite for Mac may have a download button",
 });
 
-export const works = z.array(downloadable).length(9).parse([
+export const works = z.array(downloadable).length(10).parse([
   {
     slug: "putaranfile",
     name: same("PutaranFile"),
@@ -329,6 +330,35 @@ export const works = z.array(downloadable).length(9).parse([
     lesson: { id: "Aturan pendek yang ada alasannya diikuti. Yang panjang cuma dibaca sekilas.", en: "Short rules that come with a reason get followed. Long ones get skimmed." },
     limits: { id: "Semuanya disetel untuk cara kerja saya. manusiakan dibangun dari blader/humanizer dan pengendalisemuanya membungkus CLI-Anything, dua-duanya dicantumkan di repositorinya.", en: "They’re tuned to the way I work. manusiakan builds on blader/humanizer and pengendalisemuanya wraps CLI-Anything, both credited in their repositories." },
   },
+  {
+    slug: "pacil-ai-brother",
+    name: same("Welcome to Pacil AI Brother"),
+    kind: { id: "Game boss rush 3D", en: "3D boss rush game" },
+    color: "#FFCC00",
+    line: { id: "Empat matkul semester satu, diubah jadi boss di kampus UI.", en: "Four first-semester courses, turned into bosses at UI." },
+    role: { id: "Desain, karakter 2.5D, kode, 3D", en: "Design, 2.5D characters, code, 3D" },
+    status: { id: "Sudah online, proyek penggemar", en: "Live, fan project" },
+    stack: ["Three.js", "React", "TypeScript", "Vite", "Zod", "PeerJS", "Blender"],
+    links: [{ label: { id: "Lihat kodenya", en: "See the code" }, href: `${GH}/welcome-to-pacil-ai-brother` }],
+    why: [
+      { id: "Semester satu di Fasilkom UI punya empat mata kuliah yang terasa seperti ujian ketahanan: Struktur Linear, DDP 1, LSD, dan Kalkulus Univariat. Daripada cuma mengeluh di grup kelas, saya ubah keempatnya jadi boss dalam satu game boss rush.", en: "First semester at Fasilkom UI comes with four courses that feel like endurance tests: Linear Structures, Programming Foundations 1, Discrete Logic and Univariate Calculus. Instead of only complaining in the class chat, I turned all four into bosses inside a boss rush game." },
+      { id: "Karakternya memakai gaya garis Bahasa Dugong yang saya gambar sendiri, bertarung di depan model 3D Gedung Rektorat, Gedung Baru Fasilkom, Balairung, dan Perpustakaan UI. Mode mabar ikut jalan langsung lewat WebRTC di browser.", en: "The characters reuse the Bahasa Dugong line style I drew myself, fighting in front of 3D models of UI’s Rectorate, Fasilkom, Balairung and Library buildings. Online multiplayer runs straight in the browser over WebRTC." },
+    ],
+    steps: [
+      { name: { id: "Susun skuad", en: "Build a squad" }, text: { id: "Pilih satu sampai empat petarung dari 13 karakter, masing-masing dengan gerakan dan jurus sendiri.", en: "Pick one to four fighters from 13 characters, each with their own moves and ultimate." } },
+      { name: { id: "Baca pola", en: "Read the pattern" }, text: { id: "Tiap boss memakai serangan bertema mata kuliahnya, lengkap dengan penanda bahaya untuk melompat, menghindar, atau menangkis.", en: "Each boss attacks with patterns themed after its course, with clear warnings to jump, dodge or parry." } },
+      { name: { id: "Bangkit", en: "Awaken" }, text: { id: "Kumpulkan energi untuk Combo Tim, Awakening, dan jurus penutup; atau jawab kuis remedial saat semua anggota tumbang.", en: "Build energy for team combos, Awakening and finishing moves, or answer a remedial quiz when the squad goes down." } },
+      { name: { id: "Skalakan", en: "Scale" }, text: { id: "Preset Low sampai Ultra tetap menampilkan gedung 3D sambil mengatur resolusi, bayangan, dan ketajaman karakter di HP maupun laptop.", en: "Low through Ultra presets keep the 3D buildings on while adjusting resolution, shadows and character sharpness across phones and laptops." } },
+    ],
+    proof: [
+      { value: same("13"), label: { id: "karakter yang bisa dimainkan", en: "playable characters" }, source: REPO },
+      { value: same("4"), label: { id: "boss matkul dan empat arena kampus UI", en: "course bosses and four UI campus arenas" }, source: REPO },
+      { value: { id: "2.415", en: "2,415" }, label: { id: "uji otomatis lolos", en: "automated tests passing" }, source: { id: "Vitest, 29 Des 2026", en: "Vitest, 29 Dec 2026" } },
+    ],
+    figures: [],
+    lesson: { id: "Menjaga gedung 3D dan karakter vektor tetap tajam di HP berlayar rapat ternyata bukan cuma soal aset. Satu cache atlas lama atau batas DPR yang terlalu kecil langsung membuat gambar terasa pecah.", en: "Keeping 3D buildings and vector characters crisp on dense phone screens takes more than good assets. One stale atlas cache or a tight DPR cap makes everything look soft right away." },
+    limits: { id: "Ini proyek penggemar, bukan produk resmi Universitas Indonesia. Rekaman suara dialog dibuat dengan Gemini TTS, dan muatan awalnya lebih berat dari halaman web biasa karena membawa aset 3D serta audio.", en: "This is a fan project, not an official Universitas Indonesia product. Dialogue voices are generated with Gemini TTS, and the first load is heavier than a typical web page because of the 3D and audio assets." },
+  },
 ]);
 
 /**
@@ -342,6 +372,11 @@ export const films: Partial<Record<string, Pick<Recording, "wide" | "tall">>> = 
   "through-the-clock": { wide: loop("film/artfest", "film/through-the-clock"), tall: loop("film/artfest-sm", "film/through-the-clock") },
   peniruwarna: { wide: loop("demo/peniruwarna-wide", "demo/peniruwarna-wide"), tall: loop("demo/peniruwarna-tall", "demo/peniruwarna-tall") },
   "customflow-snapbar": { wide: loop("demo/snapbar-wide", "demo/snapbar-wide"), tall: loop("demo/snapbar-tall", "demo/snapbar-tall") },
+};
+
+/** Projects shown with a crisp screenshot in the catalogue and Next band when there is no looping recording. */
+export const covers: Partial<Record<string, Omit<Photograph, "caption">>> = {
+  "pacil-ai-brother": arena.card.shot,
 };
 
 export const workBySlug = new Map(works.map((w) => [w.slug, w]));

@@ -28,6 +28,6 @@ export const arena = z
       title: { id: "Berantem sama Kalkulus Univariat", en: "Fight Univariate Calculus" },
       text: { id: "Saya bikin game soal ujian semester satu. Lawannya empat mata kuliah, tempatnya di kampus UI.", en: "I made a game about first-semester exams. Four courses to beat, all on the UI campus." },
       link: { id: "Main game-nya", en: "Play the game" },
-      shot: { src: "/assets/arena/title-wide.webp", width: 1600, height: 900, alt: { id: "Layar judul Welcome to Pacil AI Brother di depan gedung Fasilkom UI", en: "The title screen of Welcome to Pacil AI Brother in front of the Fasilkom UI building" } },
+      shot: { src: "/assets/arena/title-wide.webp?v=2", width: 1600, height: 900, alt: { id: "Layar judul Welcome to Pacil AI Brother di depan gedung Fasilkom UI", en: "The title screen of Welcome to Pacil AI Brother in front of the Fasilkom UI building" } },
     },
   });

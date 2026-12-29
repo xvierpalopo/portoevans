@@ -4,7 +4,7 @@ import { Block, Lit } from "@/components/lit";
 import { Arrow, Photo } from "@/components/media";
 import { Go, Out, T } from "@/components/site";
 import type { Both, Photograph } from "@/content/both";
-import { catalogue as words, films, skills, type Work } from "@/content/work";
+import { catalogue as words, covers, films, skills, type Work } from "@/content/work";
 import { fit } from "@/lib/ems";
 import { ReelInView } from "./film";
 
@@ -14,6 +14,7 @@ const breaks: Record<string, { wide?: string[]; phone?: string[] }> = {
   "through-the-clock": { phone: ["Through", "The Clock"] },
   "customflow-snapbar": { wide: ["CustomFlow", "SnapBar"], phone: ["CustomFlow", "SnapBar"] },
   "agent-skills": { phone: ["Agent", "skills"] },
+  "pacil-ai-brother": { wide: ["Pacil AI", "Brother"], phone: ["Pacil AI", "Brother"] },
 };
 
 const Lines = ({ lines, on }: { lines: string[]; on: "wide" | "phone" }) => (
@@ -40,15 +41,16 @@ export function Name({ work, as: Tag = "h1" }: { work: Work; as?: "h1" | "span" 
   );
 }
 
-/** What it is in one line, and the way in. */
-export const Way = ({ work }: { work: Work }) => (
+/** What it is in one line, and the way in. `lead` keeps an in-site button primary when one exists. */
+export const Way = ({ work, lead }: { work: Work; lead?: ReactNode }) => (
   <div className="way">
     <p>
       <T v={work.line} />
     </p>
     <div className="row">
+      {lead}
       {work.links.map((link, i) => (
-        <Out key={link.href} className={i ? "btn btn-line" : "btn btn-key"} href={link.href}>
+        <Out key={link.href} className={lead || i ? "btn btn-line" : "btn btn-key"} href={link.href}>
           <T v={link.label} />
         </Out>
       ))}
@@ -232,6 +234,7 @@ export const After = ({ work }: { work: Work }) =>
 /** The next project’s own set. The whole band is the link, and the camera flies into its film. */
 export function Next({ work }: { work: Work }) {
   const film = films[work.slug];
+  const cover = covers[work.slug];
   return (
     <Lit tone={work.slug} className="onward" lamp={["30%", "0%"]}>
       <Go to="work" slug={work.slug} className="in">
@@ -244,6 +247,10 @@ export function Next({ work }: { work: Work }) {
           {film ? (
             <Block tilt={4}>
               <ReelInView film={film} />
+            </Block>
+          ) : cover ? (
+            <Block tilt={4} className="cat-cover">
+              <Photo {...cover} sizes="(max-width: 760px) 100vw, 72vw" />
             </Block>
           ) : (
             <span className="cat-names" aria-hidden="true">

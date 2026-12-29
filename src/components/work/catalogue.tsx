@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Bar } from "@/components/bar";
 import { Block } from "@/components/lit";
+import { Photo } from "@/components/media";
 import { Go, T } from "@/components/site";
-import type { Both } from "@/content/both";
+import type { Both, Photograph } from "@/content/both";
 import type { Recording } from "@/content/recordings";
 import { feels, springs } from "@/lib/spring";
 import { toneStyle } from "@/lib/tones";
@@ -12,7 +13,7 @@ import { wheelSteps } from "@/lib/steps";
 import { PHONE, REDUCED, tick } from "@/lib/use-media";
 import { Reel } from "./film";
 
-export type Entry = { slug: string; name: Both; kind: Both; line: Both; size: CSSProperties; film: Pick<Recording, "wide" | "tall"> | null };
+export type Entry = { slug: string; name: Both; kind: Both; line: Both; size: CSSProperties; film: Pick<Recording, "wide" | "tall"> | null; cover?: Omit<Photograph, "caption"> | null };
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -225,7 +226,7 @@ export function Catalogue({ items, title, lead, extra }: { items: Entry[]; title
         </div>
         {/* On phones each set steps back while the next one comes over it, on the next one’s own way in. */}
         <ul ref={list} style={{ timelineScope: items.map((_, i) => `--set-${i}`).join(", ") } as CSSProperties}>
-          {items.map(({ slug, name, kind, line, size, film }, i) => (
+          {items.map(({ slug, name, kind, line, size, film, cover }, i) => (
             <li key={slug} data-on={i === on || undefined} style={{ ...toneStyle(slug), ...size, viewTimelineName: `--set-${i}` } as CSSProperties}>
               <i className="cat-light lit" aria-hidden="true" />
               <Go to="work" slug={slug} className="cat-go" style={{ animationTimeline: `--set-${i + 1}` } as CSSProperties} onFocus={(e) => e.currentTarget.matches(":focus-visible") && move.current?.pick(i)}>
@@ -244,6 +245,10 @@ export function Catalogue({ items, title, lead, extra }: { items: Entry[]; title
                   {film ? (
                     <Block tilt={0}>
                       <Reel film={film} on={i === on} near={Math.abs(i - on) < 2} eager={!i} />
+                    </Block>
+                  ) : cover ? (
+                    <Block tilt={0} className="cat-cover">
+                      <Photo {...cover} sizes="(max-width: 760px) 100vw, 48vw" />
                     </Block>
                   ) : (
                     <span className="cat-names" aria-hidden="true">

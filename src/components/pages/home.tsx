@@ -60,6 +60,25 @@ export const Home = () => (
         </div>
       </section>
 
+      <Lit tone="arena" lamp={["80%", "-4%"]} className="band">
+        <div className="wrap game">
+          <div className="statement">
+            <h2 className="h1">
+              <T v={arena.card.title} />
+            </h2>
+            <p className="lead">
+              <T v={arena.card.text} />
+            </p>
+            <Go to="arena" className="btn btn-key">
+              <T v={arena.card.link} />
+            </Go>
+          </div>
+          <Block data-screen>
+            <Photo {...arena.card.shot} sizes="(max-width: 760px) 100vw, 56vw" />
+          </Block>
+        </div>
+      </Lit>
+
       <section className="premiere" aria-labelledby="film">
         <Cinema video="/assets/film/artfest.mp4" small="/assets/film/artfest-sm.mp4" poster="/assets/film/through-the-clock.webp" title={film.name} sound={home.film.sound} youtube="bYup-YE8e2g" />
         <div className="wrap premiere-text">
@@ -128,25 +147,6 @@ export const Home = () => (
           </div>
         </Lit>
       )}
-
-      <Lit tone="arena" lamp={["80%", "-4%"]} className="band">
-        <div className="wrap game">
-          <div className="statement">
-            <h2 className="h1">
-              <T v={arena.card.title} />
-            </h2>
-            <p className="lead">
-              <T v={arena.card.text} />
-            </p>
-            <Go to="arena" className="btn btn-key">
-              <T v={arena.card.link} />
-            </Go>
-          </div>
-          <Block data-screen>
-            <Photo {...arena.card.shot} sizes="(max-width: 760px) 100vw, 56vw" />
-          </Block>
-        </div>
-      </Lit>
 
       <section className="white">
         <div className="wrap campus">

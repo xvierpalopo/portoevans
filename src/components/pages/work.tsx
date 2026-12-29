@@ -4,15 +4,17 @@ import { Footer } from "@/components/footer";
 import { Block, Lit } from "@/components/lit";
 import { Photo } from "@/components/media";
 import { T, Title } from "@/components/site";
+import { Go } from "@/components/site";
 import { Catalogue as Reels, type Entry } from "@/components/work/catalogue";
 import { Chapters, Loud } from "@/components/work/film";
 import { Grade } from "@/components/work/grade";
 import { After, How, Name, Next, Open, Proof, Spread, Way, Why } from "@/components/work/parts";
 import { Stand } from "@/components/work/stand";
+import { arena } from "@/content/arena";
 import type { Both, Photograph } from "@/content/both";
 import { grade, screens, shelf, songs, stadium } from "@/content/demos";
 import { recordings } from "@/content/recordings";
-import { catalogue as words, films, skills, works, type Work } from "@/content/work";
+import { catalogue as words, covers, films, skills, works, type Work } from "@/content/work";
 import { fit } from "@/lib/ems";
 import { toneOf } from "@/lib/tones";
 import "./work.css";
@@ -26,7 +28,7 @@ const Frame = ({ tone, tab, children }: { tone: string; tab: Both; children: Rea
   </>
 );
 
-const entries: Entry[] = works.map(({ slug, name, kind, line }) => ({ slug, name, kind, line, size: fit(name.id, name.en), film: films[slug] ?? null }));
+const entries: Entry[] = works.map(({ slug, name, kind, line }) => ({ slug, name, kind, line, size: fit(name.id, name.en), film: films[slug] ?? null, cover: covers[slug] ?? null }));
 
 export const Catalogue = () => (
   <Frame tone={works[0]!.slug} tab={words.tab}>
@@ -337,6 +339,30 @@ const Skills = ({ work }: { work: Work }) => (
   </>
 );
 
+/** A 3D game that lives in its own app: play inside /arena first, then the screenshot right underneath. */
+const Pacil = ({ work }: { work: Work }) => (
+  <>
+    <Open work={work} cut="game" lamp={["80%", "-4%"]}>
+      <Name work={work} />
+      <Way
+        work={work}
+        lead={
+          <Go to="arena" className="btn btn-key">
+            <T v={arena.card.link} />
+          </Go>
+        }
+      />
+      <Block tilt={4} data-screen className="game-shot">
+        <Photo {...arena.card.shot} sizes="(max-width: 760px) 100vw, 92vw" />
+      </Block>
+    </Open>
+    <Why work={work} cut="side" />
+    <How work={work} cut="words" tone={work.slug} />
+    <Proof work={work} cut="over" lamp={["72%", "0%"]} />
+    <After work={work} />
+  </>
+);
+
 const pages: Record<string, (props: { work: Work }) => ReactNode> = {
   putaranfile: PutaranFile,
   "bahasa-dugong": Dugong,
@@ -347,6 +373,7 @@ const pages: Record<string, (props: { work: Work }) => ReactNode> = {
   peniruwarna: Peniruwarna,
   "customflow-snapbar": Pair,
   "agent-skills": Skills,
+  "pacil-ai-brother": Pacil,
 };
 
 export function WorkPage({ work }: { work: Work }) {
